@@ -54,6 +54,7 @@
       'pt.inv.h': 'संस्कृतेन गणकयन्त्रैश्च विश्वस्य गूढरहस्यानि उद्घाटय।',
       'pt.inv.b': 'सूत्रं क्रमं दत्तवत्। क्रमः साधनं दत्तवान्। साधनं तव अस्ति।',
       'pt.inv.now': 'इदानीं तत् <a href="/sassembly/playground.html">विचारके एव</a> उद्घाट्यम् — किमपि स्थापनीयं नास्ति।',
+      'pt.inv.ga': 'Sassembly v1.2.0 इदानीं सर्वत्र उपलभ्यम् — Linux macOS च यन्त्रेषु <a href="/sassembly/downloads.html">स्थापनीयम्</a>।',
       'pt.inv.cta': 'संस्कृतयन्त्रं पश्य',
       'pt.foot': 'परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।'
     },
@@ -99,6 +100,7 @@
       'pt.inv.h': 'Unlock the deep mysteries of the universe with Sanskrit and computers.',
       'pt.inv.b': 'The sutra gave the order. The order gave the builder. The builder is yours.',
       'pt.inv.now': 'And now it <a href="/sassembly/playground.html">opens in a browser</a> — there is nothing to install.',
+      'pt.inv.ga': 'Sassembly v1.2.0 is now generally available — native packages for Linux x86-64 and macOS, <a href="/sassembly/downloads.html">ready to download</a>.',
       'pt.inv.cta': 'See Sassembly',
       'pt.foot': 'Paramtatv — by the grace of Sadgurudev, offered to all.'
     },
@@ -144,6 +146,7 @@
       'pt.inv.h': 'संस्कृत और कंप्यूटर से ब्रह्मांड के गहरे रहस्य खोलें।',
       'pt.inv.b': 'सूत्र ने क्रम दिया। क्रम ने बिल्डर दिया। बिल्डर आपका है।',
       'pt.inv.now': 'और अब यह <a href="/sassembly/playground.html">ब्राउज़र में ही</a> खुलता है — कुछ इंस्टॉल करने को नहीं।',
+      'pt.inv.ga': 'Sassembly v1.2.0 अब सामान्य रूप से उपलब्ध है — Linux x86-64 और macOS के लिए नेटिव पैकेज, <a href="/sassembly/downloads.html">डाउनलोड के लिए तैयार</a>।',
       'pt.inv.cta': 'Sassembly देखें',
       'pt.foot': 'परमतत्त्व — सद्गुरुदेव की कृपा से, सबको समर्पित।'
     }
