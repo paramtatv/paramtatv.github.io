@@ -13,6 +13,18 @@
 
   var DICT = {
     sa: {
+      'ptnav.kosha': 'कोषDB',
+      'pt.bu.h': 'अद्यावधि यत् निर्मितम्',
+      'pt.bu.note': 'मार्गशीर्षः, २०२६',
+      'pt.bu.go': 'पश्य →',
+      'pt.bu.c1.h': 'संस्कृतयन्त्रम् · Sassembly v1.2.1',
+      'pt.bu.c1.b': 'संस्कृतशब्दैः लिखिता तन्त्रभाषा। सङ्कलकः स्वमेव सङ्कलय्य तानेव अष्टकान् पुनः रचयति, RISC-V यन्त्राय LLVM विना, विचारके अपि चलति।',
+      'pt.bu.c2.h': 'कोषDB · KoshaDB v0.9.11',
+      'pt.bu.c2.b': 'सारण्यः, सदिशाः, आलेखः, पाठश्च एकस्मिन् यन्त्रे, एकया दैनिक्या स्थिरीकृताः, PostgreSQL-संवादेन च सुलभाः। आलेखगणना पुनरावर्तक-SQL-तः १३६-गुणं शीघ्रा (v0.9.10)।',
+      'pt.bu.c3.h': 'प्रवाहः · Pravaha v0.6',
+      'pt.bu.c3.b': 'संस्कृतयन्त्रे लिखितं HTTP-साधनं सेवकश्च। मार्गाः देवनागर्यां लिख्यन्ते, प्रत्येकं सत्रं च पुनः चालितं समानं SHA-256 ददाति।',
+      'pt.bu.c4.h': 'लेखाः व्याख्यानानि च',
+      'pt.bu.c4.b': 'प्रमाणसहिताः शोधलेखाः, त्रिंशत्-क्षणात्मकानि व्याख्यानचलचित्राणि च, X इत्यत्र।',
       'ptnav.discord': 'अध्ययनसङ्घः',
       'pt.ded.name': 'श्रीसद्गुरुदेवः निखिलेश्वरानन्दः',
       'ptnav.blog': 'लेखाः',
@@ -54,11 +66,23 @@
       'pt.inv.h': 'संस्कृतेन गणकयन्त्रैश्च विश्वस्य गूढरहस्यानि उद्घाटय।',
       'pt.inv.b': 'सूत्रं क्रमं दत्तवत्। क्रमः साधनं दत्तवान्। साधनं तव अस्ति।',
       'pt.inv.now': 'इदानीं तत् <a href="/sassembly/playground.html">विचारके एव</a> उद्घाट्यम् — किमपि स्थापनीयं नास्ति।',
-      'pt.inv.ga': 'Sassembly v1.2.0 इदानीं सर्वत्र उपलभ्यम् — Linux macOS च यन्त्रेषु <a href="/sassembly/downloads.html">स्थापनीयम्</a>।',
+      'pt.inv.ga': 'Sassembly v1.2.1 इदानीं सर्वत्र उपलभ्यम् — Linux macOS च यन्त्रेषु <a href="/sassembly/downloads.html">स्थापनीयम्</a>।',
       'pt.inv.cta': 'संस्कृतयन्त्रं पश्य',
       'pt.foot': 'परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।'
     },
     en: {
+      'ptnav.kosha': 'KoshaDB',
+      'pt.bu.h': 'What has been built so far',
+      'pt.bu.note': 'December 2026',
+      'pt.bu.go': 'Explore →',
+      'pt.bu.c1.h': 'Sassembly v1.2.1',
+      'pt.bu.c1.b': 'A systems language written in Sanskrit words. Its compiler compiles itself and produces the same bytes again; it targets RISC-V without LLVM and also runs in the browser.',
+      'pt.bu.c2.h': 'KoshaDB v0.9.11',
+      'pt.bu.c2.b': 'Tables, vectors, a property graph and text in one engine, committed through one journal and reached over the PostgreSQL wire protocol. Graph compute 136× faster than recursive SQL (v0.9.10).',
+      'pt.bu.c3.h': 'Pravaha v0.6',
+      'pt.bu.c3.b': 'An HTTP framework and server written in Sassembly. Routes are written in Devanagari, and a replayed session gives the same SHA-256 of everything it sent.',
+      'pt.bu.c4.h': 'Articles and explainers',
+      'pt.bu.c4.b': 'Sourced research articles and 30-second explainer videos, on X.',
       'ptnav.discord': 'Discord',
       'pt.ded.name': 'Sadgurudev Shri Nikhileshwarananda',
       'ptnav.blog': 'Blog',
@@ -100,11 +124,23 @@
       'pt.inv.h': 'Unlock the deep mysteries of the universe with Sanskrit and computers.',
       'pt.inv.b': 'The sutra gave the order. The order gave the builder. The builder is yours.',
       'pt.inv.now': 'And now it <a href="/sassembly/playground.html">opens in a browser</a> — there is nothing to install.',
-      'pt.inv.ga': 'Sassembly v1.2.0 is now generally available — native packages for Linux x86-64 and macOS, <a href="/sassembly/downloads.html">ready to download</a>.',
+      'pt.inv.ga': 'Sassembly v1.2.1 is now generally available — native packages for Linux x86-64 and macOS, <a href="/sassembly/downloads.html">ready to download</a>.',
       'pt.inv.cta': 'See Sassembly',
       'pt.foot': 'Paramtatv — by the grace of Sadgurudev, offered to all.'
     },
     hi: {
+      'ptnav.kosha': 'कोषDB',
+      'pt.bu.h': 'अब तक क्या बना है',
+      'pt.bu.note': 'दिसंबर 2026',
+      'pt.bu.go': 'देखें →',
+      'pt.bu.c1.h': 'Sassembly v1.2.1',
+      'pt.bu.c1.b': 'संस्कृत शब्दों में लिखी सिस्टम्स भाषा। इसका कंपाइलर ख़ुद को कंपाइल करके वही बाइट्स दोबारा बनाता है; LLVM के बिना RISC-V के लिए, और ब्राउज़र में भी चलती है।',
+      'pt.bu.c2.h': 'कोषDB v0.9.11',
+      'pt.bu.c2.b': 'टेबल, वेक्टर, प्रॉपर्टी ग्राफ़ और टेक्स्ट एक ही इंजन में, एक ही कमिट जर्नल से, PostgreSQL वायर प्रोटोकॉल पर। ग्राफ़ गणना रिकर्सिव SQL से 136 गुना तेज़ (v0.9.10)।',
+      'pt.bu.c3.h': 'प्रवाह v0.6',
+      'pt.bu.c3.b': 'Sassembly में लिखा HTTP फ़्रेमवर्क और सर्वर। रूट देवनागरी में लिखे जाते हैं, और दोबारा चलाया गया सेशन भेजी गई हर चीज़ का वही SHA-256 देता है।',
+      'pt.bu.c4.h': 'लेख और व्याख्या',
+      'pt.bu.c4.b': 'स्रोतों सहित शोध लेख और 30 सेकंड के व्याख्या-वीडियो, X पर।',
       'ptnav.discord': 'डिस्कॉर्ड',
       'pt.ded.name': 'सद्गुरुदेव श्री निखिलेश्वरानन्द',
       'ptnav.blog': 'ब्लॉग',
@@ -146,7 +182,7 @@
       'pt.inv.h': 'संस्कृत और कंप्यूटर से ब्रह्मांड के गहरे रहस्य खोलें।',
       'pt.inv.b': 'सूत्र ने क्रम दिया। क्रम ने बिल्डर दिया। बिल्डर आपका है।',
       'pt.inv.now': 'और अब यह <a href="/sassembly/playground.html">ब्राउज़र में ही</a> खुलता है — कुछ इंस्टॉल करने को नहीं।',
-      'pt.inv.ga': 'Sassembly v1.2.0 अब सामान्य रूप से उपलब्ध है — Linux x86-64 और macOS के लिए नेटिव पैकेज, <a href="/sassembly/downloads.html">डाउनलोड के लिए तैयार</a>।',
+      'pt.inv.ga': 'Sassembly v1.2.1 अब सामान्य रूप से उपलब्ध है — Linux x86-64 और macOS के लिए नेटिव पैकेज, <a href="/sassembly/downloads.html">डाउनलोड के लिए तैयार</a>।',
       'pt.inv.cta': 'Sassembly देखें',
       'pt.foot': 'परमतत्त्व — सद्गुरुदेव की कृपा से, सबको समर्पित।'
     }
@@ -165,6 +201,11 @@
     for (var i = 0; i < nodes.length; i++) {
       var k = nodes[i].getAttribute('data-i18n');
       if (d[k] != null) { nodes[i].textContent = d[k]; }
+    }
+    var hn = document.querySelectorAll('[data-i18n-html]');
+    for (var h = 0; h < hn.length; h++) {
+      var hk = hn[h].getAttribute('data-i18n-html');
+      if (d[hk] != null) { hn[h].innerHTML = d[hk]; }
     }
     var t = document.querySelector('[data-i18n-title]');
     if (t) { var tk = t.getAttribute('data-i18n-title'); if (d[tk] != null) { document.title = d[tk]; } }
