@@ -15,6 +15,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="anatomy/anatomy.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="anatomy/anatomy.js" defer></script>
 <script src="../assets/theme.js"></script>
 <style>
   .uk p, .uk li { color: var(--ink-2); }
@@ -84,8 +87,14 @@
   <section class="wrap section--tight">
     <div class="section__head"><h2>The anatomy, drawn from source</h2><span class="mark" aria-hidden="true">॥</span></div>
     <p>The fracture library's own figure shows it as a trunk from the pair potential to the supersonic theorems, with modules as branches and theorems as twigs. We read that library (1,064 modules, 3,088 imports, 4,128 named theorems) and the Sassembly compiler (24 modules, 66 imports, 1,228 routines) from their source and drew both with the same rules.</p>
-    <a href="anatomy/"><img src="anatomy/preview.png" alt="Two dependency graphs drawn with the same rules: the supersonic-fracture Lean library, a dense trunk of 1,064 modules; and the Sassembly compiler, a slim trunk of 24 modules" style="width:100%;height:auto;border:1px solid var(--rule-2);border-radius:10px;"></a>
-    <p><a href="anatomy/">Open the interactive comparison →</a></p>
+<div class="ax-switch" role="radiogroup" aria-label="Which graph to show" style="display:flex;gap:8px;margin:6px 0 10px;">
+      <button type="button" class="btn btn--sm" data-w="axF" aria-pressed="true">Supersonic fracture · Lean 4</button>
+      <button type="button" class="btn btn--sm" data-w="axS" aria-pressed="false">Sassembly compiler · .t1</button>
+    </div>
+    <div id="axF" role="img" aria-label="Interactive import graph of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
+    <div id="axS" hidden role="img" aria-label="Interactive import graph of the Sassembly compiler: 24 modules, 66 imports, 1,228 routines"></div>
+    <noscript><a href="anatomy/"><img src="anatomy/preview.png" alt="Two dependency graphs drawn with the same rules" style="width:100%;height:auto;"></a></noscript>
+    <p><a href="anatomy/">Both graphs side by side, with the comparison table →</a></p>
   </section>
 
   <section class="wrap section--tight">
@@ -264,6 +273,15 @@ const range = []; for (let c = 0x0915; c <= 0x0939; c++) range.push(String.fromC
 const extra = range.filter(c => !hal.includes(c));
 check(`Unicode range क…ह holds ${range.length} letters; हल् has ${new Set(hal).size}; the range adds ${extra.join(" ")}`, range.length === 37 && extra.join("") === "ऩऱळऴ");
 document.getElementById("checks").innerHTML = checks.join("");
+</script>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const GLOSS = { "अष्टक": "octet arena", "शृङ्खला": "the driver", "मध्यरूप": "IR", "सङ्केतन": "encoder", "पदविभाग": "lexer", "व्याकर": "parser", "अर्थ": "names and types", "यन्त्रोत्सर्जन": "RISC-V emitter", "उत्सर्जन": "register allocation" };
+  Anatomy.mount(document.getElementById("axF"), "anatomy/fracture-graph-v2.json", { width: 1200, height: 800 });
+  Anatomy.mount(document.getElementById("axS"), "anatomy/sassembly-graph-v2.json", { width: 1200, height: 800, gloss: GLOSS });
+  const bs = document.querySelectorAll(".ax-switch button");
+  bs.forEach(b => b.addEventListener("click", () => bs.forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); document.getElementById(x.dataset.w).hidden = !on; })));
+});
 </script>
 </body>
 </html>

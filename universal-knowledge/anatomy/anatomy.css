@@ -1,0 +1,37 @@
+/* Anatomy widget (anatomy.js) */
+.ax { background: var(--surface); border: 1px solid var(--rule-2); border-radius: 10px; padding: 8px; }
+.ax.is-active { border-color: var(--madder); }
+.ax-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 2px 2px 8px; font-size: 14px; color: var(--ink-2); }
+.ax-bar button, .ax-bar select, .ax-bar input[type=search] { font: inherit; font-size: 14px; background: var(--ground, var(--surface)); color: var(--ink); border: 1px solid var(--rule-2); border-radius: 6px; padding: 3px 9px; }
+.ax-bar button { min-width: 32px; cursor: pointer; }
+.ax-bar button:hover { border-color: var(--madder); }
+.ax-bar input[type=search] { flex: 1 1 160px; min-width: 140px; }
+.ax-bar label { display: inline-flex; gap: 6px; align-items: center; }
+.ax-zoom { font-family: var(--mono); font-size: 12px; color: var(--ink-3); min-width: 44px; text-align: right; }
+.ax-svg { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; border-radius: 6px; }
+.ax-svg:active { cursor: grabbing; }
+.ax-svg text { font-family: var(--mono); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.ax-svg text.deva { font-family: var(--deva); }
+.ax-svg .ax-grp { fill: var(--ink); font-weight: 600; }
+.ax-svg .ax-end { font-family: var(--disp); fill: var(--ink); }
+.ax-svg .ax-sp { fill: var(--madder); }
+.ax-svg .ax-sel { fill: var(--ink); font-weight: 600; }
+.ax-svg .ax-thm { fill: var(--ink-3); }
+.ax-svg .ax-rt { fill: var(--ink-3); font-size: 10px; }
+.ax-svg .ax-tick { stroke: var(--rule-2); }
+.ax-hint { font-size: 13px; color: var(--ink-3); margin: 6px 2px 2px; }
+.ax-info { border-top: 1px solid var(--rule-2); margin-top: 8px; padding: 8px 2px 2px; font-size: 14px; }
+.ax-ih { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ax-ih b { font-size: 16px; color: var(--ink); }
+.ax-ih span { color: var(--ink-3); }
+.ax-x { margin-left: auto; font: inherit; font-size: 18px; line-height: 1; background: none; border: 0; color: var(--ink-3); cursor: pointer; }
+.ax-cols { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px; margin-top: 6px; }
+@media (max-width: 760px) { .ax-cols { grid-template-columns: 1fr; } }
+.ax-cols h4 { margin: 4px 0 6px; font-size: 13px; color: var(--ink); font-weight: 600; }
+.ax-cols h4 small { color: var(--ink-3); font-weight: 400; }
+.ax-chip { font-family: var(--mono); font-size: 12px; background: none; color: var(--madder); border: 1px solid var(--rule-2); border-radius: 12px; padding: 1px 8px; margin: 0 4px 4px 0; cursor: pointer; }
+.ax-chip.deva { font-family: var(--deva); font-size: 14px; }
+.ax-names { max-height: 220px; overflow: auto; margin: 0; padding-left: 2.4em; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.ax-names li.deva { font-family: var(--deva); font-size: 14px; }
+.ax-tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 9px; font-family: var(--mono); font-size: 12px; color: var(--ink); opacity: 0; transition: opacity .12s; max-width: 340px; z-index: 30; }
+.ax-switch [aria-pressed="true"] { border-color: var(--madder); color: var(--madder); }

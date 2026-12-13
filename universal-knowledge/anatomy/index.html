@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/theme.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<link rel="stylesheet" href="anatomy.css">
+<script src="anatomy.js"></script>
 <style>
   .an p, .an li { color: var(--ink-2); }
   .an h2 { margin-top: 0; }
@@ -28,12 +30,7 @@
   .an figure { margin: 0; background: var(--surface); border: 1px solid var(--rule-2); border-radius: 10px; padding: 10px 10px 4px; }
   .an figcaption { font-size: 15px; color: var(--ink-2); padding: 6px 4px 8px; }
   .an figcaption b { color: var(--ink); }
-  .an svg.g { width: 100%; height: auto; display: block; }
-  .an svg.g text { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
-  .an svg.g text.grp { font-size: 12px; fill: var(--ink); }
-  .an svg.g text.end { font-family: var(--disp); font-size: 13px; fill: var(--ink); }
-  .an svg.g .deva { font-family: var(--deva); }
-  .an .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 9px; font-family: var(--mono); font-size: 12px; color: var(--ink); opacity: 0; transition: opacity .12s; max-width: 340px; z-index: 20; }
+  .an figure .ax { border: 0; padding: 0; background: none; }
   .an table { border-collapse: collapse; width: 100%; font-size: 15px; }
   .an th, .an td { border-bottom: 1px solid var(--rule-2); padding: 7px 8px; text-align: left; vertical-align: top; }
   .an th { color: var(--ink); font-weight: 600; }
@@ -73,15 +70,16 @@
   <section class="wrap section--tight">
     <div class="pair">
       <figure>
-        <svg class="g" id="gF" viewBox="0 0 560 900" role="img" aria-label="Import graph of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></svg>
         <figcaption><b>Supersonic fracture, Lean 4.</b> <span id="capF"></span></figcaption>
+        <div id="wF" role="img" aria-label="Interactive import graph of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
       </figure>
       <figure>
-        <svg class="g" id="gS" viewBox="0 0 560 900" role="img" aria-label="Import graph of the Sassembly compiler: 24 modules, 66 imports, 1,228 routines"></svg>
         <figcaption><b>Sassembly compiler, <span class="deva">.t1</span> sources.</b> <span id="capS"></span></figcaption>
+        <div id="wS" role="img" aria-label="Interactive import graph of the Sassembly compiler: 24 modules, 66 imports, 1,228 routines"></div>
       </figure>
     </div>
-    <p class="legend">Same rules in both panels: a dot is a module (area grows with its named results), height is import depth (foundation at the bottom, result at the top), grey curves are imports, short strokes are the module's theorems or routines, the thick line is the longest import path from foundation to result, and colour runs from the lowest group (teal) to the highest (madder). Dashed curves are imports inside a cycle. Hover a dot for its name.</p>
+    <p class="legend">Same rules in both panels: a dot is a module (area grows with its named results), height is import depth (foundation at the bottom, result at the top), curves are imports, short strokes are the module's theorems or routines, the thick line is the longest import path from foundation to result, and colour runs from the lowest group (teal) to the highest (madder). Dashed curves are imports inside a cycle.</p>
+    <p class="legend"><b>Using the pictures.</b> Drag to pan. Pinch, or click a picture and then scroll, to zoom; the page scrolls normally until you click. Labels appear in layers as you zoom in: groups first, then the trunk and the largest modules, then every module, then the name of each theorem or routine at the tip of its stroke. The Labels menu fixes a layer. Click a dot to see what it imports, what imports it and the full list of its named results; click any name in those lists to move there. Type in the search box to find a module. <a href="static-v1.html">Static version</a>.</p>
   </section>
 
   <section class="wrap section--tight">
@@ -120,13 +118,13 @@
     <ul class="fine">
       <li>Fracture library: <a href="https://github.com/lamm-mit/multiscale-fracture-lean">lamm-mit/multiscale-fracture-lean</a> (Apache-2.0), commit <code>6f32aaf</code>, Lean v4.36.0; its <a href="https://lamm-mit.github.io/multiscale-fracture-lean/explorer.html">3D explorer</a>; the paper <a href="https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential">Supersonic fracture proved from the interatomic potential</a>; the post by <a href="https://x.com/ProfBuehlerMIT/status/2132009528774234163">Markus J. Buehler</a>.</li>
       <li>Sassembly: <a href="https://github.com/paramtatv/sassembly/tree/099426e47971e1217e822f0002a8a65d2ee3d909/crates/sadhana-t1/src">crates/sadhana-t1/src at 099426e</a>; the fixpoint in <a href="https://github.com/paramtatv/sassembly/blob/main/README.md">README</a> and <a href="https://github.com/paramtatv/sassembly/blob/main/docs/reference.md">docs/reference.md</a>.</li>
-      <li>Data drawn here: <a href="fracture-graph.json">fracture-graph.json</a> and <a href="sassembly-graph.json">sassembly-graph.json</a>, extracted from the source text without running either project's code.</li>
+      <li>Data drawn here: <a href="fracture-graph-v2.json">fracture-graph-v2.json</a> and <a href="sassembly-graph-v2.json">sassembly-graph-v2.json</a> (with every theorem and routine name), extracted from the source text without running either project's code.</li>
     </ul>
   </section>
 
 </main>
 
-<div class="tip" id="tip"></div>
+
 
 <footer class="foot">
   <div class="wrap foot__in">
@@ -141,102 +139,24 @@
 
 <script>
 (function () {
-  const W = 560, H = 900, TOP = 70, BOT = 60, CX = W / 2;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const fmt = d3.format(",");
-  const tip = document.getElementById("tip");
-  const rOf = n => 1.6 + Math.sqrt(n) * 0.9;            // same radius rule in both panels
-
-  function draw(svgId, D, glossOf) {
-    const svg = d3.select("#" + svgId); svg.selectAll("*").remove();
-    const N = D.nodes.map((a, i) => ({ i, name: a[0], depth: a[1], n: a[2], group: a[3], file: a[4], lines: a[5], cycle: a[6] }));
-    const maxD = d3.max(N, d => d.depth);
-    const yOf = d => H - BOT - (d / maxD) * (H - TOP - BOT);
-    const spine = new Set(D.spine);
-    N.forEach(d => { d.ty = yOf(d.depth); d.y = d.ty; d.r = rOf(d.n); if (spine.has(d.i)) { d.fx = CX; d.fy = d.ty; } });
-    const L = D.links.map(([s, t]) => ({ source: s, target: t }));
-    const sim = d3.forceSimulation(N)
-      .force("x", d3.forceX(CX).strength(0.035))
-      .force("y", d3.forceY(d => d.ty).strength(0.6))
-      .force("collide", d3.forceCollide(d => d.r + 1.4).iterations(2))
-      .force("link", d3.forceLink(L).id(d => d.i).strength(0.015))
-      .stop();
-    for (let k = 0; k < 400; k++) sim.tick();               // deterministic: d3's built-in seeded random source
-    N.forEach(d => { d.x = Math.max(110, Math.min(W - 110, d.x)); d.y = Math.max(TOP - 10, Math.min(H - BOT + 10, d.y)); });
-
-    // groups ordered by mean height -> colour ramp teal .. madder
-    const groups = d3.rollups(N, v => ({ mean: d3.mean(v, d => d.depth), y: d3.mean(v, d => d.y), x: d3.mean(v, d => d.x), n: v.length }), d => d.group)
-      .sort((a, b) => a[1].mean - b[1].mean);
-    const ramp = d3.interpolateRgbBasis([css("--teal"), "#3E5C9A", "#7B4FA0", css("--madder")]);
-    const col = new Map(groups.map((g, k) => [g[0], ramp(groups.length === 1 ? 0.5 : k / (groups.length - 1))]));
-
-    const cyc = new Set(N.filter(d => d.cycle != null).map(d => d.i));
-    const gE = svg.append("g").attr("fill", "none");
-    gE.selectAll("path").data(L).join("path")
-      .attr("d", e => { const a = e.source, b = e.target, m = (a.y + b.y) / 2; return `M${a.x},${a.y}C${a.x},${m} ${b.x},${m} ${b.x},${b.y}`; })
-      .attr("stroke", e => col.get(e.source.group)).attr("stroke-opacity", 0.16).attr("stroke-width", 0.7)
-      .attr("stroke-dasharray", e => (cyc.has(e.source.i) && cyc.has(e.target.i) && e.source.cycle === e.target.cycle) ? "3 2" : null);
-
-    // trunk
-    const sp = D.spine.slice().reverse().map(i => N[i]);
-    svg.append("path").attr("d", d3.line().x(d => d.x).y(d => d.y).curve(d3.curveMonotoneY)(sp))
-      .attr("fill", "none").attr("stroke", css("--madder")).attr("stroke-width", 3.2).attr("stroke-opacity", 0.85);
-
-    // twigs: one stroke per named result, golden-angle fan
-    const GA = 2.39996323;
-    // twigs grouped per colour for a small DOM
-    const byG = d3.group(N, d => d.group);
-    for (const [g, arr] of byG) {
-      const p = []; arr.forEach(d => { for (let k = 0; k < d.n; k++) { const a = k * GA, len = d.r + 3 + (k % 4) * 1.6;
-        p.push(`M${(d.x + Math.cos(a) * d.r).toFixed(1)},${(d.y + Math.sin(a) * d.r).toFixed(1)}L${(d.x + Math.cos(a) * len).toFixed(1)},${(d.y + Math.sin(a) * len).toFixed(1)}`); } });
-      svg.append("path").attr("d", p.join("")).attr("stroke", col.get(g)).attr("stroke-width", 0.6).attr("stroke-opacity", 0.7);
-    }
-
-    svg.append("g").selectAll("circle").data(N).join("circle")
-      .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", d => d.r)
-      .attr("fill", d => col.get(d.group)).attr("fill-opacity", d => spine.has(d.i) ? 1 : 0.8)
-      .attr("stroke", d => spine.has(d.i) ? css("--ink") : "none").attr("stroke-width", 0.8)
-      .on("mousemove", (ev, d) => { tip.style.opacity = 1; tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 10) + "px";
-        tip.innerHTML = `<b>${d.name}</b>${glossOf(d)}<br>group: ${d.group}<br>height: ${d.depth} · ${D.unit}: ${fmt(d.n)}` + (d.file ? `<br>${d.file} · ${fmt(d.lines)} lines` : "") + (d.cycle != null ? "<br>in an import cycle" : ""); })
-      .on("mouseleave", () => { tip.style.opacity = 0; });
-
-    // group labels, alternating sides, with leaders
-    const lab = groups.map(g => ({ g: g[0], ...g[1] })).sort((a, b) => b.y - a.y);
-    let lastL = -1e9, lastR = -1e9;
-    lab.forEach((g, k) => {
-      const left = k % 2 === 0; let y = g.y;
-      if (left) { y = Math.min(y, lastL - 20 < -1e8 ? y : lastL - 20); lastL = y; } else { y = Math.min(y, lastR - 20 < -1e8 ? y : lastR - 20); lastR = y; }
-      const x0 = left ? 8 : W - 8;
-      svg.append("line").attr("x1", left ? 8 + 92 : W - 8 - 92).attr("y1", y - 4).attr("x2", g.x).attr("y2", g.y).attr("stroke", col.get(g.g)).attr("stroke-width", 0.6).attr("stroke-opacity", 0.6);
-      svg.append("text").attr("class", "grp" + (/[ऀ-ॿ]/.test(g.g) ? " deva" : "")).attr("x", x0).attr("y", y).attr("text-anchor", left ? "start" : "end").attr("fill", col.get(g.g)).text(g.g);
-    });
-
-    const base = N[D.base], top = N[D.target];
-    svg.append("text").attr("class", "end").attr("x", CX).attr("y", H - 18).attr("text-anchor", "middle").text("foundation: " + base.name + glossOf(base).replace(/<[^>]+>/g, ""));
-    svg.append("text").attr("class", "end").attr("x", CX).attr("y", 30).attr("text-anchor", "middle").text("result: " + top.name + glossOf(top).replace(/<[^>]+>/g, ""));
-    return { modules: N.length, imports: L.length, results: d3.sum(N, d => d.n), depth: maxD, spine: D.spine.length, cycles: (D.cycles || []).length, cycleMods: cyc.size };
-  }
-
   const GLOSS = { "अष्टक": "octet arena", "शृङ्खला": "the driver", "मध्यरूप": "IR", "सङ्केतन": "encoder", "पदविभाग": "lexer", "व्याकर": "parser", "अर्थ": "names and types", "यन्त्रोत्सर्जन": "RISC-V emitter", "उत्सर्जन": "register allocation" };
-  const gS = d => GLOSS[d.name] ? ` (${GLOSS[d.name]})` : "";
-  const gF = d => "";
-
-  Promise.all([d3.json("fracture-graph.json"), d3.json("sassembly-graph.json")]).then(([F, S]) => {
-    let a, b;
-    const render = () => { a = draw("gF", F, gF); b = draw("gS", S, gS); fill(); };
-    function fill() {
-      document.getElementById("capF").textContent = `${fmt(a.modules)} modules, ${fmt(a.imports)} imports, ${fmt(a.results)} named theorems; trunk of ${a.spine} modules from the pair potential to the umbrella module.`;
-      document.getElementById("capS").textContent = `${fmt(b.modules)} modules, ${fmt(b.imports)} imports, ${fmt(b.results)} routines; trunk of ${b.spine} modules from the octet arena to the driver.`;
-      const rows = [
-        ["Modules (nodes)", a.modules, b.modules], ["Imports (edges)", a.imports, b.imports],
-        ["Named results (twigs)", fmt(a.results) + " theorems", fmt(b.results) + " routines"], ["Height of the result", a.depth, b.depth],
-        ["Modules on the trunk", a.spine, b.spine], ["Import cycles", a.cycles, `${b.cycles} (${b.cycleMods} modules)`],
-        ["How it is checked", "Lean kernel, every theorem; standard axioms only", "self-compilation fixpoint: Stage 2 = Stage 1, byte-identical"],
-        ["Source", "lamm-mit/multiscale-fracture-lean @ 6f32aaf", "paramtatv/sassembly @ 099426e"]];
-      document.getElementById("cmp").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="${typeof r[1] === "number" ? "n" : ""}">${typeof r[1] === "number" ? fmt(r[1]) : r[1]}</td><td class="${typeof r[2] === "number" ? "n" : ""}">${typeof r[2] === "number" ? fmt(r[2]) : r[2]}</td></tr>`).join("");
-    }
-    render();
-    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  Anatomy.mount(document.getElementById("wF"), "fracture-graph-v2.json", { width: 560, height: 900 });
+  Anatomy.mount(document.getElementById("wS"), "sassembly-graph-v2.json", { width: 560, height: 900, gloss: GLOSS });
+  const stats = D => { const spine = D.spine.length, cm = new Set((D.cycles || []).flat());
+    return { modules: D.nodes.length, imports: D.links.length, results: d3.sum(D.nodes, n => n[3].length), depth: d3.max(D.nodes, n => n[1]), spine, cycles: (D.cycles || []).length, cycleMods: cm.size }; };
+  Promise.all([d3.json("fracture-graph-v2.json"), d3.json("sassembly-graph-v2.json")]).then(([F, S]) => {
+    const a = stats(F), b = stats(S);
+    document.getElementById("capF").textContent = `${fmt(a.modules)} modules, ${fmt(a.imports)} imports, ${fmt(a.results)} named theorems; trunk of ${a.spine} modules from the pair potential to the umbrella module.`;
+    document.getElementById("capS").textContent = `${fmt(b.modules)} modules, ${fmt(b.imports)} imports, ${fmt(b.results)} routines; trunk of ${b.spine} modules from the octet arena to the driver.`;
+    const rows = [
+      ["Modules (nodes)", a.modules, b.modules], ["Imports (edges)", a.imports, b.imports],
+      ["Named results (twigs)", fmt(a.results) + " theorems", fmt(b.results) + " routines"], ["Height of the result", a.depth, b.depth],
+      ["Modules on the trunk", a.spine, b.spine], ["Import cycles", a.cycles, `${b.cycles} (${b.cycleMods} modules)`],
+      ["How it is checked", "Lean kernel, every theorem; standard axioms only", "self-compilation fixpoint: Stage 2 = Stage 1, byte-identical"],
+      ["Source", "lamm-mit/multiscale-fracture-lean @ 6f32aaf", "paramtatv/sassembly @ 099426e"]];
+    const td = v => `<td class="${typeof v === "number" ? "n" : ""}">${typeof v === "number" ? fmt(v) : v}</td>`;
+    document.getElementById("cmp").innerHTML = rows.map(r => `<tr><td>${r[0]}</td>${td(r[1])}${td(r[2])}</tr>`).join("");
   });
 })();
 </script>
