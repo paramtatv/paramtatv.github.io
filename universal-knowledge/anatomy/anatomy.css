@@ -35,3 +35,4 @@
 .ax-names li.deva { font-family: var(--deva); font-size: 14px; }
 .ax-tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--rule-2); border-radius: 6px; padding: 6px 9px; font-family: var(--mono); font-size: 12px; color: var(--ink); opacity: 0; transition: opacity .12s; max-width: 340px; z-index: 30; }
 .ax-switch [aria-pressed="true"] { border-color: var(--madder); color: var(--madder); }
+.ax-svg.ax-3d { touch-action: pan-y; cursor: ew-resize; }

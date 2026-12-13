@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="anatomy/anatomy.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
-<script src="anatomy/anatomy.js" defer></script>
+<script src="anatomy/anatomy3d.js" defer></script>
+<script src="anatomy/pt-status.js" defer></script>
 <script src="../assets/theme.js"></script>
 <style>
   .uk p, .uk li { color: var(--ink-2); }
@@ -85,16 +86,17 @@
   </section>
 
   <section class="wrap section--tight">
-    <div class="section__head"><h2>The anatomy, drawn from source</h2><span class="mark" aria-hidden="true">॥</span></div>
-    <p>The fracture library's own figure shows it as a trunk from the pair potential to the supersonic theorems, with modules as branches and theorems as twigs. We read that library (1,064 modules, 3,088 imports, 4,128 named theorems) and the Sassembly compiler (24 modules, 66 imports, 1,228 routines) from their source and drew both with the same rules.</p>
+    <div class="section__head"><h2>Two trees, one root each</h2><span class="mark" aria-hidden="true">॥</span></div>
+    <p>The fracture library's own figure shows it as a tree: a trunk from one pair potential to the supersonic theorems, with areas of physics as branches and theorems as twigs. The Paramtatva framework grows from a different root, the fourteen Māheśvara Sūtras, into particle physics, gravity, cosmology, linguistics and quantum hardware. Both are drawn below from their own sources with the same rules: the fracture library (1,064 modules, 4,128 named theorems) and the published Paramtatva record (Zenodo v9: 45 stated results, each coloured by its status). Each tree turns about its trunk; drag to turn it, pinch or click and scroll to zoom.</p>
 <div class="ax-switch" role="radiogroup" aria-label="Which graph to show" style="display:flex;gap:8px;margin:6px 0 10px;">
       <button type="button" class="btn btn--sm" data-w="axF" aria-pressed="true">Supersonic fracture · Lean 4</button>
-      <button type="button" class="btn btn--sm" data-w="axS" aria-pressed="false">Sassembly compiler · .t1</button>
+      <button type="button" class="btn btn--sm" data-w="axP" aria-pressed="false">Paramtatva · Māheśvara Sūtras</button>
     </div>
-    <div id="axF" role="img" aria-label="Interactive import graph of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
-    <div id="axS" hidden role="img" aria-label="Interactive import graph of the Sassembly compiler: 24 modules, 66 imports, 1,228 routines"></div>
+    <div id="axF" role="img" aria-label="Revolving import tree of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
+    <div id="axP" hidden role="img" aria-label="Revolving derivation tree of the Paramtatva framework from the fourteen Māheśvara Sūtras, coloured by status in the published record"></div>
+    <p class="fine" id="axLeg" hidden></p>
     <noscript><a href="anatomy/"><img src="anatomy/preview.png" alt="Two dependency graphs drawn with the same rules" style="width:100%;height:auto;"></a></noscript>
-    <p><a href="anatomy/">Both graphs side by side, with the comparison table →</a></p>
+    <p><a href="anatomy/">Both trees side by side, with the status legend and the comparison table →</a></p>
   </section>
 
   <section class="wrap section--tight">
@@ -276,9 +278,12 @@ document.getElementById("checks").innerHTML = checks.join("");
 </script>
 <script>
 window.addEventListener("DOMContentLoaded", () => {
-  const GLOSS = { "अष्टक": "octet arena", "शृङ्खला": "the driver", "मध्यरूप": "IR", "सङ्केतन": "encoder", "पदविभाग": "lexer", "व्याकर": "parser", "अर्थ": "names and types", "यन्त्रोत्सर्जन": "RISC-V emitter", "उत्सर्जन": "register allocation" };
-  Anatomy.mount(document.getElementById("axF"), "anatomy/fracture-graph-v2.json", { width: 1200, height: 800 });
-  Anatomy.mount(document.getElementById("axS"), "anatomy/sassembly-graph-v2.json", { width: 1200, height: 800, gloss: GLOSS });
+  Anatomy3D.mount(document.getElementById("axF"), "anatomy/fracture-graph-v2.json", { width: 1200, height: 800, linkWords: ["Imports", "below it", "Imported by", "above it"] });
+  Anatomy3D.mount(document.getElementById("axP"), "anatomy/paramtatva-graph-v1.json", { width: 1200, height: 800, statusColors: window.PT_STATUS_COLORS });
+  const leg = document.getElementById("axLeg");
+  leg.innerHTML = "Paramtatva colours (status in the Zenodo v9 record): " + Object.entries(window.PT_STATUS_COLORS).map(([k, c]) => `<span style="white-space:nowrap"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:4px;vertical-align:-1px"></span>${k}</span>`).join(" &nbsp; ");
+  document.querySelector('.ax-switch [data-w="axP"]').addEventListener("click", () => { leg.hidden = false; });
+  document.querySelector('.ax-switch [data-w="axF"]').addEventListener("click", () => { leg.hidden = true; });
   const bs = document.querySelectorAll(".ax-switch button");
   bs.forEach(b => b.addEventListener("click", () => bs.forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); document.getElementById(x.dataset.w).hidden = !on; })));
 });

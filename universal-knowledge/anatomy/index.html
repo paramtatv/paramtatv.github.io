@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomy of a checked proof and a self-hosting compiler — Paramtatv</title>
-<meta name="description" content="The Lean library behind the supersonic-fracture proof and the Sassembly compiler, drawn with the same rules from their own source: modules, imports, named results, and the longest import path from foundation to result.">
-<meta property="og:title" content="Anatomy of a checked proof and a self-hosting compiler">
-<meta property="og:description" content="Two source-derived dependency graphs, drawn with identical rules.">
+<title>Two trees grown from one root each — Paramtatv</title>
+<meta name="description" content="The supersonic-fracture Lean library, grown from one pair potential, and the Paramtatva framework, grown from the fourteen Māheśvara Sūtras: two revolving 3D trees drawn from their own sources with the same rules.">
+<meta property="og:title" content="Two trees grown from one root each">
+<meta property="og:description" content="A checked fracture proof and the Paramtatva framework as revolving 3D trees, drawn with identical rules.">
 <meta property="og:url" content="https://paramtatv.github.io/universal-knowledge/anatomy/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,8 @@
 <script src="../../assets/theme.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <link rel="stylesheet" href="anatomy.css">
-<script src="anatomy.js"></script>
+<script src="anatomy3d.js"></script>
+<script src="pt-status.js"></script>
 <style>
   .an p, .an li { color: var(--ink-2); }
   .an h2 { margin-top: 0; }
@@ -63,62 +64,69 @@
 
   <section class="wrap section--tight">
     <p class="eyebrow">Illustration · 13 December 2026 · part of <a href="../">Universal knowledge from a small kernel</a></p>
-    <h1 style="font-size: clamp(28px, 3.6vw, 44px); font-weight: 600;">Anatomy of a checked proof and a self-hosting compiler</h1>
-    <p class="lede">Markus Buehler's team published a picture of their Lean library: a trunk that climbs from the interatomic pair potential to the supersonic-fracture theorems, with every module a branch and every theorem a twig. Below is that library and the Sassembly compiler, each read from its own source and drawn with the same rules, so the two shapes can be compared directly.</p>
+    <h1 style="font-size: clamp(28px, 3.6vw, 44px); font-weight: 600;">Two trees grown from one root each</h1>
+    <p class="lede">Markus Buehler's team drew their Lean library as a tree: a trunk that climbs from one interatomic pair potential to the supersonic-fracture theorems, with areas of physics as branches. The Paramtatva framework makes the same kind of claim from a different root: the fourteen Māheśvara Sūtras. Below, each is drawn from its own source with the same rules, and each turns about its trunk.</p>
   </section>
 
   <section class="wrap section--tight">
     <div class="pair">
       <figure>
         <figcaption><b>Supersonic fracture, Lean 4.</b> <span id="capF"></span></figcaption>
-        <div id="wF" role="img" aria-label="Interactive import graph of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
+        <div id="wF" role="img" aria-label="Revolving import tree of the supersonic-fracture Lean library: 1,064 modules, 3,088 imports, 4,128 named theorems"></div>
       </figure>
       <figure>
-        <figcaption><b>Sassembly compiler, <span class="deva">.t1</span> sources.</b> <span id="capS"></span></figcaption>
-        <div id="wS" role="img" aria-label="Interactive import graph of the Sassembly compiler: 24 modules, 66 imports, 1,228 routines"></div>
+        <figcaption><b>Paramtatva framework, from the Māheśvara Sūtras.</b> <span id="capP"></span></figcaption>
+        <div id="wP" role="img" aria-label="Revolving derivation tree of the Paramtatva framework from the fourteen Māheśvara Sūtras, coloured by each result's status in the published record"></div>
+        <p class="legend" id="legP"></p>
       </figure>
     </div>
-    <p class="legend">Same rules in both panels: a dot is a module (area grows with its named results), height is import depth (foundation at the bottom, result at the top), curves are imports, short strokes are the module's theorems or routines, the thick line is the longest import path from foundation to result, and colour runs from the lowest group (teal) to the highest (madder). Dashed curves are imports inside a cycle.</p>
-    <p class="legend"><b>Using the pictures.</b> Drag to pan. Pinch, or click a picture and then scroll, to zoom; the page scrolls normally until you click. Labels appear in layers as you zoom in: groups first, then the trunk and the largest modules, then every module, then the name of each theorem or routine at the tip of its stroke. The Labels menu fixes a layer. Click a dot to see what it imports, what imports it and the full list of its named results; click any name in those lists to move there. Type in the search box to find a module. <a href="static-v1.html">Static version</a>.</p>
+    <p class="legend">Same rules in both trees: a dot is a unit of the work (a Lean file; a stated result of the record), its area grows with the named results it holds, height is the longest chain beneath it (roots at the bottom), lines join a unit to what it builds on, short strokes are its named results, and the thick line is the longest chain from the root to the headline result. The fracture tree is coloured by area of physics; the Paramtatva tree is coloured by the status each result has in the published record.</p>
+    <p class="legend"><b>Using the trees.</b> Each tree turns slowly about its trunk. Drag sideways, or swipe, to turn it; drag up or down to tilt it, or to move along it once zoomed in. Pinch, or click a tree and scroll, to zoom; the arrow keys also turn and tilt. Labels appear in layers as you zoom in, down to the name of each theorem or result. Click a dot for what it builds on, what builds on it, and its full list of results. <a href="interactive-v2.html">Previous version</a> (flat, with the Sassembly compiler) · <a href="static-v1.html">static version</a>.</p>
   </section>
 
   <section class="wrap section--tight">
     <h2>The same measurements, side by side</h2>
     <table>
-      <thead><tr><th></th><th>Fracture library (Lean 4)</th><th>Sassembly compiler (.t1)</th></tr></thead>
+      <thead><tr><th></th><th>Fracture library (Lean 4)</th><th>Paramtatva framework</th></tr></thead>
       <tbody id="cmp"></tbody>
     </table>
-    <p class="fine">Counts come from the source at the commits named in the table. The fracture library's own interactive explorer shows 1,063 modules and 4,118 declarations; its README states 4,489 theorems, which counts every theorem constant after Lean elaborates the files, including ones the compiler generates. The numbers here count named <code>theorem</code>/<code>lemma</code> declarations in the text, so they sit between those two figures.</p>
   </section>
 
   <section class="wrap section--tight">
-    <h2>What each picture shows</h2>
+    <h2>What each tree shows</h2>
     <ol>
-      <li><b>Nodes.</b> Lean: every file in the import closure of the umbrella module <code>LatticeFracture</code>. Sassembly: every module named by <span class="deva">मण्डलम्</span> in <code>crates/sadhana-t1/src</code>. One Sassembly module, <span class="deva">वास्तु</span>, is written across two files by design, so it is one node; <code>lib.t1</code> names no module and is drawn as <code>lib</code>.</li>
-      <li><b>Edges.</b> Lean: <code>import</code> lines. Sassembly: <span class="deva">आयातः</span> lines. Comments and string literals are removed first in both.</li>
-      <li><b>Twigs.</b> Lean: named <code>theorem</code> and <code>lemma</code> declarations. Sassembly: <span class="deva">वृत्तिः</span> (routine) declarations.</li>
-      <li><b>Height.</b> The length of the longest import chain below a module. Sassembly allows modules to import each other in a cycle; Lean does not. A cycle is counted as one step, so its modules share a height.</li>
-      <li><b>Trunk.</b> The longest import path from the foundation module to the result: in Lean from <code>Atomistic.Potential</code> to <code>LatticeFracture</code>, in Sassembly from <span class="deva">अष्टक</span> (the octet arena) to <span class="deva">शृङ्खला</span> (the driver).</li>
-      <li><b>Groups and colour.</b> Lean: the top-level folder (Atomistic, Fracture, WienerHopf, Analytic, Range and so on). Sassembly keeps all its files in one folder, so its groups are ours, taken from each file's header comment (text and words, syntax, meaning, IR, code generation, objects and linking). In both, colour follows the group's average height.</li>
+      <li><b>Root.</b> Lean: <code>Atomistic.Potential</code>, the pair potential between atoms. Paramtatva: the fourteen Māheśvara Sūtras, drawn as fourteen roots whose strokes are their 57 sounds and markers. They join in the Sūtra token graph, which three merges reduce to the 54-node graph L₅₄.</li>
+      <li><b>Units.</b> Lean: every file in the import closure of <code>LatticeFracture</code>. Paramtatva: every stated result of the pre-registered record on Zenodo (version 9, 27 October 2026), each cited to the file and line that states it.</li>
+      <li><b>Links.</b> Lean: <code>import</code> lines. Paramtatva: "derived from", as the record states it. Inputs the record takes from outside the graph (standard QCD-axion numbers, Planck spectra, neutron-star measurements, θ₀ ≡ δ_CKM) are drawn as separate grey roots, so it is visible which results rest on the Sūtras alone.</li>
+      <li><b>Trunk.</b> Lean: from the pair potential to the umbrella module. Paramtatva: from the Sūtra graph through its two knot cycles and the M-knot flux potential to Gate 1, the axion mass m<sub>a</sub> = 12.5 ± 1.1 µeV, and its check against every published axion search.</li>
     </ol>
+  </section>
+
+  <section class="wrap section--tight">
+    <h2>What the Paramtatva tree records</h2>
+    <ul>
+      <li><b>One root, several fields.</b> From the same 54-node graph the record derives an axion mass in physics, a measured link between the Sūtra seating and articulation in linguistics (r = 0.16–0.19, p ≈ 10⁻⁴; no random seating out of 10,000 matched it in three of four tests), and a 54-qubit parity code that ran on IBM hardware (median check accuracy 0.93; 6.7× error suppression with feed-forward).</li>
+      <li><b>A live prediction.</b> Gate 1 places the axion at 2.76–3.30 GHz. No published search has reached that window at the depth needed; it lies inside the 2–4 GHz range of ADMX-EFR.</li>
+      <li><b>Results that failed are kept.</b> The record was written so that it can lose. The CMB peak positions (Gate 4) were tested against ACT and SPT-3G data and failed; the flavour sector (CKM, PMNS, masses) failed its audits; a vowel-acoustics test came out null. They stay on the tree, in red and grey, because the record keeps them.</li>
+      <li><b>What the record does not yet hold.</b> The thesis is that every domain continues from this kernel. The published record covers physics, language and hardware so far; chemistry, biology and medicine have no derived result in it yet, so they are not drawn.</li>
+    </ul>
   </section>
 
   <section class="wrap section--tight">
     <h2>What this does and does not compare</h2>
     <ul>
-      <li><b>Both are import graphs, not proof-term graphs.</b> An import says a file can use another; it does not say every result above uses every result below. The library's own visualization notes say the same of its picture.</li>
-      <li><b>What is checked differs.</b> In the fracture library, Lean's kernel checks every theorem, and every one depends only on Lean's three standard axioms. In Sassembly, the check is the fixpoint: the compiler compiles its own sources, that output compiles them again, and Stage 2 equals Stage 1 byte for byte (the v1.2 image is 1,146,370 octets).</li>
-      <li><b>Scale differs.</b> The fracture library has 44 times as many modules and is about four times deeper. Each panel is scaled to its own height so both shapes are readable; the table gives the absolute numbers.</li>
-      <li><b>The fracture result is about a model.</b> Its authors state it is a theorem about a one-dimensional chain of atoms with a specific force law, not a general theorem about cracks in real materials.</li>
+      <li><b>How each tree is checked.</b> In the fracture library, Lean's kernel checks every theorem against Lean's standard axioms. In the Paramtatva record, results are frozen with their test before the data are compared, and are kept, demoted or withdrawn in numbered public amendments. One is a proof checker; the other is pre-registration.</li>
+      <li><b>Scale.</b> The Lean tree has 1,064 units and 4,128 named theorems; the Paramtatva tree has 59 units and 247 stated results. Each panel is scaled to its own size.</li>
+      <li><b>Both trees are claims about models.</b> The fracture theorem is about a one-dimensional chain of atoms with a specific force law. The Paramtatva results are about the graph L₅₄ and the inputs named on the tree.</li>
     </ul>
   </section>
 
   <section class="wrap section--tight">
     <h2>Sources</h2>
     <ul class="fine">
-      <li>Fracture library: <a href="https://github.com/lamm-mit/multiscale-fracture-lean">lamm-mit/multiscale-fracture-lean</a> (Apache-2.0), commit <code>6f32aaf</code>, Lean v4.36.0; its <a href="https://lamm-mit.github.io/multiscale-fracture-lean/explorer.html">3D explorer</a>; the paper <a href="https://www.alphaxiv.org/abs/2612.supersonic-fracture-interatomic-potential">Supersonic fracture proved from the interatomic potential</a>; the post by <a href="https://x.com/ProfBuehlerMIT/status/2132009528774234163">Markus J. Buehler</a>.</li>
-      <li>Sassembly: <a href="https://github.com/paramtatv/sassembly/tree/099426e47971e1217e822f0002a8a65d2ee3d909/crates/sadhana-t1/src">crates/sadhana-t1/src at 099426e</a>; the fixpoint in <a href="https://github.com/paramtatv/sassembly/blob/main/README.md">README</a> and <a href="https://github.com/paramtatv/sassembly/blob/main/docs/reference.md">docs/reference.md</a>.</li>
-      <li>Data drawn here: <a href="fracture-graph-v2.json">fracture-graph-v2.json</a> and <a href="sassembly-graph-v2.json">sassembly-graph-v2.json</a> (with every theorem and routine name), extracted from the source text without running either project's code.</li>
+      <li>Fracture library: <a href="https://github.com/lamm-mit/multiscale-fracture-lean">lamm-mit/multiscale-fracture-lean</a> (Apache-2.0), commit <code>6f32aaf</code>, Lean v4.36.0; the post by <a href="https://x.com/ProfBuehlerMIT/status/2132009528774234163">Markus J. Buehler</a>. Theorem counts are named <code>theorem</code>/<code>lemma</code> declarations in the source text (the README counts 4,489 after elaboration; the project's explorer shows 4,118).</li>
+      <li>Paramtatva: <a href="https://doi.org/10.5281/zenodo.23654644">Pre-Registration Record and Verification Artifacts</a>, Zenodo, version 9 (record 23679838, 27 October 2026), CC-BY-4.0: the pre-registration, Amendments 1–9, the execution log and the frozen artifacts <code>paramtatva-laplacian-edges.csv</code> and <code>paramtatva-L54-eigenvalues-frozen.txt</code> (the 54 eigenvalues are the strokes of the spectrum node). The Sūtra seating comes from the framework's token file <code>ptk.v1.json</code>, which spells the marker of हल् as ळ; it is shown here as ल्.</li>
+      <li>Data drawn here: <a href="fracture-graph-v2.json">fracture-graph-v2.json</a> and <a href="paramtatva-graph-v1.json">paramtatva-graph-v1.json</a> (every node carries its status and its file:line citation).</li>
     </ul>
   </section>
 
@@ -140,21 +148,26 @@
 <script>
 (function () {
   const fmt = d3.format(",");
-  const GLOSS = { "अष्टक": "octet arena", "शृङ्खला": "the driver", "मध्यरूप": "IR", "सङ्केतन": "encoder", "पदविभाग": "lexer", "व्याकर": "parser", "अर्थ": "names and types", "यन्त्रोत्सर्जन": "RISC-V emitter", "उत्सर्जन": "register allocation" };
-  Anatomy.mount(document.getElementById("wF"), "fracture-graph-v2.json", { width: 560, height: 900 });
-  Anatomy.mount(document.getElementById("wS"), "sassembly-graph-v2.json", { width: 560, height: 900, gloss: GLOSS });
-  const stats = D => { const spine = D.spine.length, cm = new Set((D.cycles || []).flat());
-    return { modules: D.nodes.length, imports: D.links.length, results: d3.sum(D.nodes, n => n[3].length), depth: d3.max(D.nodes, n => n[1]), spine, cycles: (D.cycles || []).length, cycleMods: cm.size }; };
-  Promise.all([d3.json("fracture-graph-v2.json"), d3.json("sassembly-graph-v2.json")]).then(([F, S]) => {
-    const a = stats(F), b = stats(S);
-    document.getElementById("capF").textContent = `${fmt(a.modules)} modules, ${fmt(a.imports)} imports, ${fmt(a.results)} named theorems; trunk of ${a.spine} modules from the pair potential to the umbrella module.`;
-    document.getElementById("capS").textContent = `${fmt(b.modules)} modules, ${fmt(b.imports)} imports, ${fmt(b.results)} routines; trunk of ${b.spine} modules from the octet arena to the driver.`;
+  const SC = window.PT_STATUS_COLORS;
+  Anatomy3D.mount(document.getElementById("wF"), "fracture-graph-v2.json", { width: 560, height: 900, linkWords: ["Imports", "below it", "Imported by", "above it"] });
+  Anatomy3D.mount(document.getElementById("wP"), "paramtatva-graph-v1.json", { width: 560, height: 900, statusColors: SC });
+  document.getElementById("legP").innerHTML = Object.entries(SC).map(([k, c]) => `<span style="white-space:nowrap"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:4px;vertical-align:-1px"></span>${k}</span>`).join(" &nbsp; ");
+  const stats = D => ({ units: D.nodes.length, links: D.links.length, results: d3.sum(D.nodes, n => n[3].length), depth: d3.max(D.nodes, n => n[1]), spine: D.spine.length });
+  Promise.all([d3.json("fracture-graph-v2.json"), d3.json("paramtatva-graph-v1.json")]).then(([F, P]) => {
+    const a = stats(F), b = stats(P), st = d3.rollup(P.nodes, v => v.length, n => n[6]);
+    document.getElementById("capF").textContent = `${fmt(a.units)} modules, ${fmt(a.links)} imports, ${fmt(a.results)} named theorems; trunk of ${a.spine} modules from the pair potential to the umbrella module.`;
+    document.getElementById("capP").textContent = `14 Sūtras, ${b.units - 19} stated results and 5 outside inputs; ${b.links} derivation links, ${fmt(b.results)} named results; trunk of ${b.spine} steps from the Sūtra graph to the Gate 1 axion test.`;
     const rows = [
-      ["Modules (nodes)", a.modules, b.modules], ["Imports (edges)", a.imports, b.imports],
-      ["Named results (twigs)", fmt(a.results) + " theorems", fmt(b.results) + " routines"], ["Height of the result", a.depth, b.depth],
-      ["Modules on the trunk", a.spine, b.spine], ["Import cycles", a.cycles, `${b.cycles} (${b.cycleMods} modules)`],
-      ["How it is checked", "Lean kernel, every theorem; standard axioms only", "self-compilation fixpoint: Stage 2 = Stage 1, byte-identical"],
-      ["Source", "lamm-mit/multiscale-fracture-lean @ 6f32aaf", "paramtatv/sassembly @ 099426e"]];
+      ["Root", "the interatomic pair potential", "the fourteen Māheśvara Sūtras (54-node graph L₅₄)"],
+      ["Units (dots)", fmt(a.units) + " Lean files", `${b.units} (14 Sūtras, ${b.units - 14} stated results)`],
+      ["Links", fmt(a.links) + " imports", b.links + " derivation links"],
+      ["Named results (strokes)", fmt(a.results) + " theorems", fmt(b.results) + " sounds, eigenvalues, values and findings"],
+      ["Height of the headline result", a.depth, d3.max(P.nodes, n => n[1])],
+      ["Units on the trunk", a.spine, b.spine],
+      ["Fields reached", "atomistics, continuum mechanics, Wiener–Hopf analysis, fracture", "particle physics, gravity, cosmology, linguistics, quantum hardware"],
+      ["Headline result", "crack speed: Mach 1.868 (Theorem 5)", "axion mass 12.5 ± 1.1 µeV; open, in ADMX-EFR's range"],
+      ["How it is checked", "Lean kernel, every theorem", `pre-registration and public data: ${st.get("pass") || 0} pass, ${st.get("consistent") || 0} consistent, ${st.get("open") || 0} open, ${(st.get("falsified, withdrawn") || 0) + (st.get("withdrawn") || 0)} falsified or withdrawn`],
+      ["Source", "lamm-mit/multiscale-fracture-lean @ 6f32aaf", "Zenodo 10.5281/zenodo.23654644, v9"]];
     const td = v => `<td class="${typeof v === "number" ? "n" : ""}">${typeof v === "number" ? fmt(v) : v}</td>`;
     document.getElementById("cmp").innerHTML = rows.map(r => `<tr><td>${r[0]}</td>${td(r[1])}${td(r[2])}</tr>`).join("");
   });
