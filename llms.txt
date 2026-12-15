@@ -1,0 +1,34 @@
+# Paramtatv
+
+> ParamTatva's site: Pāṇini's Aṣṭādhyāyī explained sūtra by sūtra, the Paramtatva framework rooted in the 14 Māheśvara Sūtras, and posts on Sassembly, KoshaDB and related tools.
+
+## Aṣṭādhyāyī
+- [All sūtras](https://paramtatv.github.io/panini/): one researched page per sūtra
+- [Sūtra list for language models](https://paramtatv.github.io/panini/llms.txt)
+
+## Pages
+- ["नाद और श्रवण: ऐसा ऑडियो जिसे आप डिकोड करें, पढ़ें और जाँचें" — Paramtatv](https://paramtatv.github.io/blog/audio-hi/)
+- ["नादः श्रवणं च: विसङ्केतनीयं पठनीयं परीक्षणीयं च श्रव्यम्" — Paramtatv](https://paramtatv.github.io/blog/audio-sa/)
+- ["Naad and Śravaṇa: audio you can decode, read and check" — Paramtatv](https://paramtatv.github.io/blog/audio/)
+- [Blog — Paramtatv](https://paramtatv.github.io/blog/en/)
+- [Blog — Paramtatv](https://paramtatv.github.io/blog/hi/)
+- ["हूबहू देखना: दर्शन और स्वरूप की राह" — Paramtatv](https://paramtatv.github.io/blog/image-hi/)
+- ["यथावद्दर्शनम्: दर्शनं स्वरूपमार्गश्च" — Paramtatv](https://paramtatv.github.io/blog/image-sa/)
+- ["Seeing exactly: Darśana and the road to Svarūpa" — Paramtatv](https://paramtatv.github.io/blog/image/)
+- [Blog — Paramtatv](https://paramtatv.github.io/blog/)
+- [आपके ब्राउज़र टैब में दो प्रयोगशालाएँ: बृहस्पति और मन्त्रसूत्र — Paramtatv](https://paramtatv.github.io/blog/playgrounds-hi/)
+- [जालदर्शके द्वे क्रीडाङ्गणे — बृहस्पतिः मन्त्रसूत्रं च — Paramtatv](https://paramtatv.github.io/blog/playgrounds-sa/)
+- [Two playgrounds in your browser tab: Brihaspati and MantraSutra — Paramtatv](https://paramtatv.github.io/blog/playgrounds/)
+- [Blog — Paramtatv](https://paramtatv.github.io/blog/sa/)
+- [2 GIPS के पार — Sassembly की नेटिव रफ़्तार 2.25 अरब निर्देश प्रति सेकंड — Paramtatv](https://paramtatv.github.io/blog/speed-hi/)
+- [द्वि-GIPS-रेखायाः परम् — Sassembly प्रतिक्षणं २२५ कोटि आदेशान् स्वभावतः चालयति — Paramtatv](https://paramtatv.github.io/blog/speed-sa/)
+- [Past 2 GIPS — Sassembly runs natively at 2.25 billion instructions a second — Paramtatv](https://paramtatv.github.io/blog/speed/)
+- ["उरु: संस्कृत में लिखी, पूरी सटीकता से सिद्ध प्रोटीन फ़ोल्डिंग" — Paramtatv](https://paramtatv.github.io/blog/uru-hi/)
+- ["उरु: संस्कृतेन लिखितं सम्यक् सिद्धं प्रोटीन-वलनम्" — Paramtatv](https://paramtatv.github.io/blog/uru-sa/)
+- ["Uru: protein folding, proved exactly, in Sanskrit" — Paramtatv](https://paramtatv.github.io/blog/uru/)
+- [परमतत्त्वम् — सद्गुरुचरणेषु समर्पणम्](https://paramtatv.github.io/)
+- [Two trees grown from one root each — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/)
+- [Universal knowledge from a small kernel — Paramtatv](https://paramtatv.github.io/universal-knowledge/)
+- [Two trees grown from one root each — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/)
+- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/interactive-v2.html)
+- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/static-v1.html)
