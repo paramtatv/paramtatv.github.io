@@ -22,7 +22,7 @@
 - [Blog — Paramtatv](https://paramtatv.github.io/blog/sa/)
 - [2 GIPS के पार — Sassembly की नेटिव रफ़्तार 2.25 अरब निर्देश प्रति सेकंड — Paramtatv](https://paramtatv.github.io/blog/speed-hi/)
 - [द्वि-GIPS-रेखायाः परम् — Sassembly प्रतिक्षणं २२५ कोटि आदेशान् स्वभावतः चालयति — Paramtatv](https://paramtatv.github.io/blog/speed-sa/)
-- [Past 2 GIPS — Sassembly runs natively at 2.25 billion instructions a second — Paramtatv](https://paramtatv.github.io/blog/speed/)
+- [Past 2 GIPS — Sassembly at 2.25 billion instructions a second — Paramtatv](https://paramtatv.github.io/blog/speed/)
 - ["उरु: संस्कृत में लिखी, पूरी सटीकता से सिद्ध प्रोटीन फ़ोल्डिंग" — Paramtatv](https://paramtatv.github.io/blog/uru-hi/)
 - ["उरु: संस्कृतेन लिखितं सम्यक् सिद्धं प्रोटीन-वलनम्" — Paramtatv](https://paramtatv.github.io/blog/uru-sa/)
 - ["Uru: protein folding, proved exactly, in Sanskrit" — Paramtatv](https://paramtatv.github.io/blog/uru/)
