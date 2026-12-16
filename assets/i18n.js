@@ -14,6 +14,7 @@
   var DICT = {
     sa: {
       'ptnav.kosha': 'कोषDB',
+      'ptnav.sitemap': 'सूची',
       'pt.bu.h': 'अद्यावधि यत् निर्मितम्',
       'pt.bu.note': 'मार्गशीर्षः, २०२६',
       'pt.bu.go': 'पश्य →',
@@ -72,6 +73,7 @@
     },
     en: {
       'ptnav.kosha': 'KoshaDB',
+      'ptnav.sitemap': 'Site map',
       'pt.bu.h': 'What has been built so far',
       'pt.bu.note': 'December 2026',
       'pt.bu.go': 'Explore →',
@@ -130,6 +132,7 @@
     },
     hi: {
       'ptnav.kosha': 'कोषDB',
+      'ptnav.sitemap': 'साइट मैप',
       'pt.bu.h': 'अब तक क्या बना है',
       'pt.bu.note': 'दिसंबर 2026',
       'pt.bu.go': 'देखें →',

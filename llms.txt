@@ -32,3 +32,16 @@
 - [Two trees grown from one root each — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/)
 - [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/interactive-v2.html)
 - [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/static-v1.html)
+
+## Sassembly
+- [Sassembly — an instruction set with a grammar](https://paramtatv.github.io/sassembly/)
+- [Playground](https://paramtatv.github.io/sassembly/playground.html)
+
+## KoshaDB
+- [KoshaDB home](https://paramtatv.github.io/kosha/)
+- [Benchmarks](https://paramtatv.github.io/kosha/benchmarks.html)
+- [Guides](https://paramtatv.github.io/kosha/docs/)
+- [Full reference](https://paramtatv.github.io/kosha/docs/reference.html)
+
+## Site map
+- [Every page on the site](https://paramtatv.github.io/sitemap.html)
