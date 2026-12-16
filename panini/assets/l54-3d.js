@@ -13,7 +13,7 @@
     el.innerHTML = "";
     const bar = document.createElement("div"); bar.className = "l54-bar";
     const modes = [["lines", "14 sūtra lines"]];
-    if (rule) modes.push(["rule", "this rule's sounds (ψ)"], ["mode", "mode k=" + rule.k]);
+    if (rule) modes.push(["rule", rule.label || "this rule's sounds (ψ)"], ["mode", "mode k=" + rule.k]);
     let mode = rule ? "rule" : "lines";
     const zb = (lab, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = lab; b.setAttribute("aria-label", f > 1 ? "Zoom in" : "Zoom out");
       b.onclick = () => { zoom = Math.max(0.5, Math.min(3, zoom * f)); render(); }; return b; };
@@ -26,7 +26,7 @@
     const tip = document.createElement("div"); tip.className = "l54-tip";
     el.append(bar, cv, tip);
     function sync() { [...bar.children].forEach(b => { if (b.dataset.m) b.setAttribute("aria-pressed", b.dataset.m === mode); });
-      leg.textContent = mode === "lines" ? "colour = sūtra line" : mode === "rule" ? "size = amplitude of ψ" : "size = amplitude; red = positive, teal = negative"; }
+      leg.textContent = mode === "lines" ? "colour = sūtra line" : mode === "rule" ? (rule.signed ? "size = amplitude of ψ; red = adds, teal = subtracts" : "size = amplitude of ψ") : "size = amplitude; red = positive, teal = negative"; }
     sync();
     const N = G.nodes.length, P = G.nodes.map(n => n.p);
     let ry = 0.6, rx = -0.35, zoom = 1, auto = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), hover = -1;
