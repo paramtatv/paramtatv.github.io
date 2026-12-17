@@ -22,6 +22,11 @@
 .lp .status{display:inline-block;font-size:.8em;padding:.1em .6em;border-radius:1em;border:1px solid rgba(127,127,127,.5);margin-left:.4em;vertical-align:middle}
 .lp ul.steps{margin:.3rem 0 .4rem 1.1rem;padding:0}
 .lp ul.steps li{margin:.15rem 0}
+.lp .wall{border:1px dashed rgba(127,127,127,.55);border-radius:var(--r,6px);padding:1rem 1.2rem;margin:1rem 0 1.4rem}
+.lp .wall__empty{margin:0;opacity:.75}
+.lp .honest{border-left:4px solid #e8602c;padding:.2rem 0 .2rem 1rem;margin:1rem 0 1.4rem}
+.lp .honest p{margin:0}
+.lp .tag{font-family:Spectral,serif;font-weight:600;white-space:nowrap}
 </style>
 </head><body>
 <header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/" lang="en" selected>English</option><option value="/learn/sa/" lang="sa">संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/sa/">संस्कृतम्</a></noscript> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
@@ -32,6 +37,9 @@
 
 <h2>How each capsule works</h2>
 <p>Every lesson in a capsule has one goal, one worked example, one exercise to try, and one question to check yourself. The last lesson of each capsule points to the next one. Every Sanskrit term is shown in Devanagari and in Roman letters, with a short English meaning, before it is used.</p>
+
+<h2 id="honest">How we keep this honest</h2>
+<div class="honest"><p>Every lesson cites its sources, such as the rule texts and the commentaries it draws on. Where a lesson makes a claim, it gives commands or checks so that you can verify the claim yourself. The videos use a synthetic narration voice, and each lesson page says so. When something fails in a live demo, we show the failure and do not cut it.</p></div>
 
 <h2>The path</h2>
 <ol class="path">
@@ -61,6 +69,11 @@
 <p class="meta">Builds on capsule 1</p>
 <p>See how predictions are fixed before testing, and how passes, failures and withdrawn results are all kept in a public record.</p></li>
 </ol>
+
+<h2 id="learner-wall">Learner wall</h2>
+<p>When you finish a capsule test, you can share your score. When you write your first Sassembly program, you can share that too. Add the hashtag <span class="tag">#LearnSanskritAsASystem</span> to your post. We may feature learners' results here, but only with their permission.</p>
+<div class="wall" aria-live="polite"><p class="wall__empty">The wall is empty for now. It stays empty until a learner shares a result and agrees to be featured.</p></div>
+<p><a href="https://x.com/search?q=%23LearnSanskritAsASystem&amp;f=live" target="_blank" rel="noopener">See posts with #LearnSanskritAsASystem on X</a></p>
 
 <h2>While the capsules are being made</h2>
 <p>The <a href="/panini/">sūtra pages</a> explain Pāṇini's rules one at a time, starting from <a href="/panini/1.1.1/">1.1.1</a>. Each page gives the meaning, a worked example and the rule written as an algorithm.</p>

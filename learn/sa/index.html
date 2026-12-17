@@ -23,6 +23,11 @@
 .lp .status{display:inline-block;font-size:.8em;padding:.1em .6em;border-radius:1em;border:1px solid rgba(127,127,127,.5);margin-left:.4em;vertical-align:middle}
 .lp ul.steps{margin:.3rem 0 .4rem 1.1rem;padding:0}
 .lp ul.steps li{margin:.15rem 0}
+.lp .wall{border:1px dashed rgba(127,127,127,.55);border-radius:var(--r,6px);padding:1rem 1.2rem;margin:1rem 0 1.4rem}
+.lp .wall__empty{margin:0;opacity:.75}
+.lp .honest{border-left:4px solid #e8602c;padding:.2rem 0 .2rem 1rem;margin:1rem 0 1.4rem}
+.lp .honest p{margin:0}
+.lp .tag{font-family:Spectral,serif;font-weight:600;white-space:nowrap}
 </style>
 </head><body>
 <header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/" lang="en">English</option><option value="/learn/sa/" lang="sa" selected>संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/">English</a></noscript> <a class="btn btn--sm" href="/panini/">पाणिनेः सूत्राणि</a></div></header>
@@ -33,6 +38,9 @@
 
 <h2>पाठ्यक्रमस्य रचना</h2>
 <p>प्रत्येकस्मिन् पाठे एकं लक्ष्यम्, एकं साधितम् उदाहरणम्, एकः अभ्यासः, आत्मपरीक्षायै एकः प्रश्नः च भवन्ति। प्रत्येकस्य पाठ्यक्रमस्य अन्तिमः पाठः अग्रिमं पाठ्यक्रमं दर्शयति। प्रत्येकः संस्कृतशब्दः प्रयोगात् पूर्वं देवनागर्यां रोमनलिप्यां च लघुना अर्थेन सह दर्श्यते। चलच्चित्राणि आङ्ग्लभाषायां सन्ति।</p>
+
+<h2 id="honest">सत्यतायाः रक्षणम्</h2>
+<div class="honest"><p>प्रत्येकः पाठः स्वस्य स्रोतांसि निर्दिशति। प्रत्येकं वादं स्वयं परीक्षितुम् आदेशाः परीक्षाविधयः च दत्ताः सन्ति। चलच्चित्रेषु कृत्रिमः वाचकस्वरः प्रयुज्यते। सजीवप्रदर्शनेषु या विफलता भवति, सा अपि दर्श्यते, न अपनीयते।</p></div>
 
 <h2>मार्गः</h2>
 <ol class="path">
@@ -62,6 +70,11 @@
 <p class="meta">प्रथमे पाठ्यक्रमे आधारितः</p>
 <p>परीक्षणात् पूर्वं पूर्वानुमानानि कथं स्थिरीक्रियन्ते इति पश्य। सफलानि, विफलानि, निवर्तितानि च फलानि सर्वाणि सार्वजनिके अभिलेखे कथं रक्ष्यन्ते इति अपि पश्य।</p></li>
 </ol>
+
+<h2 id="learner-wall">अध्येतॄणां फलानि</h2>
+<p>पाठ्यक्रमस्य परीक्षायाः अनन्तरं त्वं स्वान् अङ्कान् प्रसारयितुं शक्नोषि। स्वस्य प्रथमं <span class="lat">Sassembly</span>-क्रमलेखम् अपि प्रसारयितुं शक्नोषि। तस्मिन् सन्देशे <span class="tag">#LearnSanskritAsASystem</span> इति चिह्नं योजय। तादृशानि फलानि अत्र दर्शयितुं शक्यन्ते, किन्तु केवलम् अध्येतॄणाम् अनुमत्या एव।</p>
+<div class="wall" aria-live="polite"><p class="wall__empty">अद्यापि इदं फलकं रिक्तम्। यावत् कश्चित् अध्येता स्वफलं प्रसार्य अनुमतिं न ददाति, तावत् इदं रिक्तम् एव तिष्ठति।</p></div>
+<p><a href="https://x.com/search?q=%23LearnSanskritAsASystem&amp;f=live" target="_blank" rel="noopener"><span class="lat">X</span>-जालस्थाने <span class="tag">#LearnSanskritAsASystem</span> इति चिह्नेन युक्तान् सन्देशान् पश्य</a></p>
 
 <h2>पाठ्यक्रमाणां निर्माणकाले</h2>
 <p><a href="/panini/">सूत्रपृष्ठानि</a> पाणिनेः सूत्राणि एकैकशः व्याख्यान्ति, <a href="/panini/1.1.1/">१.१.१</a> इत्यतः आरभ्य। प्रत्येकस्मिन् पृष्ठे अर्थः, साधितम् उदाहरणं, क्रमविधिरूपेण सूत्रं च सन्ति। एतानि पृष्ठानि आङ्ग्लभाषायां सन्ति।</p>

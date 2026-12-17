@@ -1,0 +1,131 @@
+/* Capsule lesson pages: video banner, step bar, lesson text, test, share bars.
+   v2: adds the "Check it yourself" box (.verify).
+   Builds on /assets/site.css (colours, fonts, masthead). */
+
+.lesson .deva { font-family: var(--deva); }
+.lesson .col { max-width: 46em; margin: 0 auto; }
+
+/* video banner */
+.player { max-width: 1100px; margin: 18px auto 0; }
+.player__box { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r); }
+.player__frame { position: absolute; inset: 0; background: #000; border-radius: inherit; overflow: hidden; }
+.player__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player__close { display: none; }
+.player__note { max-width: 1100px; margin: 8px auto 0; font-size: 14.5px; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .player { margin-inline: calc(-1 * var(--gutter)); margin-top: 0; }
+  .player__box { border-radius: 0; }
+}
+/* mini-player: the same iframe, fixed to the bottom corner once the banner is scrolled away */
+.player__frame.is-mini {
+  position: fixed; top: auto; left: auto;
+  right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: clamp(200px, 42vw, 400px); height: auto; aspect-ratio: 16 / 9;
+  z-index: 60; border-radius: var(--r); box-shadow: var(--shadow-3);
+  overflow: visible;
+}
+.player__frame.is-mini iframe { border-radius: var(--r); }
+.player__frame.is-mini .player__close {
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; top: -14px; left: -14px; width: 30px; height: 30px;
+  border-radius: 50%; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 18px; line-height: 1; cursor: pointer; box-shadow: var(--shadow-2);
+}
+
+/* step bar: list of steps, progress, follow toggle */
+.stepbar {
+  border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  margin-top: 14px;
+}
+.js .stepbar { position: sticky; top: var(--mh, 70px); z-index: 39; }
+.stepbar__in { display: flex; align-items: center; gap: 10px; padding-block: 8px; }
+.stepbar__list { display: flex; gap: 6px; list-style: none; margin: 0; padding: 2px 0; overflow-x: auto; flex: 1; scrollbar-width: thin; }
+.stepbar__list a {
+  display: inline-block; white-space: nowrap; font-size: 14px; padding: 4px 11px;
+  border: 1px solid var(--rule-2); border-radius: 999px; color: var(--ink-2); background: var(--surface);
+}
+.stepbar__list a:hover { color: var(--ink); border-color: var(--ink-3); }
+.stepbar__list a.is-current { background: var(--madder); border-color: var(--madder); color: #fff; }
+:root[data-theme="dark"] .stepbar__list a.is-current { color: #1C1A17; }
+.stepbar__list a.is-done { border-color: var(--madder); }
+.follow {
+  flex: none; display: inline-flex; align-items: center; gap: 0; font: inherit; font-size: 13.5px;
+  padding: 4px 10px; border-radius: var(--r); border: 1px solid var(--rule-2);
+  background: var(--surface); color: var(--ink-2); cursor: pointer;
+}
+.follow::before { content: ""; margin-right: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+.follow[aria-pressed="true"] { color: var(--teal); border-color: var(--teal); }
+.follow[aria-pressed="true"]::before { background: currentColor; }
+.follow.is-held { opacity: .7; }
+.stepbar__progress { height: 3px; background: var(--rule); }
+.stepbar__progress span { display: block; height: 100%; width: 0; background: var(--madder); transition: width .4s linear; }
+@media (max-width: 560px) { .follow .follow__long { display: none; } }
+
+/* lesson text */
+.lesson section.block { padding: 28px 18px 30px; margin: 0 -18px; border-left: 3px solid transparent; border-radius: 0 var(--r) var(--r) 0; scroll-margin-top: calc(var(--mh, 70px) + 60px); transition: background-color .4s var(--ease), border-color .4s var(--ease); }
+.lesson section.block.is-current { border-left-color: var(--madder); background: var(--madder-w); }
+.lesson h1 { font-size: clamp(30px, 4.2vw, 50px); margin: 8px 0 14px; }
+.lesson h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 6px 0 12px; }
+.lesson h3 { margin: 22px 0 6px; }
+.lesson p, .lesson ul, .lesson ol, .lesson table, .lesson details { margin: 0 0 12px; }
+.lesson ul, .lesson ol { padding-left: 1.4em; }
+.lesson li { margin: 3px 0; }
+.lesson .tbl { overflow-x: auto; }
+.lesson table { border-collapse: collapse; min-width: 50%; }
+.lesson th, .lesson td { border-bottom: 1px solid var(--rule-2); padding: 5px 12px 5px 0; text-align: left; vertical-align: top; }
+.lesson th { font-size: 14.5px; color: var(--ink-3); font-weight: 600; }
+.lesson td.deva { font-size: 1.15em; }
+.lesson .try, .lesson .check { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 4px 16px 6px; margin: 18px 0; }
+.lesson .try h3, .lesson .check h3 { margin-top: 12px; }
+.lesson details summary { cursor: pointer; color: var(--madder); font-weight: 600; }
+.lesson details[open] summary { margin-bottom: 6px; }
+.lesson .pnav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 14px 0; }
+.lesson .fine { font-size: 15px; color: var(--ink-3); }
+
+/* "Check it yourself": ways to verify the lesson's claims independently */
+.lesson .verify { border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--rule)); border-left: 4px solid var(--teal); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-radius: 0 var(--r) var(--r) 0; padding: 4px 16px 8px; margin: 18px 0; }
+.lesson .verify h3 { margin-top: 12px; color: var(--teal); }
+.lesson .verify h3::before { content: "\2713"; display: inline-block; margin-right: 8px; font-size: .9em; }
+.lesson .verify ul { margin-bottom: 6px; }
+.lesson .verify li { margin: 6px 0; }
+.lesson .verify a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+.lesson .verify .src { display: block; font-family: var(--deva); font-size: 1.1em; line-height: 1.7; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 6px 10px; margin: 6px 0; overflow-wrap: anywhere; }
+.lesson .verify .fine { margin: 4px 0 6px; }
+
+/* test */
+.quiz { list-style: none; padding: 0; counter-reset: q; }
+.quiz > li { counter-increment: q; border: 1px solid var(--rule); background: var(--surface); border-radius: var(--r); padding: 12px 16px; margin: 0 0 14px; }
+.quiz fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.quiz legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.quiz legend::before { content: counter(q) ". "; color: var(--madder); }
+.quiz label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; margin: 2px 0; border-radius: var(--r); border: 1px solid transparent; cursor: pointer; }
+.quiz label:hover { background: var(--sunk); }
+.quiz input { margin-top: .4em; accent-color: var(--madder); }
+.quiz label.is-right { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.quiz label.is-wrong { border-color: var(--madder); background: var(--madder-w); }
+.quiz fieldset:disabled label { cursor: default; }
+.quiz .q__fb { margin: 8px 0 2px; }
+.quiz .q__fb b.ok { color: var(--teal); }
+.quiz .q__fb b.no { color: var(--madder); }
+.js .quiz .q__key { display: none; }
+.quiz__score { font-size: 20px; font-weight: 600; min-height: 1.4em; }
+
+/* share bars */
+.share { margin: 18px 0 22px; }
+.share h3 { margin: 0 0 8px; }
+.share__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.share__btns a, .share__btns button {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 7px 13px;
+  border-radius: var(--r); border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 14.5px; cursor: pointer;
+}
+.share__btns a:hover, .share__btns button:hover { border-color: var(--ink-3); background: var(--sunk); color: var(--ink); }
+.share__btns svg { width: 18px; height: 18px; flex: none; }
+.share__btns .is-disabled { opacity: .45; pointer-events: none; }
+.share__msg { font-size: 14.5px; color: var(--ink-3); margin-top: 6px; min-height: 1.3em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson section.block, .stepbar__progress span { transition: none; }
+}
