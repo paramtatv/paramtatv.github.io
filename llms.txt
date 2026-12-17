@@ -6,6 +6,7 @@
 - [All sūtras](https://paramtatv.github.io/panini/): one researched page per sūtra
 - [Sūtra list for language models](https://paramtatv.github.io/panini/llms.txt)
 - [Learn Sanskrit as a system, step by step](https://paramtatv.github.io/learn/): a path of six short capsule courses, from the 14 Māheśvara Sūtras to reading Pāṇini's rules, Sanskrit code and testing a claim
+- [संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः](https://paramtatv.github.io/learn/sa/): the same learning path page in Sanskrit
 
 ## Pages
 - ["नाद और श्रवण: ऐसा ऑडियो जिसे आप डिकोड करें, पढ़ें और जाँचें" — Paramtatv](https://paramtatv.github.io/blog/audio-hi/)
