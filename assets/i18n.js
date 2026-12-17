@@ -13,6 +13,11 @@
 
   var DICT = {
     sa: {
+      'ptnav.learn': '<a class="btn btn--sm" href="/learn/sa/">अध्ययनम्</a>',
+      'pt.le.h': 'संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः',
+      'pt.le.note': 'निःशुल्कः पाठ्यक्रमः',
+      'pt.le.b': 'अष्ट लघुपाठ्यक्रमाः। प्रत्येकस्मिन् अष्टतः द्वादशनिमेषपर्यन्तं चलच्चित्रं, पाठपृष्ठं, लघुपरीक्षा च भवन्ति। संस्कृतस्य ध्वनिभ्यः आरभ्य संस्कृतेन क्रमलेखनं यावत्। आरम्भाय संस्कृतज्ञानं न अपेक्ष्यते।',
+      'pt.le.cta': '<a class="btn btn--solid" href="/learn/sa/">अध्ययनम् आरभस्व →</a>',
       'ptnav.kosha': 'कोषDB',
       'ptnav.sitemap': 'सूची',
       'pt.bu.h': 'अद्यावधि यत् निर्मितम्',
@@ -72,6 +77,11 @@
       'pt.foot': 'परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।'
     },
     en: {
+      'ptnav.learn': '<a class="btn btn--sm" href="/learn/">Learn</a>',
+      'pt.le.h': 'Learn Sanskrit as a system, step by step',
+      'pt.le.note': 'free course',
+      'pt.le.b': 'Eight short capsule courses. Each has 8–12 minutes of video, a lesson page and a short test. You start with the sounds of Sanskrit and go on to writing programs in Sanskrit. You need no Sanskrit to start.',
+      'pt.le.cta': '<a class="btn btn--solid" href="/learn/">Start learning →</a>',
       'ptnav.kosha': 'KoshaDB',
       'ptnav.sitemap': 'Site map',
       'pt.bu.h': 'What has been built so far',
@@ -131,6 +141,11 @@
       'pt.foot': 'Paramtatv — by the grace of Sadgurudev, offered to all.'
     },
     hi: {
+      'ptnav.learn': '<a class="btn btn--sm" href="/learn/">सीखें</a>',
+      'pt.le.h': 'संस्कृत को एक व्यवस्था के रूप में, क्रम से सीखें',
+      'pt.le.note': 'निःशुल्क पाठ्यक्रम',
+      'pt.le.b': 'आठ छोटे कैप्सूल पाठ्यक्रम। हर एक में 8–12 मिनट का वीडियो, एक पाठ पृष्ठ और एक छोटी परीक्षा है। आप संस्कृत की ध्वनियों से शुरू करते हैं और संस्कृत में प्रोग्राम लिखने तक जाते हैं। शुरू करने के लिए संस्कृत जानना ज़रूरी नहीं।',
+      'pt.le.cta': '<a class="btn btn--solid" href="/learn/">सीखना शुरू करें →</a>',
       'ptnav.kosha': 'कोषDB',
       'ptnav.sitemap': 'साइट मैप',
       'pt.bu.h': 'अब तक क्या बना है',
