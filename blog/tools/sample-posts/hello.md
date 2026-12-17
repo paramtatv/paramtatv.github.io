@@ -11,7 +11,7 @@ rendered to static pages at build time.
 
 ## What to expect
 
-- Notes on Sassembly and the Sanskrit-native toolchain
+- Notes on Sassembly and the Sanskrit toolchain
 - Progress on *Uru*, *Darśana* and *Svarūpa*
 
 ```

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two playgrounds in your browser tab: Brihaspati and MantraSutra — Paramtatv</title><meta name="description" content="Two of our projects now live as pages you can open and use straight away, with nothing to install. Brihaspati is a notebook for Sassembly, our Sanskrit-native RISC-V assembly language. MantraSutra is…">
+<title>Two playgrounds in your browser tab: Brihaspati and MantraSutra — Paramtatv</title><meta name="description" content="Two of our projects now live as pages you can open and use straight away, with nothing to install. Brihaspati is a notebook for Sassembly, our RISC-V assembly language with Sanskrit keywords. MantraSutra is…">
 <link rel="canonical" href="https://paramtatv.github.io/blog/playgrounds/">
 <meta property="og:title" content="Two playgrounds in your browser tab: Brihaspati and MantraSutra">
 <meta property="og:url" content="https://paramtatv.github.io/blog/playgrounds/">
@@ -19,7 +19,7 @@
 <script src="/assets/theme.js"></script></head>
 <body><header class="bh"><div class="bw"><a class="brand" href="/"><span class="deva">परमतत्त्वम्</span> Paramtatv</a>
 <span class="mark" aria-hidden="true">॥</span><a href="../">Blog</a><a href="../feed.xml">Feed</a></div></header>
-<main class="bw" lang="en"><article><h1>Two playgrounds in your browser tab: Brihaspati and MantraSutra</h1><p class="meta"><time datetime="2026-10-14">2026-10-14</time> · Paramtatva <span class="tag">sassembly</span><span class="tag">brihaspati</span><span class="tag">mantrasutra</span><span class="tag">webassembly</span><span class="tag">sanskrit</span></p><p class="trans"><a href="../playgrounds-sa/" hreflang="sa" lang="sa">संस्कृतम्</a> <a href="../playgrounds-hi/" hreflang="hi" lang="hi">हिन्दी</a></p><div class="post"><p>Two of our projects now live as pages you can open and use straight away, with nothing to install. <strong>Brihaspati</strong> is a notebook for Sassembly, our Sanskrit-native RISC-V assembly language. <strong>MantraSutra</strong> is a workbench for formulas and verse. Both do their real work inside the browser tab.</p>
+<main class="bw" lang="en"><article><h1>Two playgrounds in your browser tab: Brihaspati and MantraSutra</h1><p class="meta"><time datetime="2026-10-14">2026-10-14</time> · Paramtatva <span class="tag">sassembly</span><span class="tag">brihaspati</span><span class="tag">mantrasutra</span><span class="tag">webassembly</span><span class="tag">sanskrit</span></p><p class="trans"><a href="../playgrounds-sa/" hreflang="sa" lang="sa">संस्कृतम्</a> <a href="../playgrounds-hi/" hreflang="hi" lang="hi">हिन्दी</a></p><div class="post"><p>Two of our projects now live as pages you can open and use straight away, with nothing to install. <strong>Brihaspati</strong> is a notebook for Sassembly, our RISC-V assembly language with Sanskrit keywords. <strong>MantraSutra</strong> is a workbench for formulas and verse. Both do their real work inside the browser tab.</p>
 <h2>Brihaspati: a Sassembly notebook</h2>
 <p>Open <a href="https://paramtatv.github.io/brihaspati/">paramtatv.github.io/brihaspati</a>, write a cell and press <strong>चालय</strong> (Run). Here is what happens next:</p>
 <ol>
@@ -27,7 +27,7 @@
 <li>The compiler runs on <strong>yantra</strong>, our RV64 interpreter, compiled to WebAssembly. That module is 219,508 bytes.</li>
 <li>The program the compiler emits then runs on the same interpreter, in a background worker of the same tab.</li>
 </ol>
-<p>The interpreter starts with an <strong>empty import object</strong>. It is given no system call, no clock and no socket. The compiler, the interpreter and the native runner are each pinned by sha256.</p>
+<p>The interpreter starts with an <strong>empty import object</strong>. It is given no system call, no clock and no socket. The compiler, the interpreter and the host runner are each pinned by sha256.</p>
 <p>A cell looks like this. It prints the byte 88 (<code>X</code>) and returns 7:</p>
 <pre><code>मण्डलम् शृङ्खला ॥
 आयातः अष्टक ।
@@ -39,7 +39,7 @@
 इति
 </code></pre>
 <p>The names are words. <code>अष्टकॱमुद्रणम्</code> prints an octet and <code>प्रत्यागमनम्</code> returns. Compiling this cell takes 73,268,811 guest instructions and running it takes 44.</p>
-<p><strong>The browser result equals the native result.</strong> For every sample cell, the emitted program's sha256, the output, the status, the instruction counts, the guest RAM and the heap high-water mark are identical in the browser and in a native run. A test checks all 19 sample cells, and before it starts it confirms that it really does catch a flipped field. We also checked the live page. We opened the <em>अङ्कगणितम्</em> (arithmetic) example and pressed <strong>सर्वं चालय</strong> (Run all) in headless Chrome. All eight code cells compiled and ran, and every one was marked <em>रक्षितेन समम्</em>: equal to the saved native output. The whole notebook took 69 seconds.</p>
+<p><strong>The browser result equals the host result.</strong> For every sample cell, the emitted program's sha256, the output, the status, the instruction counts, the guest RAM and the heap high-water mark are identical in the browser and in a host run. A test checks all 19 sample cells, and before it starts it confirms that it really does catch a flipped field. We also checked the live page. We opened the <em>अङ्कगणितम्</em> (arithmetic) example and pressed <strong>सर्वं चालय</strong> (Run all) in headless Chrome. All eight code cells compiled and ran, and every one was marked <em>रक्षितेन समम्</em>: equal to the saved host output. The whole notebook took 69 seconds.</p>
 <p>The notebook has:</p>
 <ul>
 <li>code cells and Markdown note cells, which you can edit, run one at a time or all together, add, delete and move;</li>
