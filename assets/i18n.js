@@ -6,7 +6,7 @@
    of the things it built, so the two sites are separate: neither shares the
    other's keys, and a change to one cannot silently move the other.
 
-   The Sanskrit here is careful but is not a native speaker's, and the dedication
+   The Sanskrit here is careful but is not a first-language speaker's, and the dedication
    most of all wants review by someone who reads Sanskrit properly.
    ──────────────────────────────────────────────────────────────────────────── */
 (function () {
@@ -60,7 +60,7 @@
       'pt.sy.c2.b': 'संस्कृतयन्त्रे अङ्कमाला आरम्भः सीमा च — यथा प्रत्याहारः आदिवर्णः अनुबन्धश्च। एकम् एव आकारः, द्वयोः स्थानयोः।',
       'pt.sy.c3.h': 'कारकं शब्दे',
       'pt.sy.c3.b': 'विभक्तिः पदस्य भूमिकां वहति, अतः स्थानं भारवाहकं न। यत् व्याकरणे सत्यं, तत् निर्देशसमुच्चये अपि सत्यम्।',
-      'pt.sy.b1': 'वयं प्रथमं स्वदेशीयं रचनासाधनम् अरचयाम — सङ्कलकः यः स्वभाषया लिखितः, स्वमेव सङ्कलयति, स्वकीयं बिम्बं च अष्टकपर्यन्तं पुनः रचयति। न तु स्वाश्रयत्वं प्रभावशालि इति, अपि तु यत् साधनं स्वमूलात् पुनः रचयितुं न शक्यते, तत् साधनम् अद्यापि न ज्ञातम्।',
+      'pt.sy.b1': 'वयं प्रथमं सङ्कलकम् अरचयाम — स्वभाषया लिखितः सः स्वमेव सङ्कलयति, स्वकीयं बिम्बं च अष्टकपर्यन्तं पुनः रचयति। न तु स्वाश्रयत्वं प्रभावशालि इति, अपि तु यत् साधनं स्वमूलात् पुनः रचयितुं न शक्यते, तत् साधनम् अद्यापि न ज्ञातम्।',
       'pt.ev.h': 'ततः, सर्वेभ्यः',
       'pt.ev.b1': 'रचनासाधने सिद्धे, कोऽपि जालस्य, अन्तर्जालस्य, तेषां च उपकरणानां यत्र अन्यत् सर्वं तिष्ठति — तेषां मूलाधाराय दक्षं तन्त्रांशं रचयितुं शक्नोति। अधुना कृत्रिमप्रज्ञया सङ्केतकर्तृभिश्च सह, तस्मिन्नेव व्याकरणे कार्यं कुर्वद्भिः।',
       'pt.ev.c1.h': 'जालस्य मूलाधारः',
@@ -124,7 +124,7 @@
       'pt.sy.c2.b': 'A run in Sassembly is a start and a bound — exactly as a pratyāhāra is a first phoneme and a marker. One idea, in two places two thousand years apart.',
       'pt.sy.c3.h': 'The role is in the word',
       'pt.sy.c3.b': 'Case endings carry the role an operand plays, so position is not load-bearing. What is true of the grammar is true of the instruction set.',
-      'pt.sy.b1': 'We built the native builder first — a compiler written in its own language, which compiles itself and reproduces its own binary to the octet. Not because self-hosting is impressive, but because a system you cannot rebuild from its own source is a system you do not yet understand.',
+      'pt.sy.b1': 'We built the compiler first — written in its own language, it compiles itself and reproduces its own binary to the octet. Not because self-hosting is impressive, but because a system you cannot rebuild from its own source is a system you do not yet understand.',
       'pt.ev.h': 'And then, for everyone',
       'pt.ev.b1': 'With the builder in place, anyone can make efficient software for the backbone of the web, the internet, and the utilities everything else rests on — now alongside AI and coding agents working in the same grammar.',
       'pt.ev.c1.h': 'The backbone of the web',
@@ -136,7 +136,7 @@
       'pt.inv.h': 'Unlock the deep mysteries of the universe with Sanskrit and computers.',
       'pt.inv.b': 'The sutra gave the order. The order gave the builder. The builder is yours.',
       'pt.inv.now': 'And now it <a href="/sassembly/playground.html">opens in a browser</a> — there is nothing to install.',
-      'pt.inv.ga': 'Sassembly v1.2.1 is now generally available — native packages for Linux x86-64 and macOS, <a href="/sassembly/downloads.html">ready to download</a>.',
+      'pt.inv.ga': 'Sassembly v1.2.1 is now generally available — packages for Linux x86-64 and macOS, <a href="/sassembly/downloads.html">ready to download</a>.',
       'pt.inv.cta': 'See Sassembly',
       'pt.foot': 'Paramtatv — by the grace of Sadgurudev, offered to all.'
     },
@@ -188,7 +188,7 @@
       'pt.sy.c2.b': 'Sassembly में एक रन आरंभ और सीमा है — ठीक जैसे प्रत्याहार एक आदि वर्ण और एक अनुबंध है। एक ही विचार, दो हज़ार वर्ष अलग दो जगहों पर।',
       'pt.sy.c3.h': 'भूमिका शब्द में है',
       'pt.sy.c3.b': 'विभक्ति ऑपरैंड की भूमिका ढोती है, इसलिए स्थान भार नहीं उठाता। जो व्याकरण में सत्य है, वही निर्देश-समुच्चय में भी।',
-      'pt.sy.b1': 'हमने पहले स्वदेशी बिल्डर बनाया — एक कंपाइलर जो अपनी ही भाषा में लिखा है, स्वयं को कंपाइल करता है, और अपनी बाइनरी को ऑक्टेट तक दोबारा बनाता है। इसलिए नहीं कि स्व-आश्रय प्रभावशाली है, बल्कि इसलिए कि जिस तंत्र को आप उसके स्रोत से दोबारा नहीं बना सकते, उसे आपने अभी समझा नहीं है।',
+      'pt.sy.b1': 'हमने पहले कंपाइलर बनाया — जो अपनी ही भाषा में लिखा है, स्वयं को कंपाइल करता है, और अपनी बाइनरी को ऑक्टेट तक दोबारा बनाता है। इसलिए नहीं कि स्व-आश्रय प्रभावशाली है, बल्कि इसलिए कि जिस तंत्र को आप उसके स्रोत से दोबारा नहीं बना सकते, उसे आपने अभी समझा नहीं है।',
       'pt.ev.h': 'और फिर, सबके लिए',
       'pt.ev.b1': 'बिल्डर तैयार होने पर कोई भी वेब, इंटरनेट और उन उपकरणों के मूलाधार के लिए कुशल सॉफ़्टवेयर बना सकता है जिन पर बाक़ी सब टिका है — अब AI और कोडिंग एजेंट के साथ, उसी व्याकरण में काम करते हुए।',
       'pt.ev.c1.h': 'वेब का मूलाधार',
@@ -200,7 +200,7 @@
       'pt.inv.h': 'संस्कृत और कंप्यूटर से ब्रह्मांड के गहरे रहस्य खोलें।',
       'pt.inv.b': 'सूत्र ने क्रम दिया। क्रम ने बिल्डर दिया। बिल्डर आपका है।',
       'pt.inv.now': 'और अब यह <a href="/sassembly/playground.html">ब्राउज़र में ही</a> खुलता है — कुछ इंस्टॉल करने को नहीं।',
-      'pt.inv.ga': 'Sassembly v1.2.1 अब सामान्य रूप से उपलब्ध है — Linux x86-64 और macOS के लिए नेटिव पैकेज, <a href="/sassembly/downloads.html">डाउनलोड के लिए तैयार</a>।',
+      'pt.inv.ga': 'Sassembly v1.2.1 अब सामान्य रूप से उपलब्ध है — Linux x86-64 और macOS के लिए पैकेज, <a href="/sassembly/downloads.html">डाउनलोड के लिए तैयार</a>।',
       'pt.inv.cta': 'Sassembly देखें',
       'pt.foot': 'परमतत्त्व — सद्गुरुदेव की कृपा से, सबको समर्पित।'
     }
