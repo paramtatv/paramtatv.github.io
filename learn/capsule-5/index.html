@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule 5: Build and run your program on a cloud server — Learn Sanskrit as a system — Paramtatv</title>
+<meta name="description" content="Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler&#x27;s self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test.">
+<link rel="canonical" href="https://paramtatv.github.io/learn/capsule-5/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="ParamTatva">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatv"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Capsule 5: Build and run your program on a cloud server"><meta property="og:description" content="Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler&#x27;s self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test."><meta property="og:url" content="https://paramtatv.github.io/learn/capsule-5/">
+<meta property="og:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Paramtatv card: Learn Sanskrit as a system">
+<meta property="og:video" content="https://www.youtube.com/watch?v=PeDjZwRV3Y4">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="Capsule 5: Build and run your program on a cloud server"><meta name="twitter:description" content="Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler&#x27;s self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test."><meta name="twitter:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta name="twitter:image:alt" content="Paramtatv card: Learn Sanskrit as a system">
+<link rel="prev" href="https://paramtatv.github.io/learn/capsule-4/part-2/"><link rel="next" href="https://paramtatv.github.io/learn/capsule-6/"><link rel="up" href="https://paramtatv.github.io/learn/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paramtatv.github.io/#org","name":"ParamTatva","url":"https://paramtatv.github.io/","sameAs":["https://x.com/sanskritAI","https://www.linkedin.com/company/107551600/","https://github.com/paramtatv"]},{"@type":"LearningResource","@id":"https://paramtatv.github.io/learn/capsule-5/#lesson","url":"https://paramtatv.github.io/learn/capsule-5/","name":"Capsule 5: Build and run your program on a cloud server","headline":"Capsule 5. Build and run your program on a cloud server","description":"Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler's self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test.","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"teaches":["what a Linux x86-64 server needs for the Sassembly package","checking a download against its SHA-256 checksum file","building and running a program and reading its exit code","running a job on a schedule with cron, with a log, and keeping the code in git","checking that the compiler rebuilds itself to the same bytes"],"position":5,"image":"https://paramtatv.github.io/panini/1.1.1/og.jpg","isPartOf":{"@type":"Course","@id":"https://paramtatv.github.io/learn/#course","name":"Learn Sanskrit as a system, step by step","url":"https://paramtatv.github.io/learn/","description":"A step-by-step path from the 14 Māheśvara Sūtras to reading Pāṇini's rules and writing programs in Sanskrit.","provider":{"@id":"https://paramtatv.github.io/#org"}},"publisher":{"@id":"https://paramtatv.github.io/#org"},"video":{"@id":"https://paramtatv.github.io/learn/capsule-5/#video"},"isBasedOn":"https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1"},{"@type":"VideoObject","@id":"https://paramtatv.github.io/learn/capsule-5/#video","name":"Capsule 5: Build and run your Sanskrit program on a Linux server | Learn Sanskrit as a system","description":"Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler's self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test.","thumbnailUrl":["https://i.ytimg.com/vi/PeDjZwRV3Y4/hqdefault.jpg"],"uploadDate":"2026-12-17T16:51:00+05:30","duration":"PT8M50S","contentUrl":"https://www.youtube.com/watch?v=PeDjZwRV3Y4","embedUrl":"https://www.youtube-nocookie.com/embed/PeDjZwRV3Y4","inLanguage":"en","publisher":{"@id":"https://paramtatv.github.io/#org"},"hasPart":[{"@type":"Clip","name":"Intro","startOffset":0,"endOffset":20,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=0s"},{"@type":"Clip","name":"Opening","startOffset":19,"endOffset":68,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=19s"},{"@type":"Clip","name":"Step 1 · What you need: a Linux x86-64 server and SSH","startOffset":68,"endOffset":166,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=68s"},{"@type":"Clip","name":"Step 2 · Install the package and check its SHA-256","startOffset":166,"endOffset":242,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=166s"},{"@type":"Clip","name":"Step 3 · Build and run a program from Capsule 4","startOffset":241,"endOffset":312,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=241s"},{"@type":"Clip","name":"Step 4 · Run it on a schedule with cron, keep logs, keep the code in git","startOffset":311,"endOffset":388,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=311s"},{"@type":"Clip","name":"Step 5 · Why you can trust the build","startOffset":388,"endOffset":500,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=388s"},{"@type":"Clip","name":"Next: Capsule 6","startOffset":500,"endOffset":516,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=500s"},{"@type":"Clip","name":"Outro","startOffset":516,"endOffset":530,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=516s"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paramtatv","item":"https://paramtatv.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://paramtatv.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Capsule 5","item":"https://paramtatv.github.io/learn/capsule-5/"}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/learn/assets/lesson-v2.css">
+<script type="application/json" id="lesson-config">{"videoId":"PeDjZwRV3Y4","url":"https://paramtatv.github.io/learn/capsule-5/","title":"Capsule 5: Build and run your program on a cloud server","shareText":"Capsule 5: Build and run your program on a cloud server — Learn Sanskrit as a system, step by step","chapters":[{"t":0,"target":"intro"},{"t":19.6,"target":"intro"},{"t":68.259,"target":"step-1"},{"t":166.277,"target":"step-2"},{"t":241.973,"target":"step-3"},{"t":311.589,"target":"step-4"},{"t":388.139,"target":"step-5"},{"t":500.053,"target":"next"},{"t":516.2,"target":"test"}]}</script>
+<script src="/learn/assets/lesson-v2.js" defer></script>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/capsule-5/" lang="en" selected>English</option><option value="/learn/sa/" lang="sa">संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/sa/">संस्कृतम्</a></noscript> <a class="btn btn--sm" href="/learn/">All capsules</a></div></header>
+<main class="lesson">
+<div class="wrap">
+<div class="player"><div class="player__box"><div class="player__frame"><iframe id="yt-frame" src="https://www.youtube-nocookie.com/embed/PeDjZwRV3Y4?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="Video: Capsule 5: Build and run your Sanskrit program on a Linux server | Learn Sanskrit as a system" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><button type="button" class="player__close" aria-label="Close the small player">×</button></div></div></div>
+<p class="player__note">Narration: synthetic voice. · <a href="https://youtu.be/PeDjZwRV3Y4" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="/learn/">All capsules</a></p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600">Where the demo runs: a Linux x86-64 container (Ubuntu 24.04) on the author's Mac, standing in for a cloud server. No cloud server was used. The same commands apply on a DigitalOcean droplet or an AWS EC2 instance with Ubuntu on x86-64.</p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600"><a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">The package and its checksums: the Sassembly release v1.2.1-1 on GitHub</a></p>
+</div>
+<nav class="stepbar" aria-label="Steps of this capsule"><div class="wrap stepbar__in"><ol class="stepbar__list">
+<li><a href="#intro" data-target="intro" data-seek="0">Intro</a></li>
+<li><a href="#step-1" data-target="step-1" data-seek="68.259">1 · Server</a></li>
+<li><a href="#step-2" data-target="step-2" data-seek="166.277">2 · Checksum</a></li>
+<li><a href="#step-3" data-target="step-3" data-seek="241.973">3 · Build and run</a></li>
+<li><a href="#step-4" data-target="step-4" data-seek="311.589">4 · cron and git</a></li>
+<li><a href="#step-5" data-target="step-5" data-seek="388.139">5 · Self-check</a></li>
+<li><a href="#next" data-target="next" data-seek="500.053">Next</a></li>
+<li><a href="#test" data-target="test">Test</a></li>
+</ol><button type="button" class="follow" id="follow" aria-pressed="true" hidden>Follow<span class="follow__long">&nbsp;video</span></button></div>
+<div class="stepbar__progress" aria-hidden="true"><span></span></div></nav>
+<div class="wrap"><div class="col">
+<section id="intro" class="block" aria-labelledby="intro-h">
+<p class="eyebrow">Learn Sanskrit as a system · Capsule 5 of 8</p>
+<h1 id="intro-h">Capsule 5. Build and run your program on a cloud server</h1>
+<h3>What you will learn</h3>
+<p>After this capsule you can install Sassembly on a Linux server and check that the package is the one the project published. You can build a program from Capsule 4, run it, and read its exit code. You can run the program on a schedule, keep a log of every run, and keep the code in git. You can also repeat one check that shows the compiler rebuilds itself to the same bytes.</p>
+<p>The capsule is 8 to 10 minutes of video and has five lessons.</p>
+<h3>Where the demo runs</h3>
+<p>The demo in this capsule does not use a cloud server. It runs in a Linux x86-64 container on the author's Mac. The container is Ubuntu 24.04 for the x86-64 processor, and it stands in for a cloud server. The same commands apply on a DigitalOcean droplet or an AWS EC2 instance that runs Ubuntu on an x86-64 processor. No cloud account was created for this capsule.</p>
+<p>Every command in this capsule was run in that container. The outputs shown are the real outputs. The full logs are in <code>capsule-05/runs/</code>. The commands are collected in <code>COMMANDS-v1.md</code>.</p>
+<h3>What you need from Capsule 4</h3>
+<ul><li>A <code>.t1</code> file is a Sassembly program.</li><li><code>sassembly-build</code> turns it into an image. <code>sassembly-run</code> runs the image.</li><li>The number that the entry routine gives is the status of the run.</li></ul>
+<h3>Two notes on the outputs</h3>
+<ul><li><code>sassembly-build</code> prints two progress lines: the entry it uses, and the name and size of the image it wrote. The outputs below leave them out. They are in the logs.</li><li>When a program takes no command-line arguments, <code>sassembly-run</code> prints a notice line that begins <code>args: not handed over</code>. It is a notice, not an error. Capsule 4 explains it. Below, the line is shortened to <code>args: not handed over …</code>.</li></ul>
+<div class="check" id="not-as-written"><h3>What did not work as written, and what was not tested</h3><p>The lessons below say where the recorded run differed from the project's documents. In short:</p><ul><li>The README's download line uses <code>gh</code>, the GitHub command-line tool. On a fresh server it asks for a GitHub login and stops (Lesson 2).</li><li>The README downloads the tag <code>v1.2.1</code>. The release is published under the tag <code>v1.2.1-1</code>. The lesson downloads the same two files with <code>curl</code> from the release <code>v1.2.1-1</code>, with no login (Lesson 2).</li><li>The self-rebuild command in the guide <code>docs/safety-and-verification.md</code> was written for v1.1.0 and has no <code>YANTRA_STEPS</code>. Without it the run stopped at the default limit of 1,000,000 instructions, with no image. The lesson adds the value that <code>tools/fixpoint.sh</code> uses (Lesson 5).</li><li>The README gives 1,146,370 octets for the v1.2 Stage 1 image. The v1.2.1 image that the check rebuilt is 1,161,026 octets (Lesson 5).</li><li>No real cloud server was used. SSH and <code>scp</code> were not run against a server, the cron service was started by hand in the container, and the times were measured under x86-64 emulation on an Apple silicon Mac (Lessons 1, 3 and 4).</li></ul></div>
+<h3>How to use this page</h3>
+<p>The video and the text follow the same steps. While the video plays, the page moves to the step being taught and marks it in the step bar. Scroll on your own at any time; the page waits a few seconds before it follows the video again. Turn off "Follow video" to stop the page from moving. Choose a step in the step bar to play the video from that step.</p>
+<p class="pnav"><a href="/learn/capsule-4/part-2/">← Previous: Capsule 4, Part 2</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-6/">Next: Capsule 6, Store your data with KoshaDB</a></p>
+</section>
+<section id="step-1" class="block step" aria-labelledby="step-1-h">
+<p class="eyebrow">Capsule 5 · Step 1 of 5</p>
+<h2 id="step-1-h">Lesson 1. What you need: a Linux x86-64 server and SSH</h2>
+<h3>Goal</h3>
+<p>After this lesson you can say what kind of server Sassembly needs, how you reach it, and how to check its processor type.</p>
+<h3>The server</h3>
+<p>The Sassembly v1.2.1 release has packages for three systems: Linux x86-64, macOS on Apple silicon, and macOS on Intel. There is no Windows package and no Linux package for ARM processors in v1.2.1.</p>
+<p>So a cloud server for this capsule must run Linux on an x86-64 processor. Two common providers are DigitalOcean and AWS.</p>
+<div class="tbl"><table><thead><tr><th>Provider</th><th>Name of a server</th><th>What its documentation says</th></tr></thead><tbody><tr><td>DigitalOcean</td><td>a droplet</td><td>Go to the Create Droplet page. Choose a datacenter region, an image (the OS images include Ubuntu), and a plan (memory, storage and CPU cores). Choose SSH keys or a password. When the droplet is ready, the control panel shows its IP address.</td></tr><tr><td>AWS</td><td>an EC2 instance</td><td>Open the EC2 console and choose Launch instance. Choose an operating system image (an AMI) and an instance type. Choose or create a key pair. The default security group allows SSH. An AMI is specific to a processor architecture, and the AMI must be compatible with the instance type.</td></tr></tbody></table></div>
+<p>The sources are the providers' own pages, listed in <code>FACTS-v1.md</code> (section P). Follow those pages for the details. They change from time to time. This capsule gives no prices.</p>
+<p>A cloud server costs money while it exists. The AWS tutorial ends with a clean-up step: terminating the instance stops the charges for it. Remove any server you no longer need.</p>
+<h3>SSH</h3>
+<p>You reach the server with SSH, a program that opens a terminal on another computer. You need three things: the server's address, a user name, and a key or password.</p>
+<div class="tbl"><table><thead><tr><th>Server</th><th>Default user name</th><th>Source</th></tr></thead><tbody><tr><td>DigitalOcean droplet with Ubuntu</td><td><code>root</code></td><td>DigitalOcean, "Connect with SSH"</td></tr><tr><td>AWS EC2 instance with Ubuntu</td><td><code>ubuntu</code></td><td>AWS, "General connection prerequisites"</td></tr></tbody></table></div>
+<p>The command has this shape:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>ssh USER@ADDRESS                    # DigitalOcean: ssh root@YOUR-DROPLET-IP
+ssh -i KEY.pem USER@ADDRESS         # AWS: ssh -i KEY.pem ubuntu@YOUR-PUBLIC-DNS</code></pre>
+<p>AWS asks you to protect the key file first with <code>chmod 400 KEY.pem</code>. This capsule did not connect to a real cloud server. The SSH lines above follow the providers' pages and were not run.</p>
+<h3>Worked example: check the processor</h3>
+<p>The first command on any new server checks the processor type.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ uname -m
+x86_64
+$ . /etc/os-release &amp;&amp; echo "$PRETTY_NAME"
+Ubuntu 24.04.5 LTS</code></pre>
+<p><code>x86_64</code> is the name Linux gives to the x86-64 processor. If the server prints <code>aarch64</code>, it has an ARM processor, and the v1.2.1 Linux package will not run on it.</p>
+<h3>The tools the lessons use</h3>
+<p>The lessons use <code>curl</code> to download, <code>git</code> to keep the code, and <code>cron</code> to run the program on a schedule. A bare Ubuntu 24.04 container has none of them. On a server, install them with the package manager:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sudo apt-get update &amp;&amp; sudo apt-get install -y curl ca-certificates git cron</code></pre>
+<p>In the container the user is <code>root</code>, so the command ran without <code>sudo</code>.</p>
+<div class="try"><h3>Try it</h3>
+<p>On your server, run <code>uname -m</code>. What must it print before you install the Linux package?</p>
+<details><summary>Show the answer</summary><p><code>x86_64</code> (run log <code>runs/run-07-tryit-v1.log</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>Why does a server with an ARM processor not work for this capsule?</p>
+<details><summary>Show the answer</summary><p>The v1.2.1 release has no Linux package for ARM processors. The Linux package is for x86-64 only.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 1"><h3>Check it yourself</h3><p>Check the server and the sources yourself.</p><ul><li><b>Your server.</b> Run <code>uname -m</code>. It must print <code>x86_64</code>. If it prints <code>aarch64</code>, the v1.2.1 Linux package will not run on it.</li><li><b>The packages.</b> The Getting started guide at commit 099426e, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27-L32" target="_blank" rel="noopener"><code>docs/getting-started.md</code> lines 27 to 32</a>, lists the v1.2.1 packages and says there is no Windows build and no Linux aarch64 package.</li><li><b>The providers' pages.</b> DigitalOcean: <a href="https://docs.digitalocean.com/products/droplets/how-to/create/" target="_blank" rel="noopener">Create a Droplet</a> and <a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-ssh/" target="_blank" rel="noopener">Connect with SSH</a>. AWS: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" target="_blank" rel="noopener">Get started with Amazon EC2</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html" target="_blank" rel="noopener">General connection prerequisites</a> (user name <code>ubuntu</code>, <code>chmod 400</code>).</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 2 downloads the package and checks that it is the published file.</p>
+</section>
+<section id="step-2" class="block step" aria-labelledby="step-2-h">
+<p class="eyebrow">Capsule 5 · Step 2 of 5</p>
+<h2 id="step-2-h">Lesson 2. Install the package and check its SHA-256</h2>
+<h3>Goal</h3>
+<p>After this lesson you can download the Sassembly v1.2.1 Linux package, check it against the published checksum, unpack it, and run its example.</p>
+<h3>What a checksum is</h3>
+<p>A SHA-256 checksum is a 64-character number computed from every byte of a file. If one byte of the file changes, the checksum changes. The project publishes the checksum of each package in a file named <code>SHA256SUMS-v1.2.1</code>. You compute the checksum of the file you downloaded and compare the two. If they are equal, you have the published file.</p>
+<p>The same checksum for the Linux package also appears in the project's Getting started guide: <code>d427aec1…239194a</code>. So you can compare against two places.</p>
+<h3>The commands in the README</h3>
+<p>The README at commit 099426e gives five lines (README lines 40 to 44). With the target <code>x86_64-linux</code> filled in, they are:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>V=v1.2.1; T=…-$V-x86_64-linux.tar.gz
+gh release download $V -R paramtatv/sassembly -p "$T" -p SHA256SUMS-$V
+grep " $T\$" SHA256SUMS-$V | sha256sum -c -
+tar xzf $T &amp;&amp; cd $PKG
+bin/sassembly-build -o n.elf example/namaste.t1 &amp;&amp; bin/sassembly-run n.elf</code></pre>
+<p>On this page, <code>$T</code> stands for the file name of the Linux x86-64 package (<code>.tar.gz</code>), and <code>$PKG</code> for the folder it unpacks to. Both full names are on the release page <code>v1.2.1-1</code>.</p>
+<p>The second line did not work on a fresh server, for two reasons:</p>
+<ol><li><code>gh</code> is the GitHub command-line tool. It asks you to log in to GitHub first. In the container it printed <code>To get started with GitHub CLI, please run:  gh auth login</code> and stopped.</li><li>The release is published under the tag <code>v1.2.1-1</code>, not <code>v1.2.1</code>. The README links to it as <code>releases/tag/v1.2.1-1</code> (README line 37). GitHub's public release list has no release with the tag <code>v1.2.1</code>.</li></ol>
+<p>So the lesson downloads the same two files with <code>curl</code> from the release page <code>v1.2.1-1</code>. No GitHub login is needed. The other README lines are used exactly as written.</p>
+<h3>Worked example: download, check, unpack, run</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ V=v1.2.1; T=…-$V-x86_64-linux.tar.gz
+$ curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/$T
+$ curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/SHA256SUMS-$V
+$ grep " $T\$" SHA256SUMS-$V | sha256sum -c -
+…x86_64-linux.tar.gz: OK
+$ tar xzf $T &amp;&amp; cd $PKG
+$ cat lib/VERSION
+v1.2.1 x86_64-linux
+$ bin/sassembly-build -o n.elf example/namaste.t1 &amp;&amp; bin/sassembly-run n.elf
+namaste
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }</code></pre>
+<p>Read the check line from left to right. <code>grep</code> picks the line for the Linux package out of <code>SHA256SUMS-v1.2.1</code>. <code>sha256sum -c -</code> computes the checksum of the downloaded file and compares it with that line. <code>OK</code> means they are equal.</p>
+<p>The downloaded file is 8,056,421 octets. Unpacked, the folder holds <code>bin/</code> (the two commands), <code>lib/</code> (the compiler and the translator, prepared for x86-64 Linux), <code>example/</code>, the licence files and a second <code>SHA256SUMS</code>.</p>
+<h3>A second check: every file inside the package</h3>
+<p>The package carries its own <code>SHA256SUMS</code>, with one line for each file in it.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sha256sum -c SHA256SUMS
+./bin/sassembly-build: OK
+./bin/sassembly-run: OK
+./COMMERCIAL-LICENSE.md: OK
+./example/namaste.t1: OK
+…
+./README-BIN.txt: OK</code></pre>
+<p>All 11 lines end in <code>OK</code>. The full list is in <code>runs/run-02-inside-v1.log</code>.</p>
+<p>The package needs only <code>sh</code>, <code>awk</code>, <code>od</code>, <code>grep</code> and <code>sha256sum</code>. Ubuntu has all of them.</p>
+<div class="try"><h3>Try it</h3>
+<p>Make a copy of the checksum file with one letter of the hash changed, and check again:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sed 's/^d427/e427/' SHA256SUMS-$V &gt; wrong-sums
+grep " $T\$" wrong-sums | sha256sum -c -</code></pre>
+<p>What does <code>sha256sum</code> print, and what is its exit code?</p>
+<details><summary>Show the answer</summary><p>The file name followed by <code>FAILED</code>, then <code>sha256sum: WARNING: 1 computed checksum did NOT match</code>; exit code 1 (run log <code>runs/run-07-tryit-v1.log</code>). Do not use a file that fails this check.</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>What does <code>OK</code> after the file name tell you, and what does it not tell you?</p>
+<details><summary>Show the answer</summary><p>It tells you that the file you downloaded has the same SHA-256 as the line in <code>SHA256SUMS-v1.2.1</code>, so no byte changed on the way. It does not tell you what the program does. Lesson 5 shows one check of the compiler itself.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 2"><h3>Check it yourself</h3><p>Compare the checksum with the published files.</p><ul><li><b>The release page.</b> Open <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">the release v1.2.1-1</a>. It lists the three packages, <code>sassembly-v1.2.1-stage1.elf</code> and <code>SHA256SUMS-v1.2.1</code>.</li><li><b>The published value.</b> In <code>SHA256SUMS-v1.2.1</code> the line for the Linux x86-64 package has the value <code>d427aec117b4ae7a41bc3837e92c079669d3f8cc4b515eccd6466d073239194a</code>. The Getting started guide, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27" target="_blank" rel="noopener"><code>docs/getting-started.md</code> line 27</a>, gives the same value.</li><li><b>On your machine.</b> <code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code> must print the file name and <code>OK</code>. On a Mac, use <code>shasum -a 256 -c -</code> (<a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L42" target="_blank" rel="noopener">README line 42</a>). The README's five install lines are <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L40-L44" target="_blank" rel="noopener">README lines 40 to 44</a>.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 3 builds and runs a program from Capsule 4 on the server.</p>
+</section>
+<section id="step-3" class="block step" aria-labelledby="step-3-h">
+<p class="eyebrow">Capsule 5 · Step 3 of 5</p>
+<h2 id="step-3-h">Lesson 3. Build and run a program from Capsule 4</h2>
+<h3>Goal</h3>
+<p>After this lesson you can build a <code>.t1</code> program on the server, run it, and read its exit code.</p>
+<h3>Put the commands on the PATH</h3>
+<p>The two commands are in the package's <code>bin/</code> folder. Add that folder to the PATH, so that you can type the command names from any folder:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>export PATH="$PKG/bin:$PATH"</code></pre>
+<p>Here <code>$PKG</code> stands for the full path of the package folder: <code>$HOME/</code> followed by the folder name. Write the path out in full, or set <code>PKG</code> to it first.</p>
+<p>To keep this for every new login, add the same line to the file <code>~/.bashrc</code>.</p>
+<h3>The program</h3>
+<p>The program is <code>p1-01-first.t1</code> from Capsule 4, Lesson 1. It keeps the word <span class="deva" lang="sa">नमः</span> as text, prints it one octet at a time in a loop, prints a new line, and gives 0. Make a folder for the job and copy the file into it as <code>first.t1</code>.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code><span class="deva" lang="sa">मण्डलम् प्रथमम् ॥</span>
+<span class="deva" lang="sa">आयातः अष्टक ।</span>
+
+<span class="deva" lang="sa">॰</span> The smallest useful program: print "<span class="deva" lang="sa">नमः</span>", a new line, and give 0.
+<span class="deva" lang="sa">सार्वजनिक वृत्तिः मुख्यम् ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः वाक्यम् ॱॱ अङ्कः अन्तः अ८ भवति उक्तम् नमः इति ।</span>
+    <span class="deva" lang="sa">चरः क्रमः ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">यावत् क्रमः न्यूनम् वाक्यम् ॱ दैर्घ्य आदि</span>
+        <span class="deva" lang="sa">चरः ग ॱॱ न६४ भवति अष्टकॱमुद्रणम् वाक्यम् अङ्कः क्रमः अन्तः ।</span>
+        <span class="deva" lang="sa">क्रमः भवति क्रमः योगः १ ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">चरः घ ॱॱ न६४ भवति अष्टकॱमुद्रणम् १० ।</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् ० ।</span>
+<span class="deva" lang="sa">इति</span></code></pre>
+<p>To copy a file from your own computer to the server, use <code>scp</code>, which comes with SSH: <code>scp first.t1 USER@ADDRESS:namaste-job/</code>. This line was not run against a real server.</p>
+<h3>Worked example: build, run, read the exit code</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mkdir -p ~/namaste-job &amp;&amp; cd ~/namaste-job
+$ sassembly-build -o first.elf first.t1
+$ ls -l first.elf
+-rwxr-xr-x 1 root root 585 Dec 17 09:55 first.elf
+$ sassembly-run first.elf; echo "exit code: $?"
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0</code></pre>
+<p>The image <code>first.elf</code> is 585 octets. The run prints <span class="deva" lang="sa">नमः</span>. The <code>halt:</code> line shows the status, 0. <code>echo "exit code: $?"</code> prints the exit code of the command just before it.</p>
+<h3>The exit code follows the status</h3>
+<p><code>sassembly-run</code> exits with 0 when the status is 0, and with 1 for any other status. The program <code>p1-02-status.t1</code> from Capsule 4 prints nothing and gives 7.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sassembly-build -o status.elf status.t1
+$ sassembly-run status.elf; echo "exit code: $?"
+args: not handed over …
+halt: Finisher { value: 471859, status: Some(7) }
+exit code: 1</code></pre>
+<p>An exit code of 1 is a report about the status. It is not a failure of the tool. The exit code matters on a server: a schedule, a script or a monitoring tool sees only the exit code.</p>
+<h3>How long a run takes</h3>
+<p>The first run of a new image prepares it for the processor and keeps the result in a cache folder under <code>~/.cache/</code>. Later runs use that cache. In the container, a later run of <code>first.elf</code> took 1.4 seconds of wall time. The container ran on an Apple silicon Mac through x86-64 emulation, so a real x86-64 server may be faster. This time was not measured on a real server.</p>
+<div class="try"><h3>Try it</h3>
+<p>Copy <code>p1-07-control.t1</code> from Capsule 4 to the server, build it and run it. What does it print, and what is the exit code?</p>
+<details><summary>Show the answer</summary><p>It prints <code>1 2 3 55 56</code> and the exit code is 0 (run log <code>runs/run-07-tryit-v1.log</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>A run prints <code>status: Some(3)</code>. What exit code does <code>sassembly-run</code> give?</p>
+<details><summary>Show the answer</summary><p>1. Every status other than 0 gives exit code 1.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 3"><h3>Check it yourself</h3><p>Check the exit-code rule yourself.</p><ul><li><b>The rule.</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L68" target="_blank" rel="noopener">Getting started, line 68</a>: <code>bin/sassembly-run</code> exits 0 when the halt status is 0, and 1 otherwise. "That is a report, not a tool failure."</li><li><b>Run it.</b> Build <code>p1-02-status.t1</code> from <a href="/learn/capsule-4/">Capsule 4</a> and run <code>sassembly-run status.elf; echo "exit code: $?"</code>. The halt line shows <code>Some(7)</code>, and the last line is <code>exit code: 1</code>.</li><li><b>The image size.</b> <code>ls -l first.elf</code> shows 585 octets for <code>first.t1</code>.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 4 runs the program on a schedule and keeps the code in git.</p>
+</section>
+<section id="step-4" class="block step" aria-labelledby="step-4-h">
+<p class="eyebrow">Capsule 5 · Step 4 of 5</p>
+<h2 id="step-4-h">Lesson 4. Run it on a schedule with cron, keep logs, keep the code in git</h2>
+<h3>Goal</h3>
+<p>After this lesson you can run a program at fixed times with cron, keep a log of every run, and keep the source code in a git repository.</p>
+<h3>A small script for one run</h3>
+<p>cron runs commands without a terminal, and it does not read your login settings such as <code>~/.bashrc</code>. Its PATH does not include the package's <code>bin/</code> folder. In the container, a cron job saw only the system folders: <code>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin</code>. So the job is written as a small script that uses full paths and writes everything to a log file. Save it as <code>~/namaste-job/run-job.sh</code>:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>#!/bin/sh
+# run-job.sh: run the program once and add the result to a log file.
+cd "$HOME/namaste-job" || exit 1
+mkdir -p logs
+{
+  echo "=== $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+  "$PKG/bin/sassembly-run" first.elf
+  echo "exit code: $?"
+} &gt;&gt; logs/run.log 2&gt;&amp;1</code></pre>
+<p>In the file, <code>$PKG</code> is written out in full: <code>$HOME/</code> followed by the package folder name. cron knows no <code>PKG</code> variable.</p>
+<p>Each run adds four parts to <code>logs/run.log</code>: a line with the time, the program's output, the <code>halt:</code> line, and the exit code. <code>&gt;&gt;</code> adds to the end of the file. <code>2&gt;&amp;1</code> sends error output to the same file.</p>
+<p>Make it executable with <code>chmod +x run-job.sh</code> and run it once by hand before you schedule it.</p>
+<h3>A cron line</h3>
+<p>cron is the Linux scheduler. Each user has a table of jobs, called a crontab. Each line has five time fields and then a command:</p>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Values</th><th><code>*</code> means</th></tr></thead><tbody><tr><td>minute</td><td>0–59</td><td>every minute</td></tr><tr><td>hour</td><td>0–23</td><td>every hour</td></tr><tr><td>day of month</td><td>1–31</td><td>every day</td></tr><tr><td>month</td><td>1–12</td><td>every month</td></tr><tr><td>day of week</td><td>0–7 (0 and 7 are Sunday)</td><td>every day of the week</td></tr></tbody></table></div>
+<p><code>* * * * *</code> means every minute. <code>*/5 * * * *</code> means every five minutes. <code>0 6 * * *</code> means at 06:00 every day.</p>
+<h3>Worked example: every minute, with a log</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ ( crontab -l 2&gt;/dev/null; echo '* * * * * $HOME/namaste-job/run-job.sh' ) | crontab -
+$ crontab -l
+* * * * * $HOME/namaste-job/run-job.sh</code></pre>
+<p>The first command keeps any lines already in the crontab and adds one. Two minutes later the log holds the run by hand and two runs by cron:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ cat logs/run.log
+=== 2026-12-17 09:55:51 UTC
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0
+=== 2026-12-17 09:56:01 UTC
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0
+=== 2026-12-17 09:57:01 UTC
+…</code></pre>
+<p>The cron runs start one second after the minute. The container ran cron for six minutes, and every run gave exit code 0. To stop the schedule, remove the table with <code>crontab -r</code>, or edit it with <code>crontab -e</code>.</p>
+<p>In the container, cron had to be installed and started by hand with <code>service cron start</code>, because a container starts no services. On an Ubuntu server, <code>apt-get install cron</code> installs the cron service. That step was not tested on a real server.</p>
+<h3>Keep the code in git</h3>
+<p>Keep the source, the script and a list of files to ignore in a git repository. The image and the logs are made from the source, so they stay out of git.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ git init -q &amp;&amp; printf '*.elf\nlogs/\n' &gt; .gitignore
+$ git add first.t1 status.t1 run-job.sh .gitignore
+$ git commit -q -m "First Sassembly job: build, run, schedule" &amp;&amp; git log --oneline
+f602477 First Sassembly job: build, run, schedule
+$ git status --short --ignored
+!! first.elf
+!! logs/
+!! status.elf</code></pre>
+<p><code>!!</code> marks ignored files. Before your first commit, tell git your name and e-mail with <code>git config --global user.name</code> and <code>git config --global user.email</code>. You can push the repository to GitHub or another host to keep a copy away from the server.</p>
+<div class="try"><h3>Try it</h3>
+<p>Change the cron line so that the job runs every five minutes. Wait ten minutes. At which minutes do the new lines in the log start?</p>
+<details><summary>Show the answer</summary><p>At minutes that are multiples of five (in the run: <code>10:10:01</code> and <code>10:15:01</code>), one second after the minute (run log <code>runs/run-07-tryit-v1.log</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>Why does <code>run-job.sh</code> call <code>sassembly-run</code> by its full path?</p>
+<details><summary>Show the answer</summary><p>The PATH that cron gives a job does not include the package's <code>bin/</code> folder.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 4"><h3>Check it yourself</h3><p>Check the schedule and the repository yourself.</p><ul><li><b>The crontab fields.</b> The <a href="https://manpages.ubuntu.com/manpages/noble/man5/crontab.5.html" target="_blank" rel="noopener">crontab(5) manual page for Ubuntu 24.04</a> lists the five time fields and the step form <code>*/N</code>.</li><li><b>Your log.</b> Two minutes after you add the line, <code>cat logs/run.log</code> shows one entry per minute, each one second after the minute, each ending <code>exit code: 0</code>.</li><li><b>Your repository.</b> <code>git status --short --ignored</code> marks <code>first.elf</code>, <code>status.elf</code> and <code>logs/</code> with <code>!!</code>.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 5 shows one check that you can run on the compiler itself.</p>
+</section>
+<section id="step-5" class="block step" aria-labelledby="step-5-h">
+<p class="eyebrow">Capsule 5 · Step 5 of 5</p>
+<h2 id="step-5-h">Lesson 5. Why you can trust the build</h2>
+<h3>Goal</h3>
+<p>After this lesson you can say what the compiler's self-rebuild check shows, and you can run it on your server.</p>
+<h3>The compiler rebuilds itself</h3>
+<p>The Sassembly compiler is written in Sassembly. A compiler that is written in its own language can compile its own source code. When it does, it should produce itself again: not a program that works the same way, but the same bytes. The README calls this a fixpoint (README lines 85 to 91).</p>
+<ul><li>Stage 1 is the compiler's own sources, compiled.</li><li>Stage 2 is Stage 1 compiling those same sources again.</li><li>Stage 2 must equal Stage 1, byte for byte.</li></ul>
+<p>The README gives the v1.2 Stage 1 image as 1,146,370 octets. The v1.2.1 release publishes its Stage 1 image as the file <code>sassembly-v1.2.1-stage1.elf</code>, which is 1,161,026 octets. The compiler in the Linux package was made from that file: its <code>README-BIN.txt</code> names the same SHA-256, <code>269ac263…24e1</code>.</p>
+<h3>Why it matters to you</h3>
+<p>If the compiler in your package rebuilds the published compiler image byte for byte from the published source code, then the compiler you run matches its source. You do not have to trust a description. You can run the check yourself.</p>
+<h3>Worked example: the check on the server</h3>
+<p>The commands follow the procedure in the project's guide <code>docs/safety-and-verification.md</code> (lines 76 to 87), with the v1.2.1 file names. Run them in your home folder after Lesson 2.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/sassembly-v1.2.1-stage1.elf
+grep " sassembly-v1.2.1-stage1.elf\$" SHA256SUMS-v1.2.1 | sha256sum -c -
+git clone -q https://github.com/paramtatv/sassembly &amp;&amp; cd sassembly &amp;&amp; git checkout -q 099426e
+sh tools/pack-corpus.sh corpus.blob crates/sadhana-t1/src/*.t1
+env -u YANTRA_INPUT_ENTRY YANTRA_INPUT=corpus.blob YANTRA_INPUT_NAME=<span class="deva" lang="sa">शृङ्खला</span> YANTRA_RAM=2684354560 YANTRA_STEPS=4000000000000 \
+    $PKG/lib/stage1.… &gt; sink 2&gt; log
+tail -1 log
+off=$(LC_ALL=C grep -abo "$(printf '\177ELF')" sink | head -n 1 | cut -d: -f1); len=$(wc -c &lt; sink | tr -d ' ')
+head -c $((len - 1)) sink | tail -c +$((off + 1)) &gt; s2.elf
+cmp s2.elf ~/sassembly-v1.2.1-stage1.elf &amp;&amp; echo FIXPOINT HOLDS</code></pre>
+<p><code>$PKG/lib/stage1.…</code> is the Stage 1 compiler file in the package's <code>lib/</code> folder. <code>ls $PKG/lib</code> shows its full name.</p>
+<p>The output in the container:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sassembly-v1.2.1-stage1.elf: OK
+packed 25 source(s), 5825090 octets -&gt; corpus.blob
+halt: Finisher { value: 78656307, status: Some(1200) }
+$ wc -c &lt; s2.elf
+1161026
+$ sha256sum s2.elf
+269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1  s2.elf
+FIXPOINT HOLDS</code></pre>
+<p>What each step does:</p>
+<ol><li>Download the published compiler image and check its SHA-256.</li><li>Get the compiler's source code at commit 099426e. Its 25 <code>.t1</code> files hold 53,974 lines.</li><li>Pack the sources into one input file.</li><li>Run the package's compiler on that input. Status 1200 means "built".</li><li>Cut the new image out of the output, the same way <code>bin/sassembly-build</code> does.</li><li>Compare it with the published image, byte for byte. <code>cmp</code> prints nothing when the files are equal, and <code>FIXPOINT HOLDS</code> follows.</li></ol>
+<p>Two notes from the run:</p>
+<ul><li>The guide's command, written for v1.1.0, has no <code>YANTRA_STEPS</code>. Without it the run stopped at the default limit of 1,000,000 instructions, with no image. The project's own script <code>tools/fixpoint.sh</code> sets <code>YANTRA_STEPS=4000000000000</code>, and with that value the run finished.</li><li>The compile took 2 minutes 8 seconds in the container, under x86-64 emulation on the Mac. <code>YANTRA_RAM=2684354560</code> sets the compiler's memory to 2.5 GiB. The container had 8 GiB. A server with less memory was not tested for this check.</li></ul>
+<div class="try"><h3>Try it</h3>
+<p>Run the check on your server. Does <code>cmp</code> print <code>FIXPOINT HOLDS</code>?</p>
+<details><summary>Show the answer</summary><p>Yes. In the container the run printed <code>FIXPOINT HOLDS</code> (run log <code>runs/run-05-selfcheck-v2.log</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>What does Stage 2 == Stage 1 mean?</p>
+<details><summary>Show the answer</summary><p>The compiler, compiling its own source code, produced exactly the bytes of itself.</p></details></div>
+<h3>Recap</h3>
+<ul><li>The server must run Linux on an x86-64 processor. Check with <code>uname -m</code>.</li><li>Download the package and <code>SHA256SUMS-v1.2.1</code> from the release <code>v1.2.1-1</code>, and check with <code>sha256sum -c</code>.</li><li>Build with <code>sassembly-build</code>, run with <code>sassembly-run</code>. The exit code is 0 for status 0 and 1 for any other status.</li><li>Write the job as a script with full paths, schedule it with a crontab line, and send its output to a log file.</li><li>Keep the source in git. Leave images and logs out.</li><li>The compiler rebuilds itself to the same bytes, and you can check it.</li></ul>
+<div class="check"><h3>Check yourself</h3>
+<ol><li>What does <code>uname -m</code> print on a server that can run the Linux package?</li><li>Which command checks the download against the published checksum?</li><li>A program gives status 0. What is the exit code of <code>sassembly-run</code>?</li><li>What does <code>*/5 * * * *</code> mean in a crontab?</li><li>Why are <code>*.elf</code> and <code>logs/</code> in <code>.gitignore</code>?</li><li>How many octets is the v1.2.1 compiler image that the check rebuilt?</li></ol>
+<details><summary>Show the answers</summary><ol><li><code>x86_64</code>.</li><li><code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code>.</li><li>0.</li><li>Every five minutes.</li><li>They are made from the source and from the runs. Only the source is kept.</li><li>1,161,026.</li></ol></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 5"><h3>Check it yourself</h3><p>Check the self-rebuild yourself.</p><ul><li><b>The published image.</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">The release v1.2.1-1</a> has <code>sassembly-v1.2.1-stage1.elf</code>. Its line in <code>SHA256SUMS-v1.2.1</code> is <code>269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1</code>, the value the rebuilt <code>s2.elf</code> had.</li><li><b>The fixpoint.</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L85-L91" target="_blank" rel="noopener">README lines 85 to 91</a> explain Stage 1, Stage 2 and the byte comparison. They give 1,146,370 octets for the v1.2 image; the v1.2.1 image is 1,161,026 octets.</li><li><b>The procedure.</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/safety-and-verification.md#L76-L87" target="_blank" rel="noopener"><code>docs/safety-and-verification.md</code> lines 76 to 87</a> (written for v1.1.0, without <code>YANTRA_STEPS</code>) and <a href="https://github.com/paramtatv/sassembly/blob/099426e/tools/fixpoint.sh#L173" target="_blank" rel="noopener"><code>tools/fixpoint.sh</code> line 173</a>, which sets <code>YANTRA_STEPS</code> to 4000000000000.</li></ul></aside>
+</section>
+
+<section id="next" class="block" aria-labelledby="next-h">
+<h2 id="next-h">Next</h2>
+<p>Capsule 6 stores data with KoshaDB on the same server: tables, queries through an SSH tunnel, and backups.</p>
+<p class="pnav"><a href="/learn/capsule-4/part-2/">← Previous: Capsule 4, Part 2</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-6/">Next: Capsule 6, Store your data with KoshaDB</a></p>
+</section>
+<section id="test" class="block" aria-labelledby="test-h">
+<h2 id="test-h">Test yourself</h2>
+<p>6 questions on this capsule. Choose one answer for each question. You see at once whether it is right, with a short reason. Nothing you choose leaves this page.</p>
+<ol class="quiz" id="quiz">
+<li class="q" id="q1" data-answer="2" data-why="No cloud server was used. The container ran Ubuntu 24.04 for x86-64, and the same commands apply on a droplet or an EC2 instance with Ubuntu on x86-64.">
+<fieldset><legend>Where did the demo in this capsule run?</legend>
+<label><input type="radio" name="q1" value="0"> <span>On a DigitalOcean droplet</span></label>
+<label><input type="radio" name="q1" value="1"> <span>On an AWS EC2 instance</span></label>
+<label><input type="radio" name="q1" value="2"> <span>In a Linux x86-64 container on the author's Mac, standing in for a cloud server</span></label>
+<label><input type="radio" name="q1" value="3"> <span>In the browser playground</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>In a Linux x86-64 container on the author's Mac, standing in for a cloud server.</b> No cloud server was used. The container ran Ubuntu 24.04 for x86-64, and the same commands apply on a droplet or an EC2 instance with Ubuntu on x86-64.</p></details>
+</li>
+<li class="q" id="q2" data-answer="0" data-why="x86_64 is Linux&#x27;s name for the x86-64 processor. The v1.2.1 release has no Linux package for ARM processors.">
+<fieldset><legend>What must uname -m print on a server before you install the v1.2.1 Linux package?</legend>
+<label><input type="radio" name="q2" value="0"> <span>x86_64</span></label>
+<label><input type="radio" name="q2" value="1"> <span>aarch64</span></label>
+<label><input type="radio" name="q2" value="2"> <span>arm64</span></label>
+<label><input type="radio" name="q2" value="3"> <span>Ubuntu</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>x86_64.</b> x86_64 is Linux's name for the x86-64 processor. The v1.2.1 release has no Linux package for ARM processors.</p></details>
+</li>
+<li class="q" id="q3" data-answer="1" data-why="gh stopped and asked for gh auth login, and GitHub has no release with the tag v1.2.1. The lesson downloads the same two files with curl from the release v1.2.1-1.">
+<fieldset><legend>Why did the README's gh release download line not work on a fresh server?</legend>
+<label><input type="radio" name="q3" value="0"> <span>The checksum file was missing</span></label>
+<label><input type="radio" name="q3" value="1"> <span>gh asks for a GitHub login, and the release is published under the tag v1.2.1-1, not v1.2.1</span></label>
+<label><input type="radio" name="q3" value="2"> <span>curl was not installed</span></label>
+<label><input type="radio" name="q3" value="3"> <span>The package is too large to download</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>gh asks for a GitHub login, and the release is published under the tag v1.2.1-1, not v1.2.1.</b> gh stopped and asked for gh auth login, and GitHub has no release with the tag v1.2.1. The lesson downloads the same two files with curl from the release v1.2.1-1.</p></details>
+</li>
+<li class="q" id="q4" data-answer="3" data-why="sassembly-run exits with 0 when the status is 0, and with 1 for any other status. That is a report about the status, not a failure of the tool.">
+<fieldset><legend>A program gives status 7. What exit code does sassembly-run give?</legend>
+<label><input type="radio" name="q4" value="0"> <span>0</span></label>
+<label><input type="radio" name="q4" value="1"> <span>7</span></label>
+<label><input type="radio" name="q4" value="2"> <span>127</span></label>
+<label><input type="radio" name="q4" value="3"> <span>1</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>1.</b> sassembly-run exits with 0 when the status is 0, and with 1 for any other status. That is a report about the status, not a failure of the tool.</p></details>
+</li>
+<li class="q" id="q5" data-answer="0" data-why="cron does not read your login settings such as ~/.bashrc. In the container a cron job saw only the system folders.">
+<fieldset><legend>Why does run-job.sh call sassembly-run by its full path?</legend>
+<label><input type="radio" name="q5" value="0"> <span>The PATH that cron gives a job does not include the package's bin/ folder</span></label>
+<label><input type="radio" name="q5" value="1"> <span>cron cannot run shell scripts</span></label>
+<label><input type="radio" name="q5" value="2"> <span>The full path makes the program faster</span></label>
+<label><input type="radio" name="q5" value="3"> <span>git needs the full path</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>The PATH that cron gives a job does not include the package's bin/ folder.</b> cron does not read your login settings such as ~/.bashrc. In the container a cron job saw only the system folders.</p></details>
+</li>
+<li class="q" id="q6" data-answer="2" data-why="The rebuilt s2.elf was 1,161,026 octets with the same SHA-256 as the published image, and cmp printed nothing, so FIXPOINT HOLDS followed.">
+<fieldset><legend>What did the self-rebuild check show?</legend>
+<label><input type="radio" name="q6" value="0"> <span>The compiler is 1,146,370 octets, as the README says</span></label>
+<label><input type="radio" name="q6" value="1"> <span>The package checksum matched the Getting started guide</span></label>
+<label><input type="radio" name="q6" value="2"> <span>The compiler, compiling its own source code, produced exactly the bytes of the published v1.2.1 image</span></label>
+<label><input type="radio" name="q6" value="3"> <span>The compile took less than a second</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>The compiler, compiling its own source code, produced exactly the bytes of the published v1.2.1 image.</b> The rebuilt s2.elf was 1,161,026 octets with the same SHA-256 as the published image, and cmp printed nothing, so FIXPOINT HOLDS followed.</p></details>
+</li>
+</ol>
+<p class="quiz__score" id="quiz-score" aria-live="polite"></p>
+<p><button type="button" class="btn btn--sm" id="quiz-reset" hidden>Try again</button></p>
+<p class="fine">Shared results and links carry the hashtag #LearnSanskritAsASystem. Learners who share their score may be featured on the <a href="/learn/#learner-wall">learner wall</a>, only with their permission.</p>
+<div class="share" id="share-result" hidden>
+<h3>Share my test result</h3>
+<div class="share__btns">
+<a data-net="x" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" aria-disabled="true" tabindex="-1" class="is-disabled"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy result</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>Share…</span></button>
+</div><p class="share__msg" aria-live="polite">Finish the test to share your score.</p></div>
+<div class="share" id="share-page">
+<h3>Share this page</h3>
+<div class="share__btns">
+<a data-net="x" href="https://x.com/intent/post?text=Capsule%205%3A%20Build%20and%20run%20your%20program%20on%20a%20cloud%20server%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%20%40sanskritAI&amp;url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" href="https://wa.me/?text=Capsule%205%3A%20Build%20and%20run%20your%20program%20on%20a%20cloud%20server%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%20https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" href="https://t.me/share/url?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F&amp;text=Capsule%205%3A%20Build%20and%20run%20your%20program%20on%20a%20cloud%20server%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" href="mailto:?subject=Capsule%205%3A%20Build%20and%20run%20your%20program%20on%20a%20cloud%20server%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem&amp;body=Capsule%205%3A%20Build%20and%20run%20your%20program%20on%20a%20cloud%20server%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%0A%0Ahttps%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-5%2F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy link</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>Share…</span></button>
+</div><p class="share__msg" aria-live="polite"></p></div>
+<p class="pnav"><a href="/learn/capsule-4/part-2/">← Previous: Capsule 4, Part 2</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-6/">Next: Capsule 6, Store your data with KoshaDB</a></p>
+</section>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/learn/">Learn</a><a href="/panini/">Pāṇini's sūtras</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Study group</a></div></footer>
+</body></html>

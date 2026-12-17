@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsule 6: Store your data with KoshaDB — Learn Sanskrit as a system — Paramtatv</title>
+<meta name="description" content="Build KoshaDB, a database written in Sassembly, start its server and use it with psql: a table with Devanagari rows, queries, a safe backup with a restore check, and an SSH tunnel to reach it on a server. Five short lessons with a video and a test.">
+<link rel="canonical" href="https://paramtatv.github.io/learn/capsule-6/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="ParamTatva">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatv"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Capsule 6: Store your data with KoshaDB"><meta property="og:description" content="Build KoshaDB, a database written in Sassembly, start its server and use it with psql: a table with Devanagari rows, queries, a safe backup with a restore check, and an SSH tunnel to reach it on a server. Five short lessons with a video and a test."><meta property="og:url" content="https://paramtatv.github.io/learn/capsule-6/">
+<meta property="og:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Paramtatv card: Learn Sanskrit as a system">
+<meta property="og:video" content="https://www.youtube.com/watch?v=6w8XV4fhZ-c">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="Capsule 6: Store your data with KoshaDB"><meta name="twitter:description" content="Build KoshaDB, a database written in Sassembly, start its server and use it with psql: a table with Devanagari rows, queries, a safe backup with a restore check, and an SSH tunnel to reach it on a server. Five short lessons with a video and a test."><meta name="twitter:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta name="twitter:image:alt" content="Paramtatv card: Learn Sanskrit as a system">
+<link rel="prev" href="https://paramtatv.github.io/learn/capsule-5/"><link rel="next" href="https://paramtatv.github.io/learn/capsule-7/"><link rel="up" href="https://paramtatv.github.io/learn/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paramtatv.github.io/#org","name":"ParamTatva","url":"https://paramtatv.github.io/","sameAs":["https://x.com/sanskritAI","https://www.linkedin.com/company/107551600/","https://github.com/paramtatv"]},{"@type":"LearningResource","@id":"https://paramtatv.github.io/learn/capsule-6/#lesson","url":"https://paramtatv.github.io/learn/capsule-6/","name":"Capsule 6: Store your data with KoshaDB","headline":"Capsule 6. Store your data with KoshaDB","description":"Build KoshaDB, a database written in Sassembly, start its server and use it with psql: a table with Devanagari rows, queries, a safe backup with a restore check, and an SSH tunnel to reach it on a server. Five short lessons with a video and a test.","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"teaches":["what KoshaDB stores and how psql talks to it","building KoshaDB and starting its server","tables, rows and queries with Devanagari text","a safe backup and a restore check","keeping a database on 127.0.0.1 and reaching it through an SSH tunnel"],"position":6,"image":"https://paramtatv.github.io/panini/1.1.1/og.jpg","isPartOf":{"@type":"Course","@id":"https://paramtatv.github.io/learn/#course","name":"Learn Sanskrit as a system, step by step","url":"https://paramtatv.github.io/learn/","description":"A step-by-step path from the 14 Māheśvara Sūtras to reading Pāṇini's rules and writing programs in Sanskrit.","provider":{"@id":"https://paramtatv.github.io/#org"}},"publisher":{"@id":"https://paramtatv.github.io/#org"},"video":{"@id":"https://paramtatv.github.io/learn/capsule-6/#video"},"isBasedOn":"https://github.com/paramtatv/kosha/tree/da14a56"},{"@type":"VideoObject","@id":"https://paramtatv.github.io/learn/capsule-6/#video","name":"Capsule 6: Store your data with KoshaDB | Learn Sanskrit as a system","description":"Build KoshaDB, a database written in Sassembly, start its server and use it with psql: a table with Devanagari rows, queries, a safe backup with a restore check, and an SSH tunnel to reach it on a server. Five short lessons with a video and a test.","thumbnailUrl":["https://i.ytimg.com/vi/6w8XV4fhZ-c/hqdefault.jpg"],"uploadDate":"2026-12-17T16:54:00+05:30","duration":"PT9M32S","contentUrl":"https://www.youtube.com/watch?v=6w8XV4fhZ-c","embedUrl":"https://www.youtube-nocookie.com/embed/6w8XV4fhZ-c","inLanguage":"en","publisher":{"@id":"https://paramtatv.github.io/#org"},"hasPart":[{"@type":"Clip","name":"Intro","startOffset":0,"endOffset":20,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=0s"},{"@type":"Clip","name":"Opening","startOffset":19,"endOffset":56,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=19s"},{"@type":"Clip","name":"Step 1 · What KoshaDB is","startOffset":56,"endOffset":112,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=56s"},{"@type":"Clip","name":"Step 2 · Build it, start the server and connect","startOffset":111,"endOffset":228,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=111s"},{"@type":"Clip","name":"Step 3 · Create a table, add rows and query them","startOffset":228,"endOffset":326,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=228s"},{"@type":"Clip","name":"Step 4 · Back up and restore safely","startOffset":326,"endOffset":416,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=326s"},{"@type":"Clip","name":"Step 5 · On a server: 127.0.0.1 and an SSH tunnel","startOffset":415,"endOffset":501,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=415s"},{"@type":"Clip","name":"Check yourself","startOffset":500,"endOffset":542,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=500s"},{"@type":"Clip","name":"Next: Capsule 7","startOffset":542,"endOffset":558,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=542s"},{"@type":"Clip","name":"Outro","startOffset":557,"endOffset":572,"url":"https://www.youtube.com/watch?v=6w8XV4fhZ-c&t=557s"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paramtatv","item":"https://paramtatv.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://paramtatv.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Capsule 6","item":"https://paramtatv.github.io/learn/capsule-6/"}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/learn/assets/lesson-v2.css">
+<script type="application/json" id="lesson-config">{"videoId":"6w8XV4fhZ-c","url":"https://paramtatv.github.io/learn/capsule-6/","title":"Capsule 6: Store your data with KoshaDB","shareText":"Capsule 6: Store your data with KoshaDB — Learn Sanskrit as a system, step by step","chapters":[{"t":0,"target":"intro"},{"t":19.6,"target":"intro"},{"t":56.099,"target":"step-1"},{"t":111.701,"target":"step-2"},{"t":228.231,"target":"step-3"},{"t":326.037,"target":"step-4"},{"t":415.675,"target":"step-5"},{"t":500.568,"target":"recap"},{"t":542.107,"target":"next"},{"t":557.83,"target":"test"}]}</script>
+<script src="/learn/assets/lesson-v2.js" defer></script>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/capsule-6/" lang="en" selected>English</option><option value="/learn/sa/" lang="sa">संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/sa/">संस्कृतम्</a></noscript> <a class="btn btn--sm" href="/learn/">All capsules</a></div></header>
+<main class="lesson">
+<div class="wrap">
+<div class="player"><div class="player__box"><div class="player__frame"><iframe id="yt-frame" src="https://www.youtube-nocookie.com/embed/6w8XV4fhZ-c?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="Video: Capsule 6: Store your data with KoshaDB | Learn Sanskrit as a system" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><button type="button" class="player__close" aria-label="Close the small player">×</button></div></div></div>
+<p class="player__note">Narration: synthetic voice. · <a href="https://youtu.be/6w8XV4fhZ-c" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="/learn/">All capsules</a></p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600"><a href="https://github.com/paramtatv/kosha/tree/da14a56" target="_blank" rel="noopener">KoshaDB 0.9.29 on GitHub, at the commit used here (da14a56)</a></p>
+</div>
+<nav class="stepbar" aria-label="Steps of this capsule"><div class="wrap stepbar__in"><ol class="stepbar__list">
+<li><a href="#intro" data-target="intro" data-seek="0">Intro</a></li>
+<li><a href="#step-1" data-target="step-1" data-seek="56.099">1 · KoshaDB</a></li>
+<li><a href="#step-2" data-target="step-2" data-seek="111.701">2 · Server</a></li>
+<li><a href="#step-3" data-target="step-3" data-seek="228.231">3 · SQL</a></li>
+<li><a href="#step-4" data-target="step-4" data-seek="326.037">4 · Backup</a></li>
+<li><a href="#step-5" data-target="step-5" data-seek="415.675">5 · SSH tunnel</a></li>
+<li><a href="#recap" data-target="recap" data-seek="500.568">Recap</a></li>
+<li><a href="#next" data-target="next" data-seek="542.107">Next</a></li>
+<li><a href="#test" data-target="test">Test</a></li>
+</ol><button type="button" class="follow" id="follow" aria-pressed="true" hidden>Follow<span class="follow__long">&nbsp;video</span></button></div>
+<div class="stepbar__progress" aria-hidden="true"><span></span></div></nav>
+<div class="wrap"><div class="col">
+<section id="intro" class="block" aria-labelledby="intro-h">
+<p class="eyebrow">Learn Sanskrit as a system · Capsule 6 of 8</p>
+<h1 id="intro-h">Capsule 6. Store your data with KoshaDB</h1>
+<h3>What you will learn</h3>
+<p>After this capsule you can build KoshaDB, start its server and connect to it with <code>psql</code>. You can create a table, add rows with Devanagari text, and query them. You can back up the data directory safely and check that the backup restores. You can explain how to reach a KoshaDB server on a cloud machine through an SSH tunnel, without opening it to the internet.</p>
+<p>The capsule is 8 to 10 minutes of video and has five lessons.</p>
+<p>Every command in this capsule was run on a Mac (Apple Silicon) in a fresh clone of KoshaDB, with the Sassembly v1.2.1 package and <code>psql</code> 17.12. The outputs shown are the real outputs. The full logs are in <code>capsule-06/runs/</code>, and every claim has its source in <code>FACTS-v1.md</code>.</p>
+<h3>What you need from Capsule 5</h3>
+<ul><li>The Sassembly v1.2.1 package is installed, and <code>sassembly-build</code> and <code>sassembly-run</code> are on your <code>PATH</code>.</li><li>You can use <code>git</code> and a terminal.</li><li>You have <code>psql</code>, the PostgreSQL command-line client. On a Mac with Homebrew it comes with <code>brew install libpq</code>; on Ubuntu with <code>apt install postgresql-client</code>.</li></ul>
+<h3>The KoshaDB release used</h3>
+<div class="tbl"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Repository</td><td>https://github.com/paramtatv/kosha</td></tr><tr><td>Commit</td><td><code>da14a56</code></td></tr><tr><td>Version (file <code>VERSION</code>)</td><td>0.9.29</td></tr><tr><td>Sassembly package</td><td>v1.2.1</td></tr></tbody></table></div>
+<div class="check" id="rough-edges"><h3>Rough edges you will meet</h3><p>KoshaDB worked for every step of this capsule. These are the rough edges the recorded run met, and what to do about each:</p><ul><li><b>One client at a time.</b> Without the optional front end, a second client is refused while the first is connected (Lesson 2).</li><li><b>An idle session is dropped after about 30 seconds.</b> A direct <code>psql</code> session that waited 35 seconds lost its connection. The <a href="https://github.com/paramtatv/kosha/blob/da14a56/CHANGELOG.md#L1059" target="_blank" rel="noopener">CHANGELOG, line 1059</a> calls this the host runner's limit, <code>W-377</code>, with no setting. Run <code>psql</code> with your statements, or connect again (Lesson 2).</li><li><b>A brief refusal between <code>--loop</code> sessions.</b> A <code>psql</code> call made at once after another was refused with <code>Connection refused</code>. The same call two seconds later worked (Lesson 2).</li><li><b>Ragged columns in <code>psql</code>.</b> The server reports its text as <code>SQL_ASCII</code>, so <code>psql</code> measures Devanagari by bytes and the table lines do not line up. The stored text is exact. Use <code>psql -x</code> for a clean view, one field per line (Lesson 3).</li><li><b>Not every statement is supported.</b> <code>SELECT 1 AS hello;</code> was refused with <code>statement not supported</code>. Check the DB Ops guide (Lesson 3).</li><li><b>The SSH tunnel is explained, not run.</b> No cloud server was created, and the Mac had no key login set up. Lesson 5 explains the tunnel; it was not shown as a real run.</li></ul></div>
+<h3>How to use this page</h3>
+<p>The video and the text follow the same steps. While the video plays, the page moves to the step being taught and marks it in the step bar. Scroll on your own at any time; the page waits a few seconds before it follows the video again. Turn off "Follow video" to stop the page from moving. Choose a step in the step bar to play the video from that step.</p>
+<p class="pnav"><a href="/learn/capsule-5/">← Previous: Capsule 5, Build and run your program on a cloud server</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-7/">Next: Capsule 7, Show your results on the web with React</a></p>
+</section>
+<section id="step-1" class="block step" aria-labelledby="step-1-h">
+<p class="eyebrow">Capsule 6 · Step 1 of 5</p>
+<h2 id="step-1-h">Lesson 1. What KoshaDB is</h2>
+<h3>Goal</h3>
+<p>After this lesson you can say what KoshaDB stores, what it is written in, and how programs talk to it.</p>
+<h3>One engine for four kinds of data</h3>
+<p>KoshaDB (<span class="deva" lang="sa">कोष</span>DB) is a database written entirely in Sassembly. <code><span class="deva" lang="sa">कोष</span></code> (kośa) means a store or a treasury. The README of version 0.9.29 describes it in one sentence: it keeps four kinds of data in one engine.</p>
+<div class="tbl"><table><thead><tr><th>Kind of data</th><th>What it is like</th></tr></thead><tbody><tr><td>Relational tables</td><td>rows and columns, as in PostgreSQL</td></tr><tr><td>Vectors</td><td>lists of numbers for similarity search, in the style of pgvector</td></tr><tr><td>A property graph</td><td>points joined by named links, in the style of Apache AGE</td></tr><tr><td>UTF-8 text</td><td>text in any script, Devanagari included</td></tr></tbody></table></div>
+<p>All four are committed through one journal. A change that touches several stores is written to all of them together, or to none.</p>
+<h3>It speaks PostgreSQL's language</h3>
+<p>KoshaDB speaks the PostgreSQL wire protocol. So the ordinary <code>psql</code> client, and the Postgres drivers of other languages, connect to it as they are. You do not need a special client.</p>
+<h3>Written in Sassembly</h3>
+<p>The README gives the size of the engine: 45,484 lines of Sassembly, in 16 engine modules, a TLS 1.3 module, a module for SQL tables and the server. The build step is itself a Sassembly program. To build KoshaDB you need only the Sassembly v1.2.1 package. Python is needed only for an optional front end and for the test suite.</p>
+<h3>Its size limits</h3>
+<p>KoshaDB is made for a store that sits close to one application. The DB Ops guide gives these limits:</p>
+<div class="tbl"><table><thead><tr><th>Store</th><th>Capacity</th></tr></thead><tbody><tr><td>SQL tables (all together)</td><td>32,768 rows, 4 MB</td></tr><tr><td>Vectors</td><td>512 vectors of 32 numbers</td></tr><tr><td>Graph</td><td>512 points, 2,048 links</td></tr><tr><td>One text value</td><td>8 KB</td></tr></tbody></table></div>
+<p>These limits are right for a word list, a small catalogue, or the memory of one agent. They are not meant for millions of rows.</p>
+<p>The repository also publishes its own speed measurements against PostgreSQL 17.12 in <code>BENCHMARKS.md</code>, including the cases where PostgreSQL is faster. This capsule does not repeat those figures.</p>
+<div class="check"><h3>Check question</h3>
+<p>Which client program can you use to talk to KoshaDB, and why does it work?</p>
+<details><summary>Show the answer</summary><p><code>psql</code>. KoshaDB speaks the PostgreSQL wire protocol, so PostgreSQL clients connect to it unchanged.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 1"><h3>Check it yourself</h3><p>Read the KoshaDB repository at commit da14a56 yourself.</p><ul><li><b>What it is.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/README.md#L13" target="_blank" rel="noopener">README line 13</a>: four kinds of data in one engine, committed through one journal, and the PostgreSQL wire protocol.</li><li><b>Its size.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/README.md#L60" target="_blank" rel="noopener">README line 60</a>: 45,484 lines of Sassembly, 16 engine modules, a TLS 1.3 module, a dynamic-table SQL module and the pgwire v3 server.</li><li><b>Its limits.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/docs/db-ops.md#L71-L81" target="_blank" rel="noopener">DB Ops guide, lines 71 to 81</a>: 32,768 rows and 4 MB for the tables, 512 vectors of 32 numbers, 512 points and 2,048 links, 8 KB for one text value. The repository's own measurements are in <a href="https://github.com/paramtatv/kosha/blob/da14a56/BENCHMARKS.md" target="_blank" rel="noopener">BENCHMARKS.md</a>.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 2 builds KoshaDB and starts its server.</p>
+</section>
+<section id="step-2" class="block step" aria-labelledby="step-2-h">
+<p class="eyebrow">Capsule 6 · Step 2 of 5</p>
+<h2 id="step-2-h">Lesson 2. Build it, start the server and connect</h2>
+<h3>Goal</h3>
+<p>After this lesson you can build KoshaDB, create a database, start the server on a port of your choice, connect with <code>psql</code>, and stop the server.</p>
+<h3>Get the code</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ git clone https://github.com/paramtatv/kosha
+$ cd kosha
+$ git log -1 --format="%h"
+da14a56
+$ cat VERSION
+0.9.29</code></pre>
+<h3>Build</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ make build
+make: Nothing to be done for `build'.</code></pre>
+<p>The two images are already in the repository, so <code>make</code> has nothing to do. To see the real build, keep a copy of the two images, remove them and build again. This takes about 35 seconds:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mkdir -p ../committed-images &amp;&amp; cp build/kosha_t1.elf build/kosha_pg.elf ../committed-images/
+$ rm build/kosha_t1.elf build/kosha_pg.elf
+$ time make build
+tools/build/shake --entry <span class="deva" lang="sa">कोषः मुख्यम्</span> --out build/t1_src src/crc32c.t1 … src/kosha.t1
+shake: 71 routines (1643 lines) not reached from <span class="deva" lang="sa">कोषः मुख्यम्</span> left out of build/t1_src
+sassembly-build --entry <span class="deva" lang="sa">कोषः मुख्यम्</span> -o build/kosha_t1.elf build/t1_src/crc32c.t1 … build/t1_src/kosha.t1
+sassembly-build: entry <span class="deva" lang="sa">कोषः मुख्यम्</span>
+…
+sassembly-build: entry <span class="deva" lang="sa">पोजालम् मुख्यम्</span>
+…
+real	0m34.774s</code></pre>
+<p>(Long lines are shortened with <code>…</code>; the full output is in <code>runs/RUN-01-build-v1.md</code>.)</p>
+<p>The build makes two images:</p>
+<div class="tbl"><table><thead><tr><th>Image</th><th>What it is</th><th>Size</th></tr></thead><tbody><tr><td><code>build/kosha_t1.elf</code></td><td>the command-line tool (CLI)</td><td>563,085 octets</td></tr><tr><td><code>build/kosha_pg.elf</code></td><td>the server that <code>psql</code> talks to</td><td>1,017,520 octets</td></tr></tbody></table></div>
+<p>Both images came out byte for byte the same as the ones in the repository:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ cmp build/kosha_t1.elf ../committed-images/kosha_t1.elf &amp;&amp; echo t1 identical to committed
+t1 identical to committed
+$ cmp build/kosha_pg.elf ../committed-images/kosha_pg.elf &amp;&amp; echo pg identical to committed
+pg identical to committed</code></pre>
+<h3>Create the database</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ make run
+…
+halt: Finisher { value: 21845, status: Some(0) }</code></pre>
+<p><code>make run</code> creates the database in the folder <code>data</code>. It prints some lines in Sanskrit and ends with status 0, which means no error. The files in <code>data</code> have Sanskrit names. One of them, <code><span class="deva" lang="sa">कोषदैनिकी</span></code> (kośadainikī, roughly "the store's daybook"), is the journal. Lesson 4 needs it.</p>
+<h3>Start the server</h3>
+<p>The README uses port 5432. That is also PostgreSQL's port, so if PostgreSQL runs on your computer the two would clash. This capsule uses port 55432.</p>
+<p>Terminal 1:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ scripts/kosha-serve --data "$PWD/data" --port 55432 --loop
+kosha-serve: created …/kosha/data/.entropy from /dev/urandom
+KoshaDB v0.9.29 pgwire v3.0 listening on 127.0.0.1:55432 (data: …/kosha/data, log: …/kosha/data/pg.log)...
+socket: listening on 127.0.0.1:55432</code></pre>
+<ul><li><code>--data</code> names the data directory. Without it the launcher uses <code>data</code> in the repository.</li><li><code>--port</code> names the port.</li><li><code>--loop</code> keeps the server going. Each server process serves one session and exits, and the launcher starts the next one.</li><li>The launcher also gives the server what the Sassembly machine does not have by itself: a clock file and a file of random bytes (<code>.entropy</code>).</li></ul>
+<p>There is also <code>make serve-pg PGPORT=55432</code>. It serves <b>one</b> session and then stops. That is useful for a quick test.</p>
+<h3>Connect with psql</h3>
+<p>Terminal 2:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -c "SELECT COUNT(*) FROM words;"</code></pre>
+<p>(The table <code>words</code> is made in Lesson 3. Run this again after Lesson 3.)</p>
+<p>The parts of the connection string:</p>
+<div class="tbl"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>host=127.0.0.1</code></td><td>the loopback address: this computer only</td></tr><tr><td><code>port=55432</code></td><td>the port the server listens on</td></tr><tr><td><code>user=paramtatv</code></td><td>the user name from the README</td></tr><tr><td><code>dbname=kosha</code></td><td>the database name from the README</td></tr><tr><td><code>sslmode=disable</code></td><td>no TLS for this local test</td></tr></tbody></table></div>
+<p>No password is asked. Until you create a role with a password, KoshaDB trusts connections that come from 127.0.0.1. Lesson 5 explains why that matters on a server.</p>
+<h3>Three things to know about the server</h3>
+<ol><li><b>One client at a time.</b> Without the optional front end, a second client is refused while the first is connected. The server log says so: <code>a second client is refused at connect</code>.</li><li><b>A short gap between sessions.</b> With <code>--loop</code>, the next server process takes a moment to start. In our test, a <code>psql</code> call made at once after another was refused with <code>Connection refused</code>. The same call two seconds later worked.</li><li><b>An idle session is closed after 30 seconds.</b> The CHANGELOG says that a direct connection is dropped after 30 s idle. We tested it: a <code>psql</code> session that waited 35 seconds lost its connection.</li></ol>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>SELECT COUNT(*) FROM words;
+psql:../../scripts/idle-test-v1.sql:3: server closed the connection unexpectedly</code></pre>
+<p>So run <code>psql</code> with your statements, or reconnect when you come back.</p>
+<h3>Stop the server</h3>
+<p>Press Ctrl-C in terminal 1. The launcher stops its server process. Afterwards nothing listens on the port.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ lsof -nP -iTCP:55432 -sTCP:LISTEN || echo "nothing listens on 55432"
+nothing listens on 55432</code></pre>
+<div class="try"><h3>Try it</h3>
+<p>Start the server with <code>make serve-pg PGPORT=55432</code>. Connect once with <code>psql</code>. Then check the port with <code>lsof</code>. What do you see?</p>
+<details><summary>Show the answer</summary><p>nothing listens on 55432. <code>make serve-pg</code> served one session and exited with status 0 (<code>runs/RUN-06-serve-once-and-loopback-v1.md</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>What does <code>--loop</code> do?</p>
+<details><summary>Show the answer</summary><p>It serves one client after another. Each server process handles one session and exits, and the launcher starts the next.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 2"><h3>Check it yourself</h3><p>Check the commands and the 30-second limit yourself.</p><ul><li><b>The commands.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/README.md#L23-L28" target="_blank" rel="noopener">README lines 23 to 28</a>: <code>make run</code>, <code>make serve-pg</code> (one session) and <code>scripts/kosha-serve --port 5432 --loop</code>.</li><li><b>The idle limit.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/CHANGELOG.md#L1059" target="_blank" rel="noopener">CHANGELOG line 1059</a>: direct connections without the front end are dropped after 30 s idle; the host runner's limit <code>W-377</code>, with no setting.</li><li><b>On your machine.</b> After Ctrl-C, <code>lsof -nP -iTCP:55432 -sTCP:LISTEN || echo "nothing listens on 55432"</code> prints <code>nothing listens on 55432</code>.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 3 creates a table and fills it.</p>
+</section>
+<section id="step-3" class="block step" aria-labelledby="step-3-h">
+<p class="eyebrow">Capsule 6 · Step 3 of 5</p>
+<h2 id="step-3-h">Lesson 3. Create a table, add rows and query them</h2>
+<h3>Goal</h3>
+<p>After this lesson you can create a table, insert rows with Devanagari text, and select, count, change and delete rows.</p>
+<h3>The file of statements</h3>
+<p>Save these statements as <code>lesson3-v1.sql</code>:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>CREATE TABLE words (id BIGINT PRIMARY KEY, word TEXT, meaning TEXT, letters BIGINT);
+INSERT INTO words VALUES (1, '<span class="deva" lang="sa">धर्म</span>', 'duty', 4), (2, '<span class="deva" lang="sa">सत्य</span>', 'truth', 4), (3, '<span class="deva" lang="sa">अहिंसा</span>', 'non-violence', 6);
+INSERT INTO words (id, word, meaning, letters) VALUES (4, '<span class="deva" lang="sa">करुणा</span>', 'compassion', 5);
+SELECT id, word, meaning FROM words ORDER BY id;
+SELECT word, meaning FROM words WHERE letters &gt; 4 ORDER BY id;
+SELECT COUNT(*) FROM words;
+UPDATE words SET meaning = 'kindness' WHERE id = 4;
+SELECT word, meaning, LENGTH(word) FROM words WHERE id = 4;</code></pre>
+<ul><li>The table <code>words</code> has four columns. <code>id</code> is a whole number and the primary key: no two rows may share it. <code>word</code> and <code>meaning</code> are text. <code>letters</code> is the number of characters in the word.</li><li>The first <code>INSERT</code> adds three rows at once. The second names its columns.</li><li><code>TEXT</code> holds any UTF-8 text, so the Sanskrit words go in as they are.</li></ul>
+<h3>Run it</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -e -f lesson3-v1.sql
+CREATE TABLE words (id BIGINT PRIMARY KEY, word TEXT, meaning TEXT, letters BIGINT);
+CREATE TABLE
+INSERT INTO words VALUES (1, '<span class="deva" lang="sa">धर्म</span>', 'duty', 4), (2, '<span class="deva" lang="sa">सत्य</span>', 'truth', 4), (3, '<span class="deva" lang="sa">अहिंसा</span>', 'non-violence', 6);
+INSERT 0 3
+INSERT INTO words (id, word, meaning, letters) VALUES (4, '<span class="deva" lang="sa">करुणा</span>', 'compassion', 5);
+INSERT 0 1
+SELECT id, word, meaning FROM words ORDER BY id;
+ id |        word        |   meaning    
+----+--------------------+--------------
+  1 | <span class="deva" lang="sa">धर्म</span>       | duty
+  2 | <span class="deva" lang="sa">सत्य</span>       | truth
+  3 | <span class="deva" lang="sa">अहिंसा</span> | non-violence
+  4 | <span class="deva" lang="sa">करुणा</span>    | compassion
+(4 rows)
+
+SELECT word, meaning FROM words WHERE letters &gt; 4 ORDER BY id;
+        word        |   meaning    
+--------------------+--------------
+ <span class="deva" lang="sa">अहिंसा</span> | non-violence
+ <span class="deva" lang="sa">करुणा</span>    | compassion
+(2 rows)
+
+SELECT COUNT(*) FROM words;
+ count 
+-------
+     4
+(1 row)
+
+UPDATE words SET meaning = 'kindness' WHERE id = 4;
+UPDATE 1
+SELECT word, meaning, LENGTH(word) FROM words WHERE id = 4;
+      word       | meaning  | ?column? 
+-----------------+----------+----------
+ <span class="deva" lang="sa">करुणा</span> | kindness |        5
+(1 row)</code></pre>
+<p><code>-e</code> prints each statement before its result. <code>-f</code> reads the statements from the file.</p>
+<ul><li><code>INSERT 0 3</code> means three rows were added.</li><li><code>WHERE letters &gt; 4</code> keeps only the rows whose word has more than four characters.</li><li><code>UPDATE 1</code> means one row changed.</li></ul>
+<h3>Why the columns look uneven</h3>
+<p>The values are right, but the lines do not line up. The server tells <code>psql</code> that its text is <code>SQL_ASCII</code>, so <code>psql</code> measures each Devanagari word by its bytes, not by its width on screen. The text itself is stored exactly. These are the bytes of <span class="deva" lang="sa">धर्म</span> from the database and from the keyboard:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "…" -At -c "SELECT word FROM words WHERE id = 1;" | xxd
+00000000: e0a4 a7e0 a4b0 e0a5 8de0 a4ae 0a         .............
+$ printf "<span class="deva" lang="sa">धर्म</span>\n" | xxd
+00000000: e0a4 a7e0 a4b0 e0a5 8de0 a4ae 0a         .............</code></pre>
+<p>They are the same. For a clean view, use <code>psql -x</code>, which prints one field per line:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -x -c "SELECT id, word, meaning FROM words ORDER BY id;"
+-[ RECORD 1 ]---------------
+id      | 1
+word    | <span class="deva" lang="sa">धर्म</span>
+meaning | duty
+-[ RECORD 2 ]---------------
+id      | 2
+word    | <span class="deva" lang="sa">सत्य</span>
+meaning | truth
+…</code></pre>
+<h3>Devanagari in the query</h3>
+<p>Devanagari works in the <code>WHERE</code> part of a query too:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>SELECT id, word, meaning FROM words WHERE word = '<span class="deva" lang="sa">सत्य</span>';
+SELECT id, word FROM words WHERE word LIKE '<span class="deva" lang="sa">क</span>%';
+SELECT word, LENGTH(word) AS n FROM words WHERE LENGTH(word) &gt; 4 ORDER BY id;</code></pre>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code> id |     word     | meaning 
+----+--------------+---------
+  2 | <span class="deva" lang="sa">सत्य</span> | truth
+(1 row)
+
+ id |      word       
+----+-----------------
+  4 | <span class="deva" lang="sa">करुणा</span>
+(1 row)
+
+        word        | n 
+--------------------+---
+ <span class="deva" lang="sa">अहिंसा</span> | 6
+ <span class="deva" lang="sa">करुणा</span>    | 5
+(2 rows)</code></pre>
+<p><code>LIKE '<span class="deva" lang="sa">क</span>%'</code> finds the words that begin with <span class="deva" lang="sa">क</span>. <code>LENGTH</code> counts characters, not bytes: <span class="deva" lang="sa">करुणा</span> has five (<span class="deva" lang="sa">क</span>, <span class="deva" lang="sa">र</span>, the vowel sign <span class="deva" lang="sa">ु</span>, <span class="deva" lang="sa">ण</span> and the vowel sign <span class="deva" lang="sa">ा</span>).</p>
+<h3>The primary key protects the table</h3>
+<p>A second row with an <code>id</code> that is already used is refused:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>INSERT INTO words (id, word, meaning, letters) VALUES (2, '<span class="deva" lang="sa">सत्य</span>', 'again', 4);
+psql:../../scripts/lesson3-v2.sql:7: ERROR:  duplicate key value violates unique constraint</code></pre>
+<h3>The rows stay</h3>
+<p>Close <code>psql</code>, connect again, and select. The rows are still there: they are in the files of the data directory. They also stay when you stop and start the server (Lesson 4 shows this).</p>
+<h3>What SQL you can use</h3>
+<p>The DB Ops guide lists what the server takes. In short: the types <code>BIGINT</code>, <code>TEXT</code>, <code>BOOLEAN</code>, <code>NUMERIC</code>, <code>TIMESTAMP</code>, <code>DATE</code>, <code>UUID</code>, <code>JSONB</code> and <code>BYTEA</code>; <code>CREATE TABLE</code> with <code>PRIMARY KEY</code>, <code>UNIQUE</code> and <code>NOT NULL</code>; <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>; <code>WHERE</code> with <code>AND</code>, <code>OR</code>, <code>LIKE</code> and more; <code>ORDER BY</code>, <code>LIMIT</code>, <code>GROUP BY</code>, aggregates and one inner join. Not every PostgreSQL statement is supported. In our test, <code>SELECT 1 AS hello;</code> was refused with <code>statement not supported</code>. When a statement is refused, check the DB Ops guide.</p>
+<div class="try"><h3>Try it</h3>
+<p>Add the word <span class="deva" lang="sa">शान्ति</span>, meaning "peace", with id 5 and 6 letters. Then count the rows, and find the words whose meaning begins with "p".</p>
+<details><summary>Show the answer</summary><pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>INSERT INTO words (id, word, meaning, letters) VALUES (5, '<span class="deva" lang="sa">शान्ति</span>', 'peace', 6);
+SELECT COUNT(*) FROM words;
+SELECT id, word FROM words WHERE meaning LIKE 'p%';</code></pre>
+<p>The count is 5, and the second query gives row 5, <span class="deva" lang="sa">शान्ति</span> (<code>runs/RUN-08-tryit-v1.md</code>).</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>Why do the columns of the table view look uneven, and how do you get a clean view?</p>
+<details><summary>Show the answer</summary><p>The server reports the text as <code>SQL_ASCII</code>, so <code>psql</code> measures Devanagari by bytes. The stored text is correct. <code>psql -x</code> shows one field per line.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 3"><h3>Check it yourself</h3><p>Check the SQL and the stored bytes yourself.</p><ul><li><b>The SQL the server takes.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/docs/db-ops.md#L63-L66" target="_blank" rel="noopener">DB Ops guide, lines 63 to 66</a>: the types, <code>CREATE TABLE</code> with its constraints, and the query forms.</li><li><b>The bytes.</b> <code>psql "…" -At -c "SELECT word FROM words WHERE id = 1;" | xxd</code> and <code>printf "<span class="deva" lang="sa">धर्म</span>\n" | xxd</code> both print <code>e0a4 a7e0 a4b0 e0a5 8de0 a4ae 0a</code>.</li><li><b>The clean view.</b> Run the same <code>SELECT</code> with <code>psql -x</code>. Each field is on its own line.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 4 backs up this table and restores it.</p>
+</section>
+<section id="step-4" class="block step" aria-labelledby="step-4-h">
+<p class="eyebrow">Capsule 6 · Step 4 of 5</p>
+<h2 id="step-4-h">Lesson 4. Back up and restore safely</h2>
+<h3>Goal</h3>
+<p>After this lesson you can make a backup of a KoshaDB data directory that is safe to restore, and you can prove that it restores.</p>
+<h3>The rule from the repository</h3>
+<p>KoshaDB writes every commit through one journal, the file <code><span class="deva" lang="sa">कोषदैनिकी</span></code>. A commit first writes all the new pages into the journal in one write. Then it writes the files. Then it empties the journal. If the process stops in the middle, the next start finishes the commit from the journal, or drops a damaged journal. So after a crash every store is either before the commit or after it (docs/disaster-recovery.md, lines 18 and 24).</p>
+<p>This gives the backup rule. The CHANGELOG states it in one line (CHANGELOG.md, line 1053):</p>
+<p>&gt; Backups must include <code><span class="deva" lang="sa">कोषदैनिकी</span></code>, or be taken while no process runs.</p>
+<p>A copy taken while the server writes, without the journal, could hold half of a commit. The simplest safe way meets both halves of the rule: stop the server, then copy the <b>whole</b> data directory, journal included.</p>
+<h3>Step 1. Stop the server</h3>
+<p>Press Ctrl-C in terminal 1. Check that nothing runs:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ ps -ax -o pid,command | grep -E "kosha-serve|yantra-run" | grep -v grep || echo "no kosha-serve or yantra-run process left"
+no kosha-serve or yantra-run process left</code></pre>
+<h3>Step 2. Copy the whole directory</h3>
+<p>Keep the backup outside the data directory. Here it goes into the folder <code>../backups</code>, next to the clone.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mkdir -p ../backups &amp;&amp; tar -czf ../backups/kosha-data-2026-12-17.tar.gz data &amp;&amp; tar -tzf ../backups/kosha-data-2026-12-17.tar.gz
+data/
+data/<span class="deva" lang="sa">कोषसूची</span>
+data/<span class="deva" lang="sa">कोषपृष्ठम्३७</span>
+data/<span class="deva" lang="sa">कोषअग्रलेखः</span>
+data/.entropy
+data/<span class="deva" lang="sa">कोषविभागः</span>
+data/<span class="deva" lang="sa">कोषदैनिकी</span>
+data/pg.log
+data/<span class="deva" lang="sa">कोषपृष्ठम्४०</span>
+data/<span class="deva" lang="sa">कोषपृष्ठम्३८</span>
+data/<span class="deva" lang="sa">कोषसारणयः</span>
+data/<span class="deva" lang="sa">कोषपृष्ठम्३९</span>
+data/<span class="deva" lang="sa">कोषवृक्षः</span></code></pre>
+<p>The journal <code><span class="deva" lang="sa">कोषदैनिकी</span></code> is in the list. The file <code><span class="deva" lang="sa">कोषसारणयः</span></code> holds the SQL tables.</p>
+<h3>Step 3. Record a checksum</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ shasum -a 256 ../backups/kosha-data-2026-12-17.tar.gz | tee ../backups/kosha-data-2026-12-17.tar.gz.sha256
+8bb01e878c8ca7f3a491cdcf7b393dff183a7a9e7c96e504b0863b17a5fa3b05  ../backups/kosha-data-2026-12-17.tar.gz</code></pre>
+<p>The checksum tells you later that the file has not changed since you made it.</p>
+<h3>Step 4. Prove that the backup restores</h3>
+<p>A backup is only useful if it restores. Unpack it into a separate folder and start a second server on it, on another port:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mkdir -p ../restore-test &amp;&amp; shasum -a 256 -c ../backups/kosha-data-2026-12-17.tar.gz.sha256 &amp;&amp; tar -xzf ../backups/kosha-data-2026-12-17.tar.gz -C ../restore-test
+../backups/kosha-data-2026-12-17.tar.gz: OK
+$ scripts/kosha-serve --data "$PWD/../restore-test/data" --port 55433 --loop</code></pre>
+<p>In terminal 2, read the rows from the copy, then from the live directory, and compare:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55433 user=paramtatv dbname=kosha sslmode=disable" -At -c "SELECT id, word, meaning FROM words ORDER BY id;" &gt; ../restored-rows.txt; cat ../restored-rows.txt
+1|<span class="deva" lang="sa">धर्म</span>|duty
+2|<span class="deva" lang="sa">सत्य</span>|truth
+3|<span class="deva" lang="sa">अहिंसा</span>|non-violence
+4|<span class="deva" lang="sa">करुणा</span>|kindness</code></pre>
+<p>After stopping the test server and starting the live one on 55432 again:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -At -c "SELECT id, word, meaning FROM words ORDER BY id;" &gt; ../live-rows.txt; diff ../live-rows.txt ../restored-rows.txt &amp;&amp; echo "same rows in the live directory and in the restored copy"
+same rows in the live directory and in the restored copy</code></pre>
+<p><code>-A</code> and <code>-t</code> print the rows without the table lines, so <code>diff</code> compares only the data.</p>
+<h3>A backup is a copy of one moment</h3>
+<p>Next we added a row after the backup was made, and then "lost" the live directory:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "…port=55432…" -c "INSERT INTO words (id, word, meaning, letters) VALUES (5, '<span class="deva" lang="sa">शान्ति</span>', 'peace', 6);"
+INSERT 0 1</code></pre>
+<p>We stopped the server, moved the live directory aside, and unpacked the backup in its place:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mv data data-moved-aside &amp;&amp; shasum -a 256 -c ../backups/kosha-data-2026-12-17.tar.gz.sha256 &amp;&amp; tar -xzf ../backups/kosha-data-2026-12-17.tar.gz
+../backups/kosha-data-2026-12-17.tar.gz: OK</code></pre>
+<p>After a restart:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -c "SELECT COUNT(*) FROM words;"
+ count 
+-------
+     4
+(1 row)
+
+$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -x -c "SELECT id, word, meaning FROM words WHERE id = 5;"
+(0 rows)</code></pre>
+<p>The four rows of the backup are back. Row 5 is not, because it was written after the backup. So make backups often, for example every night with <code>cron</code> (Capsule 5), and stop the server for the moment of the copy.</p>
+<h3>More protection in the repository</h3>
+<p>These features are described in the repository. This capsule did not run them.</p>
+<ul><li><b>An anchor against old copies.</b> With <code>--anchor FILE</code>, the launcher records the state after each session. If someone puts back a copy older than the last record, the launcher stops with an alert.</li><li><b>Damaged pages are refused.</b> Every page carries a CRC-32C checksum. On the error <code>FATAL XX001</code>, stop serving from that directory and restore the latest good copy.</li><li><b>Keys outside the directory.</b> If you encrypt the data with a master key, keep the key and the anchor file on other storage, not in the data directory.</li></ul>
+<div class="try"><h3>Try it</h3>
+<p>You made a backup at nine in the evening. At ten you added three rows. At eleven the disk failed, and you restored the nine o'clock backup. How many of the three rows come back?</p>
+<details><summary>Show the answer</summary><p>none. A backup holds the data as it was at the moment of the copy.</p></details></div>
+<div class="check"><h3>Check question</h3>
+<p>Which two ways of copying does the repository allow?</p>
+<details><summary>Show the answer</summary><p>A copy that includes the journal <code><span class="deva" lang="sa">कोषदैनिकी</span></code>, or a copy taken while no KoshaDB process runs. The safest way does both: stop the server and copy the whole directory.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 4"><h3>Check it yourself</h3><p>Check the backup rule and your own restore.</p><ul><li><b>The rule.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/CHANGELOG.md#L1053" target="_blank" rel="noopener">CHANGELOG line 1053</a>: "Backups must include <code><span class="deva" lang="sa">कोषदैनिकी</span></code>, or be taken while no process runs."</li><li><b>The journal.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/docs/disaster-recovery.md#L18" target="_blank" rel="noopener">Disaster recovery guide, line 18</a> describes the one write into the journal, and <a href="https://github.com/paramtatv/kosha/blob/da14a56/docs/disaster-recovery.md#L24" target="_blank" rel="noopener">line 24</a> the result after a crash.</li><li><b>Your restore.</b> <code>shasum -a 256 -c</code> on your <code>.sha256</code> file must print <code>OK</code>, and the <code>diff</code> of the live rows and the restored rows must print nothing.</li></ul></aside>
+<h3>Next</h3>
+<p>Lesson 5 puts KoshaDB on a server and reaches it safely.</p>
+</section>
+<section id="step-5" class="block step" aria-labelledby="step-5-h">
+<p class="eyebrow">Capsule 6 · Step 5 of 5</p>
+<h2 id="step-5-h">Lesson 5. On a server: keep it on 127.0.0.1 and use an SSH tunnel</h2>
+<h3>Goal</h3>
+<p>After this lesson you can explain why a KoshaDB server should listen only on 127.0.0.1, and how to reach it from your own computer through an SSH tunnel.</p>
+<h3>What we tested, and what we did not</h3>
+<p>No cloud server was created for this capsule. The listening address was tested on the Mac. The SSH tunnel is explained, not shown as a real run: the Mac has no key login set up, and setting one up would change its SSH settings.</p>
+<h3>The server listens on 127.0.0.1 only</h3>
+<p>The launcher always starts the server on the loopback address, 127.0.0.1. It prints this when it starts, and <code>lsof</code> shows it:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ lsof -nP -iTCP:55432 -sTCP:LISTEN
+COMMAND     PID       USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+yantra-ru 23956 USER          3u  IPv4 0xf258951953c504e4      0t0  TCP 127.0.0.1:55432 (LISTEN)</code></pre>
+<p>(The user name is replaced by <code>USER</code>.) A connection to the computer's network address is refused. Only 127.0.0.1 answers:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ psql "host=172.20.7.112 port=55432 user=paramtatv dbname=kosha sslmode=disable connect_timeout=5" -c 'SELECT COUNT(*) FROM words;'
+psql: error: connection to server at "172.20.7.112", port 55432 failed: Connection refused
+$ psql "host=127.0.0.1 port=55432 user=paramtatv dbname=kosha sslmode=disable" -c "SELECT COUNT(*) FROM words;"
+ count 
+-------
+     4
+(1 row)</code></pre>
+<p>This is the right setting for a server. In Lesson 2 no password was asked, because KoshaDB trusts connections from 127.0.0.1 until a role with a password exists. A database that trusted the whole internet would be open to anyone. Keep it on 127.0.0.1. Before other people use the same machine, give the role a password; the Security Ops guide shows how (<code>make cli ARGS="auth-init paramtatv '&lt;password&gt;'"</code>).</p>
+<p>KoshaDB has an optional front end, <code>--front HOST:PORT</code>, which can listen on another address and speak TLS. Leave it on 127.0.0.1 too, unless you have read the Security Ops guide.</p>
+<h3>On the cloud server</h3>
+<p>On a DigitalOcean droplet or an AWS EC2 instance, after Capsule 5, the steps are the same as in Lesson 2. These steps were run on a Mac for this capsule. They were not run on a Linux server, so check each output there as you go.</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>git clone https://github.com/paramtatv/kosha
+cd kosha
+make build
+make run
+scripts/kosha-serve --port 5432 --loop</code></pre>
+<p>Do not open port 5432 in the cloud firewall. Only port 22, for SSH, needs to be open.</p>
+<h3>The SSH tunnel</h3>
+<p>An SSH tunnel carries a port of your own computer to the server, inside the encrypted SSH connection. On your own computer:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>ssh -L 5432:127.0.0.1:5432 USER@SERVER</code></pre>
+<p>Read the <code>-L</code> part from left to right:</p>
+<div class="tbl"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>5432</code></td><td>the port on <b>your</b> computer</td></tr><tr><td><code>127.0.0.1</code></td><td>the address, <b>as seen from the server</b>: the server's own loopback</td></tr><tr><td><code>5432</code></td><td>the port on the server where KoshaDB listens</td></tr></tbody></table></div>
+<p><code>USER@SERVER</code> is your login on the server, for example <code>root@203.0.113.10</code>. Keep this window open. In a second window on your own computer, connect as if the database were local:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>psql "host=127.0.0.1 port=5432 user=paramtatv dbname=kosha sslmode=disable"</code></pre>
+<p><code>psql</code> talks to port 5432 on your computer. SSH carries each byte to the server and hands it to 127.0.0.1:5432 there. KoshaDB sees a local client. Nobody else on the internet can reach it.</p>
+<p>If PostgreSQL already uses port 5432 on your computer, choose another local port, for example <code>ssh -L 55432:127.0.0.1:5432 USER@SERVER</code>, and connect to port 55432.</p>
+<p>The 30-second idle limit from Lesson 2 still applies. The tunnel only carries the bytes. A <code>psql</code> session that waits too long is closed, and you connect again.</p>
+<h3>Backups on the server</h3>
+<p>Lesson 4 works the same on the server. Stop the server, copy the directory, record the checksum, and start it again. Then copy the backup off the server, for example with <code>scp</code>, so that it survives the loss of the machine.</p>
+<div class="try"><h3>Try it</h3>
+<p>KoshaDB runs on a server on port 5432. Port 5432 on your laptop is taken. Write the tunnel command that uses port 6543 on your laptop, and the <code>psql</code> command to connect through it.</p>
+<details><summary>Show the answer</summary><pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>ssh -L 6543:127.0.0.1:5432 USER@SERVER
+psql "host=127.0.0.1 port=6543 user=paramtatv dbname=kosha sslmode=disable"</code></pre></details></div>
+<div class="check"><h3>Check question</h3>
+<p>In <code>ssh -L 5432:127.0.0.1:5432</code>, whose loopback address is 127.0.0.1?</p>
+<details><summary>Show the answer</summary><p>the server's. The address after the first port is read on the server's side of the tunnel.</p></details></div>
+<aside class="verify" aria-label="Check it yourself: Lesson 5"><h3>Check it yourself</h3><p>Check the listening address and the tunnel yourself.</p><ul><li><b>127.0.0.1 only.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/scripts/kosha-serve#L681" target="_blank" rel="noopener"><code>scripts/kosha-serve</code> line 681</a> prints the address, and <a href="https://github.com/paramtatv/kosha/blob/da14a56/scripts/kosha-serve#L685" target="_blank" rel="noopener">line 685</a> starts the server with <code>--listen "127.0.0.1:$PORT"</code>.</li><li><b>Trust on loopback.</b> <a href="https://github.com/paramtatv/kosha/blob/da14a56/docs/security-ops.md#L37" target="_blank" rel="noopener">Security Ops guide, line 37</a>: until <code>auth-init</code> or <code>CREATE ROLE</code>, 127.0.0.1 stays in <code>trust</code> mode.</li><li><b>The tunnel.</b> The <a href="https://man.openbsd.org/ssh" target="_blank" rel="noopener">OpenSSH manual for ssh</a> explains the option <code>-L</code>. The tunnel was not run for this capsule; test it on your own server.</li></ul></aside>
+</section>
+<section id="recap" class="block" aria-labelledby="recap-h">
+<h2 id="recap-h">Recap and check yourself</h2>
+<div class="tbl"><table><thead><tr><th>Lesson</th><th>You learned</th></tr></thead><tbody><tr><td>1</td><td>KoshaDB 0.9.29 keeps tables, vectors, a graph and text in one engine, written in Sassembly, and speaks PostgreSQL's protocol.</td></tr><tr><td>2</td><td><code>make build</code>, <code>make run</code>, <code>scripts/kosha-serve --port … --loop</code>, and <code>psql</code> on 127.0.0.1. One client at a time; idle sessions close after 30 s.</td></tr><tr><td>3</td><td><code>CREATE TABLE</code>, <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>, with Devanagari text; <code>psql -x</code> for a clean view.</td></tr><tr><td>4</td><td>Back up with the server stopped, the whole directory with its journal; check the checksum; prove the restore.</td></tr><tr><td>5</td><td>Keep KoshaDB on 127.0.0.1 and reach it with <code>ssh -L</code>.</td></tr></tbody></table></div>
+<div class="check"><h3>Check yourself</h3>
+<ol><li>What does the README say KoshaDB is written in, and which version?</li><li>Why does this capsule use port 55432 and not 5432?</li><li>Which command creates a table of words with a primary key?</li><li>Which file must a backup include, if it is taken while the server runs?</li><li>How do you prove that a backup restores?</li><li>Why should port 5432 stay closed in the cloud firewall?</li></ol>
+<details><summary>Show the answers</summary><ol><li>Sassembly v1.2.1. The release is KoshaDB v0.9.29.</li><li>Port 5432 is PostgreSQL's port; another port avoids a clash with a PostgreSQL that may already run.</li><li><code>CREATE TABLE words (id BIGINT PRIMARY KEY, word TEXT, meaning TEXT, letters BIGINT);</code></li><li>The journal <code><span class="deva" lang="sa">कोषदैनिकी</span></code>. The safest way is to stop the server first and copy the whole directory.</li><li>Unpack it into another folder, start a second server on it on another port, and compare its rows with the live rows.</li><li>KoshaDB trusts local connections until a password is set, and listens only on 127.0.0.1. You reach it through the SSH tunnel on port 22, so nothing else needs to be open.</li></ol></details></div>
+</section>
+<section id="next" class="block" aria-labelledby="next-h">
+<h2 id="next-h">Next</h2>
+<p>Capsule 7 shows your results on a web page. A Sassembly job writes its results as JSON, and a small React page shows them.</p>
+<p class="pnav"><a href="/learn/capsule-5/">← Previous: Capsule 5, Build and run your program on a cloud server</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-7/">Next: Capsule 7, Show your results on the web with React</a></p>
+</section>
+<section id="test" class="block" aria-labelledby="test-h">
+<h2 id="test-h">Test yourself</h2>
+<p>6 questions on this capsule. Choose one answer for each question. You see at once whether it is right, with a short reason. Nothing you choose leaves this page.</p>
+<ol class="quiz" id="quiz">
+<li class="q" id="q1" data-answer="1" data-why="KoshaDB speaks the PostgreSQL wire protocol, so PostgreSQL clients connect to it unchanged.">
+<fieldset><legend>Why can the ordinary psql client talk to KoshaDB?</legend>
+<label><input type="radio" name="q1" value="0"> <span>KoshaDB ships its own copy of psql</span></label>
+<label><input type="radio" name="q1" value="1"> <span>KoshaDB speaks the PostgreSQL wire protocol</span></label>
+<label><input type="radio" name="q1" value="2"> <span>psql reads the data files directly</span></label>
+<label><input type="radio" name="q1" value="3"> <span>KoshaDB runs PostgreSQL inside it</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>KoshaDB speaks the PostgreSQL wire protocol.</b> KoshaDB speaks the PostgreSQL wire protocol, so PostgreSQL clients connect to it unchanged.</p></details>
+</li>
+<li class="q" id="q2" data-answer="2" data-why="Each server process serves one session and exits; the launcher starts the next one. make serve-pg, by contrast, serves one session and stops.">
+<fieldset><legend>What does --loop do for scripts/kosha-serve?</legend>
+<label><input type="radio" name="q2" value="0"> <span>It serves many clients at the same time</span></label>
+<label><input type="radio" name="q2" value="1"> <span>It repeats every query twice</span></label>
+<label><input type="radio" name="q2" value="2"> <span>It serves one client after another: each server process handles one session and exits, and the launcher starts the next</span></label>
+<label><input type="radio" name="q2" value="3"> <span>It reloads the data directory every second</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>It serves one client after another: each server process handles one session and exits, and the launcher starts the next.</b> Each server process serves one session and exits; the launcher starts the next one. make serve-pg, by contrast, serves one session and stops.</p></details>
+</li>
+<li class="q" id="q3" data-answer="0" data-why="The CHANGELOG says a direct connection is dropped after 30 s idle, and the test confirmed it. Run psql with your statements, or reconnect.">
+<fieldset><legend>A psql session sits idle for 35 seconds. What happens?</legend>
+<label><input type="radio" name="q3" value="0"> <span>The connection is closed: an idle direct session is dropped after 30 seconds</span></label>
+<label><input type="radio" name="q3" value="1"> <span>Nothing; sessions never time out</span></label>
+<label><input type="radio" name="q3" value="2"> <span>The server deletes the table</span></label>
+<label><input type="radio" name="q3" value="3"> <span>psql asks for a password</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>The connection is closed: an idle direct session is dropped after 30 seconds.</b> The CHANGELOG says a direct connection is dropped after 30 s idle, and the test confirmed it. Run psql with your statements, or reconnect.</p></details>
+</li>
+<li class="q" id="q4" data-answer="3" data-why="The stored bytes are exactly the bytes typed. Only the width calculation is off. psql -x prints one field per line.">
+<fieldset><legend>Why do the columns of psql's table view look uneven with Devanagari words?</legend>
+<label><input type="radio" name="q4" value="0"> <span>The words were stored wrongly</span></label>
+<label><input type="radio" name="q4" value="1"> <span>The terminal has no Devanagari font</span></label>
+<label><input type="radio" name="q4" value="2"> <span>KoshaDB pads each value with spaces</span></label>
+<label><input type="radio" name="q4" value="3"> <span>The server reports its text as SQL_ASCII, so psql measures Devanagari by bytes; psql -x gives a clean view</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>The server reports its text as SQL_ASCII, so psql measures Devanagari by bytes; psql -x gives a clean view.</b> The stored bytes are exactly the bytes typed. Only the width calculation is off. psql -x prints one field per line.</p></details>
+</li>
+<li class="q" id="q5" data-answer="1" data-why="The CHANGELOG states it in one line. The safest way does both: stop the server, then copy the whole directory, journal included.">
+<fieldset><legend>Which copies does the repository's backup rule allow?</legend>
+<label><input type="radio" name="q5" value="0"> <span>Any copy, at any time</span></label>
+<label><input type="radio" name="q5" value="1"> <span>A copy that includes the journal <span class="deva" lang="sa">कोषदैनिकी</span>, or one taken while no KoshaDB process runs</span></label>
+<label><input type="radio" name="q5" value="2"> <span>Only a copy made with pg_dump</span></label>
+<label><input type="radio" name="q5" value="3"> <span>Only the file <span class="deva" lang="sa">कोषसारणयः</span></span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>A copy that includes the journal <span class="deva" lang="sa">कोषदैनिकी</span>, or one taken while no KoshaDB process runs.</b> The CHANGELOG states it in one line. The safest way does both: stop the server, then copy the whole directory, journal included.</p></details>
+</li>
+<li class="q" id="q6" data-answer="2" data-why="The address after the first port is read on the server&#x27;s side of the tunnel, so psql on your computer reaches KoshaDB at 127.0.0.1:5432 on the server.">
+<fieldset><legend>In ssh -L 5432:127.0.0.1:5432 USER@SERVER, whose loopback address is 127.0.0.1?</legend>
+<label><input type="radio" name="q6" value="0"> <span>Your own computer's</span></label>
+<label><input type="radio" name="q6" value="1"> <span>The DNS server's</span></label>
+<label><input type="radio" name="q6" value="2"> <span>The server's</span></label>
+<label><input type="radio" name="q6" value="3"> <span>GitHub's</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>Show the answer</summary><p><b>The server's.</b> The address after the first port is read on the server's side of the tunnel, so psql on your computer reaches KoshaDB at 127.0.0.1:5432 on the server.</p></details>
+</li>
+</ol>
+<p class="quiz__score" id="quiz-score" aria-live="polite"></p>
+<p><button type="button" class="btn btn--sm" id="quiz-reset" hidden>Try again</button></p>
+<p class="fine">Shared results and links carry the hashtag #LearnSanskritAsASystem. Learners who share their score may be featured on the <a href="/learn/#learner-wall">learner wall</a>, only with their permission.</p>
+<div class="share" id="share-result" hidden>
+<h3>Share my test result</h3>
+<div class="share__btns">
+<a data-net="x" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" aria-disabled="true" tabindex="-1" class="is-disabled"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy result</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>Share…</span></button>
+</div><p class="share__msg" aria-live="polite">Finish the test to share your score.</p></div>
+<div class="share" id="share-page">
+<h3>Share this page</h3>
+<div class="share__btns">
+<a data-net="x" href="https://x.com/intent/post?text=Capsule%206%3A%20Store%20your%20data%20with%20KoshaDB%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%20%40sanskritAI&amp;url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" href="https://wa.me/?text=Capsule%206%3A%20Store%20your%20data%20with%20KoshaDB%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%20https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" href="https://t.me/share/url?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F&amp;text=Capsule%206%3A%20Store%20your%20data%20with%20KoshaDB%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" href="mailto:?subject=Capsule%206%3A%20Store%20your%20data%20with%20KoshaDB%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem&amp;body=Capsule%206%3A%20Store%20your%20data%20with%20KoshaDB%20%E2%80%94%20Learn%20Sanskrit%20as%20a%20system%2C%20step%20by%20step%20%23LearnSanskritAsASystem%0A%0Ahttps%3A%2F%2Fparamtatv.github.io%2Flearn%2Fcapsule-6%2F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy link</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>Share…</span></button>
+</div><p class="share__msg" aria-live="polite"></p></div>
+<p class="pnav"><a href="/learn/capsule-5/">← Previous: Capsule 5, Build and run your program on a cloud server</a> <a href="/learn/">All capsules</a> <a href="/learn/capsule-7/">Next: Capsule 7, Show your results on the web with React</a></p>
+</section>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/learn/">Learn</a><a href="/panini/">Pāṇini's sūtras</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Study group</a></div></footer>
+</body></html>
