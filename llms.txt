@@ -15,6 +15,7 @@
 - [Capsule 5: Build and run on a cloud server](https://paramtatv.github.io/learn/capsule-5/): install the release, run programs, schedule them with cron; demo in a Linux container standing in for a server
 - [Capsule 6: Store your data with KoshaDB](https://paramtatv.github.io/learn/capsule-6/): serve a KoshaDB file with Pravaha, query it with psql, back it up, and the current limits
 - [Capsule 7: Show your results on the web with React](https://paramtatv.github.io/learn/capsule-7/): a Sassembly program writes results.json and a React page shows it
+- [Sanskrit lesson pages (संस्कृतेन)](https://paramtatv.github.io/learn/sa/): every capsule lesson page in Sanskrit, at /learn/sa/capsule-1/ to /learn/sa/capsule-8/ (and capsule-4/part-2/), with the same videos, chapters and tests
 - [Capsule 8: Code in Sanskrit with coding agents](https://paramtatv.github.io/learn/capsule-8/): a coding agent builds a Sassembly + KoshaDB + React app live; video, lessons, test, and the public repo
 
 ## Pages

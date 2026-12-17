@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="sa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम् — संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः — Paramtatv</title>
+<meta name="description" content="Sassembly-कार्यं स्वफलानि JSON-सञ्चिकारूपेण लिखतु। तानि Vite इत्यनेन रचिते React-पृष्ठे दर्शय। पृष्ठं स्थिरजालस्थानरूपेण प्रकाशय, cron इत्यनेन च पुनर्निर्माणं विना दत्तांशं नवीकुरु। पञ्च लघुपाठाः, चलच्चित्रं, परीक्षा च।">
+<link rel="canonical" href="https://paramtatv.github.io/learn/sa/capsule-7/">
+<link rel="alternate" hreflang="sa" href="https://paramtatv.github.io/learn/sa/capsule-7/"><link rel="alternate" hreflang="en" href="https://paramtatv.github.io/learn/capsule-7/"><link rel="alternate" hreflang="x-default" href="https://paramtatv.github.io/learn/capsule-7/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="ParamTatva">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatv"><meta property="og:locale" content="sa_IN"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम्"><meta property="og:description" content="Sassembly-कार्यं स्वफलानि JSON-सञ्चिकारूपेण लिखतु। तानि Vite इत्यनेन रचिते React-पृष्ठे दर्शय। पृष्ठं स्थिरजालस्थानरूपेण प्रकाशय, cron इत्यनेन च पुनर्निर्माणं विना दत्तांशं नवीकुरु। पञ्च लघुपाठाः, चलच्चित्रं, परीक्षा च।"><meta property="og:url" content="https://paramtatv.github.io/learn/sa/capsule-7/">
+<meta property="og:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Paramtatv-पत्रकम्: संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः">
+<meta property="og:video" content="https://www.youtube.com/watch?v=SV-eyqAEYQc">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम्"><meta name="twitter:description" content="Sassembly-कार्यं स्वफलानि JSON-सञ्चिकारूपेण लिखतु। तानि Vite इत्यनेन रचिते React-पृष्ठे दर्शय। पृष्ठं स्थिरजालस्थानरूपेण प्रकाशय, cron इत्यनेन च पुनर्निर्माणं विना दत्तांशं नवीकुरु। पञ्च लघुपाठाः, चलच्चित्रं, परीक्षा च।"><meta name="twitter:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta name="twitter:image:alt" content="Paramtatv-पत्रकम्: संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः">
+<link rel="prev" href="https://paramtatv.github.io/learn/sa/capsule-6/"><link rel="next" href="https://paramtatv.github.io/learn/sa/capsule-8/"><link rel="up" href="https://paramtatv.github.io/learn/sa/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paramtatv.github.io/#org","name":"ParamTatva","url":"https://paramtatv.github.io/","sameAs":["https://x.com/sanskritAI","https://www.linkedin.com/company/107551600/","https://github.com/paramtatv"]},{"@type":"LearningResource","@id":"https://paramtatv.github.io/learn/sa/capsule-7/#lesson","url":"https://paramtatv.github.io/learn/sa/capsule-7/","name":"पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम्","headline":"पाठ्यक्रमः 7. React इत्यनेन जालपृष्ठे फलप्रदर्शनम्","description":"Sassembly-कार्यं स्वफलानि JSON-सञ्चिकारूपेण लिखतु। तानि Vite इत्यनेन रचिते React-पृष्ठे दर्शय। पृष्ठं स्थिरजालस्थानरूपेण प्रकाशय, cron इत्यनेन च पुनर्निर्माणं विना दत्तांशं नवीकुरु। पञ्च लघुपाठाः, चलच्चित्रं, परीक्षा च।","inLanguage":"sa","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"teaches":["स्थिरपृष्ठस्य दत्तांशसञ्चिकायाः च प्रतिरूपम्","अनुमतायां निर्देशिकायां JSON लिखत् Sassembly-कार्यम्","Vite इत्यनेन रचितं, JSON आनयत् React-पृष्ठम्","स्थिरजालस्थानस्य निर्माणं परीक्षणं प्रकाशनं च","cron इत्यनेन नियतकाले दत्तांशस्य नवीकरणम्"],"position":7,"image":"https://paramtatv.github.io/panini/1.1.1/og.jpg","isPartOf":{"@type":"Course","@id":"https://paramtatv.github.io/learn/sa/#course","name":"संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः","url":"https://paramtatv.github.io/learn/sa/","description":"14 माहेश्वरसूत्रेभ्यः आरभ्य पाणिनेः सूत्राणां पठनं संस्कृतेन क्रमलेखनं च यावत् क्रमिकः मार्गः।","inLanguage":"sa","provider":{"@id":"https://paramtatv.github.io/#org"}},"publisher":{"@id":"https://paramtatv.github.io/#org"},"video":{"@id":"https://paramtatv.github.io/learn/sa/capsule-7/#video"},"isBasedOn":"https://github.com/paramtatv/sassembly/tree/099426e","translationOfWork":{"@id":"https://paramtatv.github.io/learn/capsule-7/#lesson"}},{"@type":"VideoObject","@id":"https://paramtatv.github.io/learn/sa/capsule-7/#video","name":"Capsule 7: Show your results on the web with React | Learn Sanskrit as a system","description":"Let a Sassembly job write its results as a JSON file, show them on a React page made with Vite, publish the page as a static site and refresh the data with cron, without a rebuild. Five short lessons with a video and a test.","thumbnailUrl":["https://i.ytimg.com/vi/SV-eyqAEYQc/hqdefault.jpg"],"uploadDate":"2026-12-17T16:56:00+05:30","duration":"PT9M1S","contentUrl":"https://www.youtube.com/watch?v=SV-eyqAEYQc","embedUrl":"https://www.youtube-nocookie.com/embed/SV-eyqAEYQc","inLanguage":"en","publisher":{"@id":"https://paramtatv.github.io/#org"},"hasPart":[{"@type":"Clip","name":"Intro","startOffset":0,"endOffset":20,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=0s"},{"@type":"Clip","name":"Opening","startOffset":19,"endOffset":63,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=19s"},{"@type":"Clip","name":"Step 1 · The pattern: a static page and a data file","startOffset":63,"endOffset":140,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=63s"},{"@type":"Clip","name":"Step 2 · A Sassembly job that writes results.json","startOffset":140,"endOffset":251,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=140s"},{"@type":"Clip","name":"Step 3 · A React page made with Vite","startOffset":250,"endOffset":321,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=250s"},{"@type":"Clip","name":"Step 4 · Build, publish, and refresh on a schedule","startOffset":320,"endOffset":441,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=320s"},{"@type":"Clip","name":"Step 5 · Recap and self-check","startOffset":441,"endOffset":516,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=441s"},{"@type":"Clip","name":"Next: Capsule 8","startOffset":515,"endOffset":527,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=515s"},{"@type":"Clip","name":"Outro","startOffset":527,"endOffset":541,"url":"https://www.youtube.com/watch?v=SV-eyqAEYQc&t=527s"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paramtatv","item":"https://paramtatv.github.io/"},{"@type":"ListItem","position":2,"name":"अध्ययनम्","item":"https://paramtatv.github.io/learn/sa/"},{"@type":"ListItem","position":3,"name":"पाठ्यक्रमः 7","item":"https://paramtatv.github.io/learn/sa/capsule-7/"}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/learn/assets/lesson-v2.css">
+<style>.lesson .col,.lesson .stepbar,.lesson .player__note,.lesson h1,.lesson h2,.lesson h3,.lesson .eyebrow,.lesson .quiz legend{font-family:var(--deva)}.lesson code,.lesson pre{font-family:var(--mono)}</style>
+<script type="application/json" id="lesson-config">{"videoId":"SV-eyqAEYQc","url":"https://paramtatv.github.io/learn/sa/capsule-7/","title":"पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम्","shareText":"पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम् — संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः","chapters":[{"t":0,"target":"intro"},{"t":19.6,"target":"intro"},{"t":63.376,"target":"step-1"},{"t":140.331,"target":"step-2"},{"t":250.748,"target":"step-3"},{"t":320.628,"target":"step-4"},{"t":441.013,"target":"step-5"},{"t":515.717,"target":"next"},{"t":527.02,"target":"test"}]}</script>
+<script src="/learn/assets/lesson-v2.js" defer></script>
+<script src="/learn/assets/lesson-sa-v1.js" defer></script>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/capsule-7/" lang="en">English</option><option value="/learn/sa/capsule-7/" lang="sa" selected>संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/capsule-7/">English</a></noscript> <a class="btn btn--sm" href="/learn/sa/">सर्वे पाठ्यक्रमाः</a></div></header>
+<main class="lesson">
+<div class="wrap">
+<div class="player"><div class="player__box"><div class="player__frame"><iframe id="yt-frame" src="https://www.youtube-nocookie.com/embed/SV-eyqAEYQc?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="चलच्चित्रम्: पाठ्यक्रमः 7: React इत्यनेन जालपृष्ठे फलप्रदर्शनम् | संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><button type="button" class="player__close" aria-label="लघुवादकं पिधेहि">×</button></div></div></div>
+<p class="player__note">वाचनम्: कृत्रिमः स्वरः। अस्य चलच्चित्रस्य वाचनम् आङ्ग्लभाषायाम् अस्ति। · <a href="https://youtu.be/SV-eyqAEYQc" target="_blank" rel="noopener">यूट्यूब-जालस्थाने पश्य</a> · <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a></p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600">सम्प्रति जालपृष्ठानि React इत्यनेन पाठ्यन्ते। Sassembly फलानि गणयति; स्थिरः आतिथेयः पृष्ठं दत्तांशसञ्चिकां च परिवेषयति।</p>
+</div>
+<nav class="stepbar" aria-label="अस्य पाठ्यक्रमस्य सोपानानि"><div class="wrap stepbar__in"><ol class="stepbar__list">
+<li><a href="#intro" data-target="intro" data-seek="0">प्रस्तावना</a></li>
+<li><a href="#step-1" data-target="step-1" data-seek="63.376">1 · प्रतिरूपम्</a></li>
+<li><a href="#step-2" data-target="step-2" data-seek="140.331">2 · कार्यम्</a></li>
+<li><a href="#step-3" data-target="step-3" data-seek="250.748">3 · React-पृष्ठम्</a></li>
+<li><a href="#step-4" data-target="step-4" data-seek="320.628">4 · प्रकाशनम्</a></li>
+<li><a href="#step-5" data-target="step-5" data-seek="441.013">5 · पुनरावलोकनम्</a></li>
+<li><a href="#next" data-target="next" data-seek="515.717">अग्रिमम्</a></li>
+<li><a href="#test" data-target="test">परीक्षा</a></li>
+</ol><button type="button" class="follow" id="follow" aria-pressed="true" hidden>अनुसर<span class="follow__long">&nbsp;चलच्चित्रम्</span></button></div>
+<div class="stepbar__progress" aria-hidden="true"><span></span></div></nav>
+<div class="wrap"><div class="col">
+<section id="intro" class="block" aria-labelledby="intro-h">
+<p class="eyebrow">संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः · पाठ्यक्रमः 7 (8 मध्ये)</p>
+<h1 id="intro-h">पाठ्यक्रमः 7. React इत्यनेन जालपृष्ठे फलप्रदर्शनम्</h1>
+<h3>किं ज्ञास्यसि</h3>
+<p>अस्य पाठ्यक्रमस्य अनन्तरं त्वं Sassembly-क्रमलेखेन स्वफलानि JSON-सञ्चिकारूपेण लेखयितुं, तां सञ्चिकां React इत्यनेन रचिते जालपृष्ठे दर्शयितुं, पृष्ठं स्थिरजालस्थानरूपेण प्रकाशयितुं च शक्नोषि। पृष्ठस्य पुनर्निर्माणं विना नियतकाले दत्तांशं नवीकर्तुम् अपि शक्नोषि।</p>
+<p>अस्य पाठ्यक्रमस्य चलच्चित्रं 8 तः 10 निमेषपर्यन्तं भवति, तस्मिन् पञ्च पाठाः सन्ति।</p>
+<p>अत्र सर्वम् एकस्मिन् Mac-सङ्गणके Sassembly v1.2.1 सङ्कुलेन, Node 26 इत्यनेन, npm 11 इत्यनेन च निर्मितं चालितं च। दर्शितानि निर्गमफलानि वास्तविकानि एव। कार्यरतम् उदाहरणं <code>capsule-07/work/</code> इत्यस्मिन् अस्ति: कार्यं <code>work/job/</code> इत्यस्मिन्, पृष्ठं <code>work/phal-web/</code> इत्यस्मिन्।</p>
+<h3>पूर्वपाठ्यक्रमेभ्यः किम् आवश्यकम्</h3>
+<ul><li>पाठ्यक्रमः 4: घटकाः, उपक्रमाः, <code><span class="deva" lang="sa">यावत्</span></code> आवर्तनानि, पाठ्यमूल्यानि, <code><span class="deva" lang="sa">अष्टकॱपत्रलेखनम्</span></code> इति सञ्चिकालेखनं च। अस्य पाठ्यक्रमस्य कार्यं पाठ्यक्रमस्य 4 अङ्कक्रमलेखात् विकसितम्।</li><li>पाठ्यक्रमः 5: सेवके क्रमलेखस्य निर्माणं चालनं च, cron इत्यनेन नियतकाले तस्य चालनं च।</li></ul>
+<h3>कः किं करोति</h3>
+<div class="tbl"><table><thead><tr><th>भागः</th><th>साधनम्</th><th>भूमिका</th></tr></thead><tbody><tr><td>कार्यम्</td><td>Sassembly</td><td>फलानि गणयति, <code>results.json</code> लिखति च</td></tr><tr><td>पृष्ठम्</td><td>React, Vite इत्यनेन निर्मितम्</td><td><code>results.json</code> पठति, दर्शयति च</td></tr><tr><td>आतिथेयः</td><td>कोऽपि स्थिरः आतिथेयः</td><td>निर्मितं पृष्ठं दत्तांशसञ्चिकां च परिवेषयति</td></tr></tbody></table></div>
+<p>React इति प्रचलिता जालसंरचना (web framework)। सम्प्रति अयं पाठ्यमार्गः जालपृष्ठेभ्यः प्रचलिताः संरचनाः प्रयुङ्क्ते, अन्यस्मै सर्वस्मै च Sassembly: क्रमलेखाः, कार्याणि, सेवाः, दत्तांशः च। sassembly-web इति उत्तरप्रकाशनं जालपृष्ठनिर्माणस्य Sassembly-विधिं पाठयिष्यति।</p>
+<div class="check" id="today"><h3>अद्य साधनानि किं कर्तुं शक्नुवन्ति</h3><p>अद्यतनसाधनानां सामर्थ्यम् अनुसृत्य अयं पाठ्यक्रमः स्थिरपृष्ठं दत्तांशसञ्चिकां च प्रयुङ्क्ते:</p><ul><li><b>Pravaha इत्यस्य वर्तमानाः सीमाः।</b> Pravaha इति Sassembly-HTTP-संरचना प्रत्येकस्मिन् चालने एकमेव ग्राहकं सेवते, केवलं 127.0.0.1 इति loopback-सङ्केतस्थाने। सा सार्वजनिके सङ्केतस्थाने श्रोतुं न शक्नोति, तस्यां TLS अपि नास्ति। अतः अद्य सार्वजनिकं जालस्थानं Sassembly-सेवकम् आह्वातुं न शक्नोति (पाठः 1)।</li><li><b>योजितम्।</b> Pravaha इत्यस्य भाविसंस्करणेषु बहुग्राहकसुविधा योजिता। तावत् Sassembly-कार्यं सञ्चिकां लिखति, स्थिरः आतिथेयः च तां सञ्चिकां परिवेषयति।</li><li><b>सम्प्रति React इत्यनेन जालपृष्ठानि।</b> सम्प्रति अयं पाठ्यमार्गः जालपृष्ठानि React इत्यादिभिः प्रचलिताभिः संरचनाभिः पाठयति, अन्यत् सर्वं च Sassembly इत्यनेन: क्रमलेखाः, कार्याणि, सेवाः, दत्तांशः च। sassembly-web इति उत्तरप्रकाशनं जालपृष्ठनिर्माणस्य Sassembly-विधिं पाठयिष्यति।</li></ul></div>
+<h3>अस्य पृष्ठस्य उपयोगविधिः</h3>
+<p>चलच्चित्रं पाठः च समानानि सोपानानि अनुसरतः। यदा चलच्चित्रं चलति, तदा पृष्ठं पाठ्यमानं सोपानं प्रति स्वयं गच्छति, सोपानपट्टिकायां तत् सोपानं चिह्नयति च। त्वं कदापि स्वयं पृष्ठम् उपरि अधः वा चालयितुं शक्नोषि; तदा पृष्ठं कतिचित् क्षणान् प्रतीक्ष्य पुनः चलच्चित्रम् अनुसरति। पृष्ठस्य स्वयंचलनं निवारयितुं "चलच्चित्रम् अनुसर" इति गुण्डं निष्क्रियं कुरु। सोपानपट्टिकायां किमपि सोपानं चिनु, तदा चलच्चित्रं तस्मात् सोपानात् चलिष्यति।</p>
+<p class="pnav"><a href="/learn/sa/capsule-6/">← पूर्वः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-8/">अग्रिमः: पाठ्यक्रमः 8, सङ्केतसहायक-यन्त्रैः संस्कृतेन क्रमलेखनम्</a></p>
+</section>
+<section id="step-1" class="block step" aria-labelledby="step-1-h">
+<p class="eyebrow">पाठ्यक्रमः 7 · सोपानम् 1 (5 मध्ये)</p>
+<h2 id="step-1-h">पाठः 1. प्रतिरूपम्: स्थिरपृष्ठं दत्तांशसञ्चिका च</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वम् इदं प्रतिरूपं चित्रयितुं, तत् अद्यतनसाधनेभ्यः किमर्थम् उपयुक्तम् इति वक्तुं च शक्नोषि।</p>
+<h3>प्रतिरूपम्</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code> cron ──► Sassembly job ──► results.json ──┐
+                                           ├──► static host ──► browser
+          React page (built once) ─────────┘     (files only)     (React reads results.json)</code></pre>
+<ol><li>Sassembly-क्रमलेखः नियतकालिकं कार्यरूपेण चलति। सः किमपि गणयित्वा फलं JSON-सञ्चिकारूपेण लिखति।</li><li>React-पृष्ठम् एकवारं सरलसञ्चिकासु निर्मीयते: HTML, JavaScript, CSS च।</li><li>स्थिरः आतिथेयः पृष्ठं JSON-सञ्चिकां च परिवेषयति। स्थिरः आतिथेयः केवलं सञ्चिकाः ददाति। तव कमपि क्रमलेखं सः न चालयति।</li><li>आगन्तुकस्य जालदर्शके पृष्ठं JSON-सञ्चिकाम् आनीय चित्रयति।</li></ol>
+<h3>किमर्थम् इदं प्रतिरूपम्</h3>
+<ul><li><b>अद्यतनसाधनैः एतत् सिध्यति।</b> Sassembly-HTTP-संरचना Pravaha प्रत्येकस्मिन् चालने एकमेव ग्राहकं सेवते, केवलं loopback-सङ्केतस्थाने। सा सार्वजनिके सङ्केतस्थाने श्रोतुं न शक्नोति, तस्यां TLS अपि नास्ति। अतः अद्य सार्वजनिकं जालस्थानं Sassembly-सेवकम् आह्वातुं न शक्नोति। Pravaha इत्यस्य भाविसंस्करणेषु बहुग्राहकसुविधा योजिता। तावत् कार्यं सञ्चिकां लिखति, आतिथेयः च तां सञ्चिकां परिवेषयति।</li><li><b>बहवः पाठकाः, एकं चालनम्।</b> कति अपि जनाः पृष्ठम् उद्घाटयन्तु, कार्यं प्रतिनियतकालम् एकवारम् एव चलति।</li><li><b>भङ्गस्य अल्पः अवकाशः।</b> आतिथेयः केवलं सञ्चिकाः परिवेषयति। यदि कार्यस्य एकं चालनं विफलं भवति, तर्हि अन्तिमा सम्यक् सञ्चिका यथास्थानं तिष्ठति, पृष्ठं च ताम् एव दर्शयति।</li><li><b>आतिथेये तव किमपि न चलति।</b> स्थिरस्य आतिथेयस्य सेवकक्रमलेखः न आवश्यकः, अतः चालयितुं संशोधयितुं वा तव कोऽपि सेवकः नास्ति।</li></ul>
+<h3>इदं प्रतिरूपं किं न करोति</h3>
+<p>पृष्ठं कार्याय दत्तांशं प्रतिप्रेषयितुं न शक्नोति। आगन्तुकाः सेवके प्रवेष्टुं, सन्देशं प्रकाशयितुम्, अन्वेष्टुं वा न शक्नुवन्ति। दत्तांशः कार्यस्य अन्तिमचालनवत् एव नूतनः भवति।</p>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>कः भागः फलानि गणयति?</li><li>स्थिरः आतिथेयः किं चालयति?</li><li>पृष्ठं Sassembly-सेवकं किमर्थं न आह्वयति?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li>Sassembly-कार्यम्।</li><li>तव किमपि न। सः केवलं सञ्चिकाः परिवेषयति।</li><li>अद्य Pravaha प्रत्येकस्मिन् चालने एकमेव loopback-ग्राहकं सेवते। तस्य सार्वजनिकं सङ्केतस्थानं नास्ति, TLS अपि नास्ति।</li></ol></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 1"><h3>स्वयं परीक्षस्व</h3><p>प्रतिरूपं सीमाः च स्वयं परीक्षस्व।</p><ul><li><b>Pravaha इत्यस्य सीमाः।</b> पाठ्यक्रमस्य 8 सङ्ग्रहः (repository) ताः <a href="https://github.com/paramtatv/shabdakosha/blob/main/docs/LIMITS.md" target="_blank" rel="noopener"><code>docs/LIMITS.md</code></a> इत्यस्मिन् सूचयति: प्रत्येकस्मिन् चालने केवलं <code>127.0.0.1</code> इत्यत्र एकः ग्राहकः; सार्वजनिकं सङ्केतस्थानं नास्ति, TLS नास्ति, बहिर्गामि TCP अपि अद्यापि नास्ति। <a href="/learn/sa/capsule-8/">पाठ्यक्रमः 8</a> सजीवचालने इमां सीमां दर्शयति।</li><li><b>स्थिरनिर्माणम्।</b> <a href="https://vite.dev/guide/static-deploy" target="_blank" rel="noopener">Vite इत्यस्य प्रकाशनमार्गदर्शिका</a> वदति यत् निर्माणस्य पूर्वनिर्धारितः निर्गमः <code>dist</code> इति, सञ्चिकानाम् एका निर्देशिका, या स्थिरे आतिथेये स्थापयितुं शक्या।</li><li><b>स्थिरसेवकः तव किमपि न चालयति।</b> <code>python3 -m http.server</code> केवलम् एकस्याः निर्देशिकायाः सञ्चिकाः ददाति।</li></ul></aside>
+</section>
+<section id="step-2" class="block step" aria-labelledby="step-2-h">
+<p class="eyebrow">पाठ्यक्रमः 7 · सोपानम् 2 (5 मध्ये)</p>
+<h2 id="step-2-h">पाठः 2. results.json लिखत् Sassembly-कार्यम्</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं Sassembly-क्रमलेखेन JSON-सञ्चिकां लेखयितुं, लेखनाय तस्मै निर्देशिकाम् अनुमन्तुं, सञ्चिका शुद्धं JSON इति परीक्षितुं च शक्नोषि।</p>
+<h3>पाठ्यक्रमस्य 4 अङ्कक्रमलेखात्</h3>
+<p>पाठ्यक्रमः 4 एकेन क्रमलेखेन समाप्तः, यः चतुर्णाम् अङ्कानां श्रेणीं निर्धारयति, योगम् उत्तमम् अङ्कं च मुद्रयति। इदं कार्यं तान् एव अङ्कान्, तम् एव श्रेणीनियमं, तम् एव अङ्कोपक्रमं च रक्षति। तत् चत्वारि नामानि योजयति। मुद्रणस्य स्थाने तत् JSON-सञ्चिकायाः पाठ्यं रचयित्वा लिखति।</p>
+<h3>सङ्केतस्य रूपं निर्धारयन्ति चत्वारि तथ्यानि</h3>
+<div class="tbl"><table><thead><tr><th>तथ्यम्</th><th>सङ्केतः किं करोति</th></tr></thead><tbody><tr><td>क्रमलेखः केवलम् आतिथेयेन अनुमतायाः निर्देशिकायाः अन्तः सञ्चिकाः लिखति। सङ्कुलेन सह अनुमतिः <code>YANTRA_FILES=DIR</code> इति।</td><td>चालनादेशः <code>YANTRA_FILES=data</code> इति स्थापयति।</td></tr><tr><td>स्रोतपाठ्ये लैटिन-अक्षराणि न सन्ति, पाठ्यमूल्यस्य अन्तः अपि न।</td><td><code>{</code>, <code>"</code>, <code>:</code> इत्यादीनि चिह्नानि अष्टकसङ्ख्याभिः लिख्यन्ते: 123, 34, 58। <code>results.json</code> इति सञ्चिकानाम द्वादशभिः अष्टकसङ्ख्याभिः लिख्यते।</td></tr><tr><td>पाठ्यम् अष्टकानां सरणिः (<code><span class="deva" lang="sa">अङ्कः अन्तः अ८</span></code>)। दैर्घ्यसमे सूचकाङ्के लेखनेन एकम् अष्टकं योज्यते।</td><td>लघूपक्रमाः एकस्मिन् एव सञ्चये (buffer) योजयन्ति।</td></tr><tr><td>अस्माकं परीक्षणे उपक्रमे प्रेषितस्य पाठ्यस्य वर्धनं चालनकाले निराकृतम् (स्थितिः 857)। घटकस्तरीयस्य सञ्चयस्य वर्धनं तु सफलम् अभवत्।</td><td><code><span class="deva" lang="sa">पात्रम्</span></code> इति सञ्चयः घटकस्तरे घोषितः।</td></tr></tbody></table></div>
+<p>JSON स्वयम् UTF-8 अस्ति, अतः कुञ्जयः मूल्यानि च देवनागर्यां भवितुं शक्नुवन्ति: <code>"<span class="deva" lang="sa">नाम</span>"</code>, <code>"<span class="deva" lang="sa">श्रेणी</span>"</code>, <code>"<span class="deva" lang="sa">उत्तमम्</span>"</code>।</p>
+<h3>उपक्रमाः</h3>
+<div class="tbl"><table><thead><tr><th>उपक्रमः</th><th>किं योजयति</th></tr></thead><tbody><tr><td><code><span class="deva" lang="sa">चिह्नम्</span></code> (cihnam, "संकेतः")</td><td>एकम् अष्टकम्, यथा <code>{</code> इत्यस्य कृते 123</td></tr><tr><td><code><span class="deva" lang="sa">योजय</span></code> (yojaya, "सन्धत्स्व")</td><td>सम्पूर्णं पाठ्यम्</td></tr><tr><td><code><span class="deva" lang="sa">उद्धृतम्</span></code> (uddhṛtam, "उद्धरणचिह्नयुक्तम्")</td><td>द्विगुण-उद्धरणचिह्नयोः अन्तः पाठ्यम्</td></tr><tr><td><code><span class="deva" lang="sa">सङ्ख्या</span></code> (saṅkhyā, "अङ्कः")</td><td>दशमिक-अङ्कैः लिखिता सङ्ख्या</td></tr><tr><td><code><span class="deva" lang="sa">कुञ्जी</span></code> (kuñjī, "कुञ्चिका")</td><td><code>"key":</code></td></tr></tbody></table></div>
+<p><code><span class="deva" lang="sa">नाम</span></code> <i>k</i> इति छात्रस्य नाम ददाति, <code><span class="deva" lang="sa">श्रेणी</span></code> च अङ्कस्य श्रेणीं ददाति, यथा पाठ्यक्रमे 4।</p>
+<h3>क्रमलेखः</h3>
+<p>सञ्चिका <code>work/job/phalani-v1.t1</code>:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code><span class="deva" lang="sa">मण्डलम् फलानि ॥</span>
+<span class="deva" lang="sa">आयातः अष्टक ।</span>
+
+<span class="deva" lang="sa">॰</span> Marks of four learners. The job grades them and writes results.json.
+<span class="deva" lang="sa">॰</span> The text of the file is built in one module buffer, octet by octet.
+<span class="deva" lang="sa">चरः पात्रम् ॱॱ अङ्कः अन्तः अ८ भवति ० ।</span>
+
+<span class="deva" lang="sa">॰</span> Append one octet (a sign such as { or ").
+<span class="deva" lang="sa">वृत्तिः चिह्नम् आदाय मान ॱॱ न६४ ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">पात्रम् अङ्कः पात्रम् ॱ दैर्घ्य अन्तः भवति मान ।</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् पात्रम् ॱ दैर्घ्य ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">॰</span> Append a whole text.
+<span class="deva" lang="sa">वृत्तिः योजय आदाय पाठ्यम् ॱॱ अङ्कः अन्तः अ८ ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः क ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">यावत् क न्यूनम् पाठ्यम् ॱ दैर्घ्य आदि</span>
+        <span class="deva" lang="sa">पात्रम् अङ्कः पात्रम् ॱ दैर्घ्य अन्तः भवति पाठ्यम् अङ्कः क अन्तः ।</span>
+        <span class="deva" lang="sa">क भवति क योगः १ ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् पात्रम् ॱ दैर्घ्य ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">॰</span> Append a text in double quotes (34 is the sign ").
+<span class="deva" lang="sa">वृत्तिः उद्धृतम् आदाय पाठ्यम् ॱॱ अङ्कः अन्तः अ८ ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः फ ॱॱ न६४ भवति चिह्नम् ३४ ।</span>
+    <span class="deva" lang="sa">फ भवति योजय पाठ्यम् ।</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् चिह्नम् ३४ ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">॰</span> Append a number as decimal digits (48 is the digit 0).
+<span class="deva" lang="sa">वृत्तिः सङ्ख्या आदाय मान ॱॱ न६४ ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">यदि मान अधिकम् ९ आदि</span>
+        <span class="deva" lang="sa">चरः अग्रिम ॱॱ न६४ भवति सङ्ख्या आरभ्य मान विभाजनम् १० समाप्तम् ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् चिह्नम् आरभ्य ४८ योगः मान शेषः १० समाप्तम् ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">॰</span> Append "key": (58 is the sign :).
+<span class="deva" lang="sa">वृत्तिः कुञ्जी आदाय पाठ्यम् ॱॱ अङ्कः अन्तः अ८ ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः फ ॱॱ न६४ भवति उद्धृतम् पाठ्यम् ।</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् चिह्नम् ५८ ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">वृत्तिः नाम आदाय क ॱॱ न६४ ददाति अङ्कः अन्तः अ८ आदि</span>
+    <span class="deva" lang="sa">यदि क समम् ० आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् रामः इति ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">यदि क समम् १ आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् सीता इति ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">यदि क समम् २ आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् गोपालः इति ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् मीरा इति ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">॰</span> A mark of 75 or more is <span class="deva" lang="sa">उत्तमम्</span>, 50 or more is <span class="deva" lang="sa">मध्यमम्</span>, else <span class="deva" lang="sa">अधमम्</span>.
+<span class="deva" lang="sa">वृत्तिः श्रेणी आदाय प्राप्तम् ॱॱ न६४ ददाति अङ्कः अन्तः अ८ आदि</span>
+    <span class="deva" lang="sa">यदि प्राप्तम् बृहत्समम् ७५ आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् उत्तमम् इति ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">यदि प्राप्तम् बृहत्समम् ५० आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् मध्यमम् इति ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् उक्तम् अधमम् इति ।</span>
+<span class="deva" lang="sa">इति</span>
+
+<span class="deva" lang="sa">सार्वजनिक वृत्तिः मुख्यम् ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः सूची ॱॱ अङ्कः अन्तः न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">सूची अङ्कः ० अन्तः भवति ८२ ।</span>
+    <span class="deva" lang="sa">सूची अङ्कः १ अन्तः भवति ४७ ।</span>
+    <span class="deva" lang="sa">सूची अङ्कः २ अन्तः भवति ६८ ।</span>
+    <span class="deva" lang="sa">सूची अङ्कः ३ अन्तः भवति ९१ ।</span>
+    <span class="deva" lang="sa">चरः योगफलम् ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">चरः उच्चतमः ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">॰</span> {"<span class="deva" lang="sa">पङ्क्तयः</span>":[
+    <span class="deva" lang="sa">चरः फ ॱॱ न६४ भवति चिह्नम् १२३ ।</span>
+    <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् पङ्क्तयः इति ।</span>
+    <span class="deva" lang="sa">फ भवति चिह्नम् ९१ ।</span>
+    <span class="deva" lang="sa">चरः क ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">यावत् क न्यूनम् सूची ॱ दैर्घ्य आदि</span>
+        <span class="deva" lang="sa">चरः मान ॱॱ न६४ भवति सूची अङ्कः क अन्तः ।</span>
+        <span class="deva" lang="sa">यदि क अधिकम् ० आदि</span>
+            <span class="deva" lang="sa">फ भवति चिह्नम् ४४ ।</span>
+        <span class="deva" lang="sa">इति</span>
+        <span class="deva" lang="sa">॰</span> {"<span class="deva" lang="sa">नाम</span>":"…","<span class="deva" lang="sa">अङ्काः</span>":N,"<span class="deva" lang="sa">श्रेणी</span>":"…"}
+        <span class="deva" lang="sa">फ भवति चिह्नम् १२३ ।</span>
+        <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् नाम इति ।</span>
+        <span class="deva" lang="sa">फ भवति उद्धृतम् आरभ्य नाम क समाप्तम् ।</span>
+        <span class="deva" lang="sa">फ भवति चिह्नम् ४४ ।</span>
+        <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् अङ्काः इति ।</span>
+        <span class="deva" lang="sa">फ भवति सङ्ख्या मान ।</span>
+        <span class="deva" lang="sa">फ भवति चिह्नम् ४४ ।</span>
+        <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् श्रेणी इति ।</span>
+        <span class="deva" lang="sa">फ भवति उद्धृतम् आरभ्य श्रेणी मान समाप्तम् ।</span>
+        <span class="deva" lang="sa">फ भवति चिह्नम् १२५ ।</span>
+        <span class="deva" lang="sa">योगफलम् भवति योगफलम् योगः मान ।</span>
+        <span class="deva" lang="sa">यदि मान अधिकम् उच्चतमः आदि</span>
+            <span class="deva" lang="sa">उच्चतमः भवति मान ।</span>
+        <span class="deva" lang="sa">इति</span>
+        <span class="deva" lang="sa">क भवति क योगः १ ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">॰</span> ],"<span class="deva" lang="sa">योगफलम्</span>":N,"<span class="deva" lang="sa">उच्चतमः</span>":N}
+    <span class="deva" lang="sa">फ भवति चिह्नम् ९३ ।</span>
+    <span class="deva" lang="sa">फ भवति चिह्नम् ४४ ।</span>
+    <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् योगफलम् इति ।</span>
+    <span class="deva" lang="sa">फ भवति सङ्ख्या योगफलम् ।</span>
+    <span class="deva" lang="sa">फ भवति चिह्नम् ४४ ।</span>
+    <span class="deva" lang="sa">फ भवति कुञ्जी उक्तम् उच्चतमः इति ।</span>
+    <span class="deva" lang="sa">फ भवति सङ्ख्या उच्चतमः ।</span>
+    <span class="deva" lang="sa">फ भवति चिह्नम् १२५ ।</span>
+    <span class="deva" lang="sa">फ भवति चिह्नम् १० ।</span>
+    <span class="deva" lang="sa">॰</span> The file name results.json, written as octets (Latin letters are not allowed in text).
+    <span class="deva" lang="sa">चरः मार्गः ॱॱ अङ्कः अन्तः अ८ भवति ० ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ० अन्तः भवति ११४ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः १ अन्तः भवति १०१ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः २ अन्तः भवति ११५ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ३ अन्तः भवति ११७ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ४ अन्तः भवति १०८ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ५ अन्तः भवति ११६ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ६ अन्तः भवति ११५ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ७ अन्तः भवति ४६ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ८ अन्तः भवति १०६ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ९ अन्तः भवति ११५ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः १० अन्तः भवति १११ ।</span>
+    <span class="deva" lang="sa">मार्गः अङ्कः ११ अन्तः भवति ११० ।</span>
+    <span class="deva" lang="sa">चरः स्थितिः ॱॱ अङ्कः अन्तः न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">स्थितिः अङ्कः ० अन्तः भवति ९९९ ।</span>
+    <span class="deva" lang="sa">चरः लिखितम् ॱॱ न६४ भवति अष्टकॱपत्रलेखनम् आरभ्य मार्गः ऽ पात्रम् ऽ स्थितिः समाप्तम् ।</span>
+    <span class="deva" lang="sa">यदि स्थितिः अङ्कः ० अन्तः असमम् पात्रम् ॱ दैर्घ्य आदि</span>
+        <span class="deva" lang="sa">प्रत्यागमनम् स्थितिः अङ्कः ० अन्तः ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् ० ।</span>
+<span class="deva" lang="sa">इति</span></code></pre>
+<p>अन्ते <code><span class="deva" lang="sa">अष्टकॱपत्रलेखनम्</span></code> सञ्चयं सञ्चिकायां लिखति। <code><span class="deva" lang="sa">स्थितिः</span></code> इत्यस्य घटकः 0 लिखितानाम् अष्टकानां सङ्ख्यां निराकरणं वा प्राप्नोति। यदि सा सञ्चयस्य दैर्घ्यं न भवति, तर्हि क्रमलेखः तां सङ्ख्यां स्वस्थितिरूपेण ददाति, येन चालनं स्पष्टं विफलं भवति।</p>
+<h3>निर्माय चालय, परीक्षस्व च</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ cd work/job
+$ sassembly-build -o phalani-v1.elf phalani-v1.t1
+sassembly-build: entry <span class="deva" lang="sa">फलानि मुख्यम्</span>
+$ mkdir -p data
+$ YANTRA_FILES=data sassembly-run phalani-v1.elf
+halt: Finisher { value: 21845, status: Some(0) }
+$ ls -l data
+-rw-r--r--  1 …  478 Dec 17 15:22 results.json
+$ cat data/results.json
+{"<span class="deva" lang="sa">पङ्क्तयः</span>":[{"<span class="deva" lang="sa">नाम</span>":"<span class="deva" lang="sa">रामः</span>","<span class="deva" lang="sa">अङ्काः</span>":82,"<span class="deva" lang="sa">श्रेणी</span>":"<span class="deva" lang="sa">उत्तमम्</span>"},{"<span class="deva" lang="sa">नाम</span>":"<span class="deva" lang="sa">सीता</span>","<span class="deva" lang="sa">अङ्काः</span>":47,"<span class="deva" lang="sa">श्रेणी</span>":"<span class="deva" lang="sa">अधमम्</span>"},{"<span class="deva" lang="sa">नाम</span>":"<span class="deva" lang="sa">गोपालः</span>","<span class="deva" lang="sa">अङ्काः</span>":68,"<span class="deva" lang="sa">श्रेणी</span>":"<span class="deva" lang="sa">मध्यमम्</span>"},{"<span class="deva" lang="sa">नाम</span>":"<span class="deva" lang="sa">मीरा</span>","<span class="deva" lang="sa">अङ्काः</span>":91,"<span class="deva" lang="sa">श्रेणी</span>":"<span class="deva" lang="sa">उत्तमम्</span>"}],"<span class="deva" lang="sa">योगफलम्</span>":288,"<span class="deva" lang="sa">उच्चतमः</span>":91}
+$ python3 -m json.tool --no-ensure-ascii data/results.json
+{
+    "<span class="deva" lang="sa">पङ्क्तयः</span>": [
+        {
+            "<span class="deva" lang="sa">नाम</span>": "<span class="deva" lang="sa">रामः</span>",
+            "<span class="deva" lang="sa">अङ्काः</span>": 82,
+            "<span class="deva" lang="sa">श्रेणी</span>": "<span class="deva" lang="sa">उत्तमम्</span>"
+        },
+        …
+    ],
+    "<span class="deva" lang="sa">योगफलम्</span>": 288,
+    "<span class="deva" lang="sa">उच्चतमः</span>": 91
+}</code></pre>
+<p><code>python3 -m json.tool</code> सञ्चिकां JSON-रूपेण पठति। यदि सञ्चिका भग्ना स्यात्, तर्हि सः दोषं मुद्रयित्वा 0 इतरेण सङ्केतेन निर्गच्छेत्। सञ्चिकां प्रकाशयति प्रत्येकस्मिन् कार्ये इमां परीक्षां रक्ष। (<code>--no-ensure-ascii</code> केवलं देवनागरीम् अक्षररूपेण मुद्रयति।)</p>
+<p>उपरि <code>args: not handed over</code> इति सूचनापङ्क्तिः त्यक्ता। सा सूचना, न दोषः (पाठ्यक्रमः 4)।</p>
+<h3>अनुमतिं विना</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sassembly-run phalani-v1.elf
+halt: Finisher { value: 18446744073709302579, status: Some(281474976710652) }
+$ echo $?
+1</code></pre>
+<p>यदि काऽपि निर्देशिका न अनुमता, तर्हि लेखनं निराक्रियते, न काऽपि सञ्चिका लिख्यते। स्थितिः 0 न, अतः निर्गमसङ्केतः 1। नियतकालिकं कार्यम् इमं निर्गमसङ्केतं परीक्षितुं शक्नोति।</p>
+<h3>प्रत्येकं चालनं सञ्चिकां प्रतिस्थापयति</h3>
+<p>लेखनं सम्पूर्णां सञ्चिकां प्रतिस्थापयति। एकस्मिन् परीक्षणे <code>results.json</code> नाम्नी 900-अष्टकात्मिका सञ्चिका 478-अष्टकात्मकं JSON अभवत्, तदपि शुद्धम्। अतः कार्यं तस्याम् एव सञ्चिकायां पुनः पुनः चलितुं शक्नोति।</p>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p><span class="deva" lang="sa">सीता</span> इत्यस्याः अङ्कं 47 तः 57 पर्यन्तं परिवर्तय (<code><span class="deva" lang="sa">मुख्यम्</span></code> इत्यस्मिन् एका पङ्क्तिः), पुनः निर्माय चालय च। नूतना श्रेणी योगः च कौ?</p>
+<details><summary>उत्तरं दर्शय</summary><p><span class="deva" lang="sa">मध्यमम्</span>, योगः च 298 (<code>work/job/phalani-v2.t1</code>; पाठे 4 परीक्षितम्)।</p></details></div>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>सङ्कुलस्य <code>sassembly-run</code> निर्देशिकां कथम् अनुमन्यते?</li><li><code>{</code> किमर्थं <code><span class="deva" lang="sa">चिह्नम् १२३</span></code> इति लिख्यते?</li><li>सञ्चिका शुद्धं JSON इति कथं जानासि?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li><code>YANTRA_FILES=DIR</code> इत्यनेन। सः किमपि flag न स्वीकरोति। (<code>--files DIR</code> इति तु स्रोतप्रतौ (source checkout) <code>tools/t1-run.sh</code> इत्यस्मै।)</li><li>Sassembly-पाठ्ये लैटिन-अक्षराणि चिह्नानि च न अनुमतानि, अतः अष्टकसङ्ख्या प्रयुज्यते।</li><li><code>python3 -m json.tool</code> तां पठित्वा 0 इत्यनेन निर्गच्छति।</li></ol></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 2"><h3>स्वयं परीक्षस्व</h3><p>सञ्चिकानुमतिं JSON च स्वयं परीक्षस्व।</p><ul><li><b>अनुमतिः।</b> commit 099426e इत्यस्मिन् Sassembly-सन्दर्भः, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/reference.md#L472" target="_blank" rel="noopener"><code>docs/reference.md</code> पङ्क्तिः 472</a>: सङ्कुलस्य <code>bin/sassembly-run</code> केवलं <code>YANTRA_FILES=DIR</code> स्वीकरोति, प्रत्येकं flag च निराकरोति।</li><li><b>शुद्धं JSON।</b> <code>python3 -m json.tool data/results.json</code> 0 इत्यनेन निर्गन्तव्यम्। चतुर्णां छात्राणां कृते सञ्चिका 478 अष्टकात्मिका, योगः 288, उत्तमः अङ्कः 91।</li><li><b>अनुमतिं विना।</b> <code>YANTRA_FILES</code> विना <code>sassembly-run phalani-v1.elf</code> चालय, ततः <code>echo $?</code>। तत् <code>1</code> मुद्रयति, न काऽपि सञ्चिका लिख्यते।</li></ul></aside>
+</section>
+<section id="step-3" class="block step" aria-labelledby="step-3-h">
+<p class="eyebrow">पाठ्यक्रमः 7 · सोपानम् 3 (5 मध्ये)</p>
+<h2 id="step-3-h">पाठः 3. Vite इत्यनेन रचितं React-पृष्ठम्</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं Vite इत्यनेन React-अनुप्रयोगं रचयितुं, यत्र पृष्ठं दत्तांशसञ्चिकाम् आनेतुं शक्नोति तत्र तां स्थापयितुं, दत्तांशं सारण्यां दर्शयितुं च शक्नोषि।</p>
+<h3>अनुप्रयोगं रचय</h3>
+<p>Vite इत्यस्य मार्गदर्शिका <code>npm create vite@latest</code> इति आदेशं ददाति, <code>--</code> इत्यस्य अनन्तरं प्रतिमानस्य (template) नाम च। Vite इत्यस्मै Node.js 20.19 अथवा ततः नूतनतरम्, 22.12 अथवा ततः नूतनतरं वा आवश्यकम्।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ npm create vite@latest phal-web -- --template react
+create-vite v9.4.1
+◇  Scaffolding project in …/work/phal-web...
+└  Done. Now run:
+
+  cd phal-web
+  npm install
+  npm run dev
+$ cd phal-web
+$ npm install
+added 24 packages, and audited 25 packages in 13s
+found 0 vulnerabilities</code></pre>
+<p>आदेशपटले create-vite एकं द्वौ वा प्रश्नौ पृच्छेत्। अस्माकं चालने आदेशपटलं नासीत्, अतः तत् किमपि न अपृच्छत्। स्थापितानि संस्करणानि Vite 8.4.4, React 19.3.1 च।</p>
+<h3>दत्तांशसञ्चिका कुत्र गच्छति</h3>
+<p>Vite इत्यस्मिन् <code>public</code> इति निर्देशिका अस्ति। विकासकाले तस्यां सञ्चिकाः <code>/</code> इति मूलमार्गे परिवेष्यन्ते। निर्माणकाले ताः यथावत् <code>dist</code> इत्यस्य मूले प्रतिलिख्यन्ते। अतः कार्यस्य सञ्चिका <code>public/results.json</code> इत्यत्र गच्छति, पृष्ठं च तां <code>/results.json</code> इत्यतः आनयति।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ cp ../job/data/results.json public/results.json</code></pre>
+<h3>पृष्ठम्</h3>
+<p><code>src/App.jsx</code> इमया सञ्चिकया प्रतिस्थापय। (<code>work/scaffold-original/</code> Vite-रचितां मूलसञ्चिकां रक्षति।)</p>
+<p>सञ्चिका <code>work/phal-web/src/App.jsx</code>:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>import { useEffect, useState } from 'react'
+import './App.css'
+
+// The Sassembly job writes results.json. Vite copies public/results.json
+// to the root of dist/, so the page can fetch it like any other file.
+const DATA_URL = import.meta.env.BASE_URL + 'results.json'
+
+export default function App() {
+  const [data, setData] = useState(null)
+  const [error, setError] = useState(null)
+
+  useEffect(() =&gt; {
+    fetch(DATA_URL, { cache: 'no-store' })
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error('HTTP ' + res.status)
+        return res.json()
+      })
+      .then(setData)
+      .catch((err) =&gt; setError(err.message))
+  }, [])
+
+  if (error) return &lt;p className="note"&gt;Could not load results.json: {error}&lt;/p&gt;
+  if (!data) return &lt;p className="note"&gt;Loading…&lt;/p&gt;
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;<span class="deva" lang="sa">अङ्कपत्रम्</span> · Marks&lt;/h1&gt;
+      &lt;p className="note"&gt;Computed by a Sassembly program. Shown by React.&lt;/p&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;<span class="deva" lang="sa">नाम</span> · Name&lt;/th&gt;&lt;th&gt;<span class="deva" lang="sa">अङ्काः</span> · Marks&lt;/th&gt;&lt;th&gt;<span class="deva" lang="sa">श्रेणी</span> · Grade&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          {data['<span class="deva" lang="sa">पङ्क्तयः</span>'].map((row) =&gt; (
+            &lt;tr key={row['<span class="deva" lang="sa">नाम</span>']}&gt;
+              &lt;td&gt;{row['<span class="deva" lang="sa">नाम</span>']}&lt;/td&gt;
+              &lt;td className="num"&gt;{row['<span class="deva" lang="sa">अङ्काः</span>']}&lt;/td&gt;
+              &lt;td&gt;{row['<span class="deva" lang="sa">श्रेणी</span>']}&lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p&gt;<span class="deva" lang="sa">योगफलम्</span> · Total: &lt;b&gt;{data['<span class="deva" lang="sa">योगफलम्</span>']}&lt;/b&gt; · <span class="deva" lang="sa">उच्चतमः</span> · Highest: &lt;b&gt;{data['<span class="deva" lang="sa">उच्चतमः</span>']}&lt;/b&gt;&lt;/p&gt;
+    &lt;/main&gt;
+  )
+}</code></pre>
+<p>प्रत्येकः भागः किं करोति:</p>
+<div class="tbl"><table><thead><tr><th>भागः</th><th>भूमिका</th></tr></thead><tbody><tr><td><code>DATA_URL</code></td><td><code>import.meta.env.BASE_URL</code> इति जालस्थानस्य मूलमार्गः (base path)। निर्माणकाले Vite तं लिखति। पूर्वनिर्धारिते मूलमार्गे सः <code>/</code>, अतः URL <code>/results.json</code> इति। पाठः 4 तं GitHub-परियोजनापृष्ठेभ्यः (project pages) प्रयुङ्क्ते।</td></tr><tr><td><code>useEffect(…, [])</code></td><td>पृष्ठस्य प्रथमदर्शनात् परम् एकवारं चलति</td></tr><tr><td><code>fetch(DATA_URL, { cache: 'no-store' })</code></td><td>सञ्चिकां याचते, पुरातनप्रतिं न रक्षति, अतः नवीकृता सञ्चिका दृश्यते</td></tr><tr><td><code>res.json()</code></td><td>उत्तरं JSON-रूपेण पठति</td></tr><tr><td><code>data['<span class="deva" lang="sa">पङ्क्तयः</span>'].map(…)</code></td><td>प्रत्येकस्य छात्रस्य कृते सारण्याम् एका पङ्क्तिः; देवनागरी-कुञ्जयः अन्याः कुञ्जयः इव पठ्यन्ते</td></tr><tr><td>दोषपङ्क्तिः</td><td>यदि सञ्चिका नास्ति, तर्हि पृष्ठं रिक्तं न तिष्ठति, अपि तु तत् वदति</td></tr></tbody></table></div>
+<p><code>src/App.css</code> इत्यस्मिन् कतिचित् सारणीशैल्यः सन्ति; <code>src/index.css</code> अक्षरशैलीं (font) स्थापयति। उभे <code>work/phal-web/src/</code> इत्यस्मिन् स्तः।</p>
+<h3>विकाससेवके परीक्षस्व</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ npm run dev
+  VITE v8.4.4  ready in 351 ms
+  ➜  Local:   http://127.0.0.1:8741/</code></pre>
+<p>सङ्केतस्थानं जालदर्शके उद्घाटय। (रिक्तं द्वारं (port) चेतुम् अस्माकं चालनं <code>-- --host 127.0.0.1 --port 8741 --strictPort</code> इति अयोजयत्।) <code>curl http://127.0.0.1:8741/results.json</code> कार्यस्य JSON प्रत्यददात्, <code>public/</code> इत्यतः परिवेषितम्।</p>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>यासां सञ्चिकानां यथार्थनामानि रक्षणीयानि, ताः का निर्देशिका धारयति?</li><li>पृष्ठं दत्तांशं कस्मात् मार्गात् आनयति?</li><li><code>cache: 'no-store'</code> किमर्थम्?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li><code>public</code>.</li><li><code>/results.json</code>, अथवा मूलमार्गः <code>results.json</code> च।</li><li>येन पृष्ठस्य प्रत्येकस्मिन् भारणे जालदर्शकः नूतनतमां सञ्चिकां याचते।</li></ol></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 3"><h3>स्वयं परीक्षस्व</h3><p>पाठेन प्रयुक्तानि Vite-पृष्ठानि पठ।</p><ul><li><b>अनुप्रयोगं रचय।</b> <a href="https://vite.dev/guide/" target="_blank" rel="noopener">Vite इत्यस्य मार्गदर्शिका</a> <code>npm create vite@latest</code> इति ददाति, <code>--</code> इत्यस्य अनन्तरं प्रतिमानेन सह, Node.js 20.19 अथवा ततः नूतनतरम्, 22.12 अथवा ततः नूतनतरं वा याचते च।</li><li><b><code>public</code> निर्देशिका।</b> <a href="https://vite.dev/guide/assets" target="_blank" rel="noopener">स्थिरसम्पत्तीनां (static assets) विषये Vite इत्यस्य पृष्ठम्</a>: <code>public</code> इत्यस्यां सञ्चिकाः विकासकाले <code>/</code> इत्यत्र परिवेष्यन्ते, यथावत् च <code>dist</code> इत्यस्य मूले प्रतिलिख्यन्ते।</li><li><b>मूलमार्गः।</b> <a href="https://vite.dev/guide/build" target="_blank" rel="noopener">Vite इत्यस्य निर्माणमार्गदर्शिका</a>, "Public Base Path": पृष्ठस्य निर्माणकाले <code>import.meta.env.BASE_URL</code> प्रतिस्थाप्यते।</li></ul></aside>
+</section>
+<section id="step-4" class="block step" aria-labelledby="step-4-h">
+<p class="eyebrow">पाठ्यक्रमः 7 · सोपानम् 4 (5 मध्ये)</p>
+<h2 id="step-4-h">पाठः 4. निर्माणं, प्रकाशनं, नियतकाले नवीकरणं च</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं पृष्ठं स्थिरसञ्चिकासु निर्मातुं, ताः स्वसङ्गणके परीक्षितुं, स्थिरे आतिथेये प्रकाशयितुं, cron इत्यनेन दत्तांशं नवीकर्तुं च शक्नोषि।</p>
+<h3>निर्माणम्</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ npm run build
+vite v8.4.4 building client environment for production...
+✓ 17 modules transformed.
+dist/index.html                   0.47 kB │ gzip:  0.31 kB
+dist/assets/index-Blm1zUCI.css    0.43 kB │ gzip:  0.29 kB
+dist/assets/index-CPfh33YB.js   219.76 kB │ gzip: 68.72 kB
+✓ built in 2.55s
+$ ls dist
+assets  favicon.svg  icons.svg  index.html  results.json</code></pre>
+<p>इदानीं सम्पूर्णं जालस्थानं <code>dist</code> इति निर्देशिका: 248 KB सरलसञ्चिकाः, <code>public/</code> इत्यतः प्रतिलिखितया <code>results.json</code> इत्यनया सह। <code>node_modules</code> इत्यस्य 62 MB निर्माणाय आवश्यकानि, न तु परिवेषणाय।</p>
+<h3>निर्मितं जालस्थानं स्वसङ्गणके परीक्षस्व</h3>
+<p>सञ्चिकाः परिवेषयन् कोऽपि क्रमलेखः पर्याप्तः। Python इत्यस्मिन् एकः अस्ति।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ python3 -m http.server 8732 --bind 127.0.0.1 --directory dist
+$ curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8732/
+200 text/html
+$ curl -sS http://127.0.0.1:8732/results.json | python3 -m json.tool &gt; /dev/null &amp;&amp; echo valid
+valid</code></pre>
+<p>जालदर्शके पृष्ठं सारणीं दर्शयति:</p>
+<figure style="margin:0 0 14px"><img src="/learn/capsule-7/img/page-before-v2.png" alt="dist इत्यस्मात् परिवेषितं निर्मितं पृष्ठम्, कार्यस्य फलैः सह" width="1280" height="720" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r)"><figcaption class="fine">dist इत्यस्मात् परिवेषितं निर्मितं पृष्ठम्, कार्यस्य फलैः सह</figcaption></figure>
+<p>एतदर्थं Vite इत्यस्मिन् <code>npm run preview</code> अपि अस्ति। Vite इत्यस्य मार्गदर्शिका वदति यत् तत् उत्पादनसेवकरूपेण (production server) न अभिप्रेतम्; <code>python3 -m http.server</code> इत्यस्य विषये अपि तथैव। ते परीक्षणाय एव।</p>
+<h3><code>dist</code> स्थिरे आतिथेये प्रकाशय</h3>
+<p>प्रकाशनं नाम <code>dist</code> इत्यस्य सञ्चिकानां स्थिरे आतिथेये स्थापनम्। GitHub Pages इत्यस्य विषये प्रलेखाः यत् वदन्ति:</p>
+<ul><li>GitHub Pages स्थिरजालस्थानानाम् आतिथ्यसेवा अस्ति। सा सङ्ग्रहात् (repository) HTML, CSS, JavaScript-सञ्चिकाः गृह्णाति।</li><li>परियोजनाजालस्थानं (project site) <code>https://&lt;owner&gt;.github.io/&lt;repository&gt;/</code> इत्यत्र वसति। तस्मै सङ्केतस्थानाय Vite वदति यत् <code>vite.config.js</code> इत्यस्मिन् <code>base</code> इत्यस्य मूल्यं <code>'/&lt;repository&gt;/'</code> इति स्थापय। उपयोक्तृजालस्थानाय (user site) स्वस्य डोमेन-नाम्ने वा मूलमार्गं <code>/</code> एव रक्ष।</li><li>स्रोतः शाखा (branch) भवितुं शक्नोति (तस्याः मूलं तस्याः <code>/docs</code> निर्देशिका वा), अथवा GitHub Actions-कार्यप्रवाहः (workflow)। Vite इत्यस्य मार्गदर्शिका <code>.github/workflows/deploy.yml</code> इति उदाहरणकार्यप्रवाहं ददाति, यः <code>main</code> इत्यस्मिन् प्रत्येकस्मिन् push इत्यस्मिन् निर्माय प्रकाशयति।</li><li>स्रोतशाखायां प्रेषिताः (push) परिवर्तनाः प्रकाश्यन्ते।</li><li>सीमाः: जालस्थानं 1 GB पर्यन्तं भवितुं शक्नोति, प्रतिहोरं 10 निर्माणानां मृदुसीमा (soft limit) अपि अस्ति। GitHub Pages जालीयव्यापारचालनाय निःशुल्कातिथ्यरूपेण न अभिप्रेतम्।</li></ul>
+<p>अस्मिन् Mac-सङ्गणके <code>npx vite build --base=/phal-web/ --outDir dist-base</code> इत्यनेन मूलमार्गस्य स्थापनं परीक्षितम्। <code>index.html</code> इत्यस्मिन् सम्पर्काः <code>/phal-web/assets/…</code> अभवन्, पृष्ठस्य दत्तांश-URL च <code>/phal-web/results.json</code> अभवत्। अत एव <code>App.jsx</code> <code>import.meta.env.BASE_URL</code> प्रयुङ्क्ते।</p>
+<p>Vite इत्यस्य प्रकाशनमार्गदर्शिका अन्यान् स्थिरान् आतिथेयान् अपि सूचयति, तेषु GitLab Pages, Netlify, Vercel, Cloudflare Pages, Firebase, Surge, Azure Static Web Apps, Render च। प्रत्येकस्य आतिथेयस्य स्वां मार्गदर्शिकाम् अनुसर।</p>
+<h3>नियतकाले दत्तांशं नवीकुरु</h3>
+<p>पृष्ठस्य सङ्केतः विरलम् एव परिवर्तते। दत्तांशः तु कार्यस्य प्रत्येकस्मिन् चालने परिवर्तते। अतः केवलं <code>results.json</code> प्रतिस्थापनीयम्। पृष्ठस्य नूतनं निर्माणं न आवश्यकम्।</p>
+<p>सञ्चिका <code>work/job/refresh-v1.sh</code>:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>#!/bin/sh
+# Run the Sassembly job, check its JSON, and put it where the page reads it.
+# Usage: sh refresh-v1.sh [IMAGE.elf]   (default: phalani-v1.elf; run from any folder)
+set -e
+HERE=$(cd "$(dirname "$0")" &amp;&amp; pwd)
+WEB="$HERE/../phal-web"
+mkdir -p "$HERE/data"
+# 1. Run the job. The package's sassembly-run grants files only through YANTRA_FILES.
+YANTRA_FILES="$HERE/data" sassembly-run "${1:-$HERE/phalani-v1.elf}"
+# 2. Refuse to publish a broken file.
+python3 -m json.tool "$HERE/data/results.json" &gt; /dev/null
+# 3. For the next build, and for a site that is already built.
+cp "$HERE/data/results.json" "$WEB/public/results.json"
+if [ -d "$WEB/dist" ]; then cp "$HERE/data/results.json" "$WEB/dist/results.json"; fi
+echo "refreshed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"</code></pre>
+<p><code>set -e</code> प्रथमे विफले आदेशे लेखं स्थगयति। यदि कार्यं विफलं भवति JSON वा भग्नं, तर्हि किमपि न प्रतिलिख्यते, जालस्थानं च अन्तिमां सम्यक् सञ्चिकां रक्षति।</p>
+<p>निर्मितं जालस्थानं यदा परिवेष्यमाणम् एव आसीत्, तदा वयम् इदं पर्यक्षामहि। कार्यं परिवर्तितम् (<span class="deva" lang="sa">सीता</span> 47 → 57), निर्मितं, लेखेन च चालितम्:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sh job/refresh-v1.sh job/phalani-v2.elf
+halt: Finisher { value: 21845, status: Some(0) }
+refreshed: 2026-12-17T09:54:16Z
+$ curl -sS http://127.0.0.1:8732/results.json
+{… "<span class="deva" lang="sa">सीता</span>","<span class="deva" lang="sa">अङ्काः</span>":57,"<span class="deva" lang="sa">श्रेणी</span>":"<span class="deva" lang="sa">मध्यमम्</span>" … "<span class="deva" lang="sa">योगफलम्</span>":298,"<span class="deva" lang="sa">उच्चतमः</span>":91}</code></pre>
+<p><code>dist/assets</code> इत्यस्यां JavaScript-सञ्चिकायाः तदेव नाम तदेव sha256 च अतिष्ठताम्। पृष्ठस्य पुनर्भारणं नूतनान् अङ्कान् अदर्शयत्:</p>
+<figure style="margin:0 0 14px"><img src="/learn/capsule-7/img/page-after-refresh-v2.png" alt="नवीकरणात् परं तदेव पृष्ठम्: सीता 57 मध्यमम्, total 298" width="1280" height="720" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r)"><figcaption class="fine">नवीकरणात् परं तदेव पृष्ठम्: <span class="deva" lang="sa">सीता</span> 57 <span class="deva" lang="sa">मध्यमम्</span>, total 298</figcaption></figure>
+<p>दत्तांशसञ्चिकायाः अभावे पृष्ठं <code>Could not load results.json: HTTP 404</code> इति वदति।</p>
+<figure style="margin:0 0 14px"><img src="/learn/capsule-7/img/page-missing-json-v2.png" alt="दत्तांशसञ्चिकायाः अभावे पृष्ठम्: Could not load results.json: HTTP 404" width="1280" height="720" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r)"><figcaption class="fine">दत्तांशसञ्चिकायाः अभावे पृष्ठम्: Could not load results.json: HTTP 404</figcaption></figure>
+<h3>cron-पङ्क्तिः</h3>
+<p>पाठ्यक्रमः 5 cron इत्यनेन नियतकाले कार्यं चालयति। cron अतिलघुना परिवेशेन कार्याणि आरभते, अतः <code>PATH</code> इत्यस्मिन् <code>sassembly-run</code> इत्यस्य निर्देशिकां योजय, अन्यथा कार्यं न लभ्यते। अस्माकं परीक्षणे <code>PATH</code> इत्यस्मिन् तां निर्देशिकां विना लेखः <code>sassembly-run: command not found</code> इति विफलः अभवत्। तया सह लेखः सफलः अभवत्।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>PATH=/home/you/.local/bin:/usr/bin:/bin
+0 * * * * sh /home/you/marks/job/refresh-v1.sh &gt;&gt; /home/you/marks/refresh.log 2&gt;&amp;1</code></pre>
+<p>इदं प्रत्येकस्याः होरायाः निमेषे 0 नवीकरणं चालयति, अभिलेखं (log) च रक्षति। मार्गान् स्वकीयैः परिवर्तय।</p>
+<p>नूतना सञ्चिका कुत्र गच्छति इति आतिथेये निर्भरम्:</p>
+<ul><li>यदि आतिथेयः तस्मिन् एव सेवके निर्देशिकां परिवेषयति, तर्हि लेखेन कृतं <code>dist</code> मध्ये प्रतिलेखनं पर्याप्तम्।</li><li>यदि आतिथेयः git-सङ्ग्रहात् प्रकाशयति, यथा GitHub Pages, तर्हि प्रतिलेखनात् परं नूतनस्य <code>results.json</code> इत्यस्य commit push च योजय। प्रत्येकं push नूतनं प्रकाशनम्, अतः प्रतिहोरं 10 निर्माणानां सीमायाः बहु अधः तिष्ठ। प्रतिहोरम् एकवारं पर्याप्तम्।</li></ul>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>कां निर्देशिकां प्रकाशयसि?</li><li><code>npm run build</code> पुनः कदा चालयितव्यम्?</li><li>crontab <code>PATH</code> किमर्थं स्थापयति?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li><code>dist</code>.</li><li>यदा पृष्ठस्य सङ्केतः परिवर्तते। नूतनाय <code>results.json</code> इत्यस्मै केवलं प्रतिलेखनम् आवश्यकम्।</li><li>cron इत्यस्य परिवेशः लघुः। तं विना <code>sassembly-run</code> न लभ्यते।</li></ol></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 4"><h3>स्वयं परीक्षस्व</h3><p>प्रकाशनतथ्यानि नवीकरणं च स्वयं परीक्षस्व।</p><ul><li><b>Preview, GitHub Pages च।</b> <a href="https://vite.dev/guide/static-deploy" target="_blank" rel="noopener">Vite इत्यस्य प्रकाशनमार्गदर्शिका</a>: <code>npm run preview</code> उत्पादनसेवकरूपेण न अभिप्रेतम्, परियोजनाजालस्थानाय च <code>base</code> <code>/&lt;REPO&gt;/</code> इति स्थापनीयम्।</li><li><b>GitHub Pages इत्यस्य सीमाः।</b> <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Pages-सीमापृष्ठम्</a>: 1 GB पर्यन्तं जालस्थानम्, प्रतिहोरं 10 निर्माणानां मृदुसीमा च।</li><li><b>नवीकरणम्।</b> <code>sh job/refresh-v1.sh job/phalani-v2.elf</code> इत्यस्य अनन्तरं <code>curl -sS http://127.0.0.1:8732/results.json</code> सीता 57 योगं 298 च दर्शयति, <code>dist/assets</code> इत्यस्यां सञ्चिका च स्वनाम रक्षति।</li></ul></aside>
+</section>
+<section id="step-5" class="block step" aria-labelledby="step-5-h">
+<p class="eyebrow">पाठ्यक्रमः 7 · सोपानम् 5 (5 मध्ये)</p>
+<h2 id="step-5-h">पाठः 5. पुनरावलोकनम् आत्मपरीक्षणं च</h2>
+<h3>त्वं किम् अकरोः</h3>
+<ol><li>Sassembly-क्रमलेखः फलानि अगणयत्, अनुमतायां निर्देशिकायां <code>results.json</code> अलिखत् च।</li><li><code>python3 -m json.tool</code> सञ्चिका शुद्धं JSON इति अपरीक्षत।</li><li>Vite इत्यनेन रचितं React-पृष्ठं सञ्चिकाम् आनीय सारणीम् अचित्रयत्।</li><li><code>npm run build</code> पृष्ठं <code>dist</code> इति स्थिरनिर्देशिकायां पर्यवर्तयत्।</li><li>स्थानीयः सञ्चिकासेवकः जालदर्शकः च पृष्ठं कार्यरतम् अदर्शयताम्।</li><li>नवीकरणलेखः केवलं दत्तांशसञ्चिकां प्रत्यस्थापयत्, पृष्ठं च पुनर्निर्माणं विना नूतनान् अङ्कान् अदर्शयत्।</li></ol>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>प्रतिरूपस्य त्रीन् भागान् वद।</li><li>का स्थापना Sassembly-क्रमलेखाय निर्देशिकाम् अनुमन्यते?</li><li>कार्यस्य स्थितिः cron इत्यस्मै किं वदति?</li><li>Vite यथा <code>results.json</code> निर्माणे प्रतिलिखेत्, तथा सा कुत्र स्थापनीया?</li><li>पृष्ठात् Sassembly-सेवकं प्रति सजीवम् आह्वानं किमर्थं नास्ति?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li>Sassembly-कार्यम्, React-पृष्ठम्, स्थिरः आतिथेयः।</li><li><code>YANTRA_FILES=DIR</code>.</li><li>स्थितिः 0 निर्गमसङ्केतं 0 ददाति। अन्यत् किमपि निर्गमसङ्केतं 1 ददाति, लेखः च स्थगति।</li><li><code>public/</code>.</li><li>अद्य Pravaha प्रत्येकस्मिन् चालने एकमेव loopback-ग्राहकं सेवते; सार्वजनिकं सङ्केतस्थानं नास्ति, TLS अपि नास्ति। बहुग्राहकसुविधा भाविसंस्करणेषु योजिता।</li></ol></details></div>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>पञ्चमं नाम <span class="deva" lang="sa">गीता</span> योजय, अङ्कः 50। <code><span class="deva" lang="sa">सूची</span></code> इत्यस्मिन् एका अधिका पङ्क्तिः आवश्यकी। <code><span class="deva" lang="sa">नाम</span></code> इत्यस्मिन् 3 इत्यस्य परीक्षां योजय, या <span class="deva" lang="sa">मीरा</span> ददाति, अन्तिमा पङ्क्तिः च <span class="deva" lang="sa">गीता</span> ददातु। निर्माय नवीकरणलेखं चालय, पृष्ठं च पुनः भारय।</p>
+<details><summary>उत्तरं दर्शय</summary><p><span class="deva" lang="sa">गीता</span> 50 <span class="deva" lang="sa">मध्यमम्</span>, योगः 338, उत्तमः 91 (<code>work/job/try-it/phalani-try5-v1.t1</code>, <code>runs/09</code> इत्यस्मिन् चालितम्)। पृष्ठे परिवर्तनं न आवश्यकम्: तत् प्रत्येकस्याः प्रविष्टेः कृते एकां पङ्क्तिं चित्रयति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 5"><h3>स्वयं परीक्षस्व</h3><p>सम्पूर्णां शृङ्खलां स्वयं परीक्षस्व।</p><ul><li><b>पञ्चमः छात्रः।</b> "स्वयं कुरु" इत्यस्य अनन्तरं पृष्ठं गीता 50 मध्यमम्, योगः 338, उत्तमः 91 इति दर्शयति, पृष्ठसङ्केते परिवर्तनं विना।</li><li><b>अनुपस्थिता सञ्चिका।</b> <code>dist/results.json</code> अपनीय पुनः भारय। पृष्ठं <code>Could not load results.json: HTTP 404</code> इति वदति।</li><li><b>अग्रे किम्।</b> <a href="/learn/sa/capsule-8/">पाठ्यक्रमः 8</a> React-पृष्ठस्य पृष्ठतः Sassembly-भाषया Pravaha-पृष्ठभागं (backend) चालयति, प्रत्येकस्मिन् चालने एकं ग्राहकम्।</li></ul></aside>
+</section>
+
+<section id="next" class="block" aria-labelledby="next-h">
+<h2 id="next-h">अग्रिमम्</h2>
+<p>पाठ्यक्रमः 8 सङ्केतसहायक-यन्त्रैः संस्कृतेन सङ्केतलेखनं कथं क्रियते इति दर्शयति।</p>
+<p class="pnav"><a href="/learn/sa/capsule-6/">← पूर्वः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-8/">अग्रिमः: पाठ्यक्रमः 8, सङ्केतसहायक-यन्त्रैः संस्कृतेन क्रमलेखनम्</a></p>
+</section>
+<section id="test" class="block" aria-labelledby="test-h">
+<h2 id="test-h">स्वयं परीक्षस्व</h2>
+<p>अस्मिन् पाठ्यक्रमे 6 प्रश्नाः सन्ति। प्रत्येकस्य प्रश्नस्य एकम् उत्तरं चिनु। तत् उत्तरं सम्यक् वा न वा इति लघुना कारणेन सह सद्यः द्रक्ष्यसि। त्वया चितं किमपि अस्मात् पृष्ठात् बहिः न गच्छति।</p>
+<ol class="quiz" id="quiz">
+<li class="q" id="q1" data-answer="1" data-why="Pravaha प्रत्येकस्मिन् चालने केवलं 127.0.0.1 इत्यत्र एकमेव ग्राहकं सेवते। बहुग्राहकसुविधा भाविसंस्करणेषु योजिता; तावत् कार्यं सञ्चिकां लिखति, आतिथेयः च तां परिवेषयति।">
+<fieldset><legend>पृष्ठं साक्षात् Sassembly-सेवकं किमर्थं न आह्वयति?</legend>
+<label><input type="radio" name="q1" value="0"> <span>React JSON आनेतुं न शक्नोति</span></label>
+<label><input type="radio" name="q1" value="1"> <span>अद्य Pravaha प्रत्येकस्मिन् चालने एकमेव loopback-ग्राहकं सेवते, सार्वजनिकसङ्केतस्थानं TLS च विना</span></label>
+<label><input type="radio" name="q1" value="2"> <span>Sassembly सञ्चिकाः लेखितुं न शक्नोति</span></label>
+<label><input type="radio" name="q1" value="3"> <span>स्थिराः आतिथेयाः JSON-सञ्चिकाः निषेधन्ति</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>अद्य Pravaha प्रत्येकस्मिन् चालने एकमेव loopback-ग्राहकं सेवते, सार्वजनिकसङ्केतस्थानं TLS च विना।</b> Pravaha प्रत्येकस्मिन् चालने केवलं 127.0.0.1 इत्यत्र एकमेव ग्राहकं सेवते। बहुग्राहकसुविधा भाविसंस्करणेषु योजिता; तावत् कार्यं सञ्चिकां लिखति, आतिथेयः च तां परिवेषयति।</p></details>
+</li>
+<li class="q" id="q2" data-answer="2" data-why="सङ्कुलस्य sassembly-run किमपि flag न स्वीकरोति। --files DIR इति तु स्रोतप्रतौ (source checkout) tools/t1-run.sh इत्यस्मै।">
+<fieldset><legend>सङ्कुलस्य sassembly-run लेखनाय क्रमलेखाय निर्देशिकां कथम् अनुमन्यते?</legend>
+<label><input type="radio" name="q2" value="0"> <span>--files DIR इति flag इत्यनेन</span></label>
+<label><input type="radio" name="q2" value="1"> <span>निर्देशिकायां chmod 777 इत्यनेन</span></label>
+<label><input type="radio" name="q2" value="2"> <span>YANTRA_FILES=DIR इत्यनेन</span></label>
+<label><input type="radio" name="q2" value="3"> <span>अनुमतिः न आवश्यकी</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>YANTRA_FILES=DIR इत्यनेन।</b> सङ्कुलस्य sassembly-run किमपि flag न स्वीकरोति। --files DIR इति तु स्रोतप्रतौ (source checkout) tools/t1-run.sh इत्यस्मै।</p></details>
+</li>
+<li class="q" id="q3" data-answer="0" data-why="स्रोतपाठ्ये लैटिन-अक्षराणि न सन्ति, पाठ्यमूल्यस्य अन्तः अपि न, अतः {, &quot; : इत्यादीनि चिह्नानि अष्टकसङ्ख्याभिः 123, 34, 58 इति लिख्यन्ते।">
+<fieldset><legend>कार्ये { इति चिह्नं <span class="deva" lang="sa">चिह्नम् १२३</span> इति किमर्थं लिख्यते?</legend>
+<label><input type="radio" name="q3" value="0"> <span>Sassembly-पाठ्ये लैटिन-अक्षराणि चिह्नानि च न अनुमतानि, अतः अष्टकसङ्ख्या प्रयुज्यते</span></label>
+<label><input type="radio" name="q3" value="1"> <span>तेन सञ्चिका लघुतरा भवति</span></label>
+<label><input type="radio" name="q3" value="2"> <span>JSON अष्टकसङ्ख्याः अपेक्षते</span></label>
+<label><input type="radio" name="q3" value="3"> <span>React केवलं सङ्ख्याः पठति</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>Sassembly-पाठ्ये लैटिन-अक्षराणि चिह्नानि च न अनुमतानि, अतः अष्टकसङ्ख्या प्रयुज्यते।</b> स्रोतपाठ्ये लैटिन-अक्षराणि न सन्ति, पाठ्यमूल्यस्य अन्तः अपि न, अतः {, " : इत्यादीनि चिह्नानि अष्टकसङ्ख्याभिः 123, 34, 58 इति लिख्यन्ते।</p></details>
+</li>
+<li class="q" id="q4" data-answer="3" data-why="public इत्यस्यां सञ्चिकाः विकासकाले / इत्यत्र परिवेष्यन्ते, निर्माणकाले च यथावत् dist इत्यस्य मूले प्रतिलिख्यन्ते।">
+<fieldset><legend>Vite यथा results.json निर्माणे प्रतिलिखेत्, तथा सा कुत्र स्थापनीया?</legend>
+<label><input type="radio" name="q4" value="0"> <span>src/</span></label>
+<label><input type="radio" name="q4" value="1"> <span>node_modules/</span></label>
+<label><input type="radio" name="q4" value="2"> <span>dist/assets/</span></label>
+<label><input type="radio" name="q4" value="3"> <span>public/</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>public/।</b> public इत्यस्यां सञ्चिकाः विकासकाले / इत्यत्र परिवेष्यन्ते, निर्माणकाले च यथावत् dist इत्यस्य मूले प्रतिलिख्यन्ते।</p></details>
+</li>
+<li class="q" id="q5" data-answer="0" data-why="पृष्ठस्य सङ्केतः विरलम् एव परिवर्तते; केवलं दत्तांशसञ्चिका प्रतिस्थाप्यते। नवीकरणात् परं dist/assets इत्यस्यां JavaScript-सञ्चिकायाः नाम sha256 च तथैव अतिष्ठताम्।">
+<fieldset><legend>कार्यं नूतनं results.json लिखति। npm run build पुनः कदा चालयितव्यम्?</legend>
+<label><input type="radio" name="q5" value="0"> <span>केवलं यदा पृष्ठस्य सङ्केतः परिवर्तते; नूतनाय results.json इत्यस्मै केवलं प्रतिलेखनम् आवश्यकम्</span></label>
+<label><input type="radio" name="q5" value="1"> <span>कार्यस्य प्रत्येकस्मात् चालनात् परम्</span></label>
+<label><input type="radio" name="q5" value="2"> <span>प्रतिहोरम्</span></label>
+<label><input type="radio" name="q5" value="3"> <span>कदापि न; Vite स्वयं पुनर्निर्माति</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>केवलं यदा पृष्ठस्य सङ्केतः परिवर्तते; नूतनाय results.json इत्यस्मै केवलं प्रतिलेखनम् आवश्यकम्।</b> पृष्ठस्य सङ्केतः विरलम् एव परिवर्तते; केवलं दत्तांशसञ्चिका प्रतिस्थाप्यते। नवीकरणात् परं dist/assets इत्यस्यां JavaScript-सञ्चिकायाः नाम sha256 च तथैव अतिष्ठताम्।</p></details>
+</li>
+<li class="q" id="q6" data-answer="1" data-why="परीक्षणे PATH इत्यस्मिन् तां निर्देशिकां विना लेखः sassembly-run: command not found इति विफलः अभवत्।">
+<fieldset><legend>crontab PATH किमर्थं स्थापयति?</legend>
+<label><input type="radio" name="q6" value="0"> <span>कार्यं शीघ्रतरं चालयितुम्</span></label>
+<label><input type="radio" name="q6" value="1"> <span>cron इत्यस्य परिवेशः लघुः; तं विना sassembly-run न लभ्यते</span></label>
+<label><input type="radio" name="q6" value="2"> <span>GitHub Pages तत् अपेक्षते</span></label>
+<label><input type="radio" name="q6" value="3"> <span>निर्माणाय npm तत् अपेक्षते</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>cron इत्यस्य परिवेशः लघुः; तं विना sassembly-run न लभ्यते।</b> परीक्षणे PATH इत्यस्मिन् तां निर्देशिकां विना लेखः sassembly-run: command not found इति विफलः अभवत्।</p></details>
+</li>
+</ol>
+<p class="quiz__score" id="quiz-score" aria-live="polite"></p>
+<p><button type="button" class="btn btn--sm" id="quiz-reset" hidden>पुनः प्रयतस्व</button></p>
+<p class="fine">प्रसारितेषु फलेषु सम्पर्केषु च #LearnSanskritAsASystem इति चिह्नं भवति। ये अध्येतारः स्वान् अङ्कान् प्रसारयन्ति, तेषां फलानि <a href="/learn/sa/#learner-wall">अध्येतॄणां फलके</a> दर्शयितुं शक्यन्ते, किन्तु केवलं तेषाम् अनुमत्या एव।</p>
+<div class="share" id="share-result" hidden>
+<h3>मम परीक्षाफलं प्रसारय</h3>
+<div class="share__btns">
+<a data-net="x" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" aria-disabled="true" tabindex="-1" class="is-disabled"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>विद्युत्पत्रम्</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>फलं प्रतिलिख</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>प्रसारय…</span></button>
+</div><p class="share__msg" aria-live="polite">स्वान् अङ्कान् प्रसारयितुं परीक्षां समापय।</p></div>
+<div class="share" id="share-page">
+<h3>इदं पृष्ठं प्रसारय</h3>
+<div class="share__btns">
+<a data-net="x" href="https://x.com/intent/post?text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%207%3A%20React%20%E0%A4%87%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%A8%20%E0%A4%9C%E0%A4%BE%E0%A4%B2%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A5%87%20%E0%A4%AB%E0%A4%B2%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A4%AE%E0%A5%8D%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%20%40sanskritAI&amp;url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" href="https://wa.me/?text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%207%3A%20React%20%E0%A4%87%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%A8%20%E0%A4%9C%E0%A4%BE%E0%A4%B2%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A5%87%20%E0%A4%AB%E0%A4%B2%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A4%AE%E0%A5%8D%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%20https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" href="https://t.me/share/url?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F&amp;text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%207%3A%20React%20%E0%A4%87%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%A8%20%E0%A4%9C%E0%A4%BE%E0%A4%B2%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A5%87%20%E0%A4%AB%E0%A4%B2%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A4%AE%E0%A5%8D%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" href="mailto:?subject=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%207%3A%20React%20%E0%A4%87%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%A8%20%E0%A4%9C%E0%A4%BE%E0%A4%B2%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A5%87%20%E0%A4%AB%E0%A4%B2%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A4%AE%E0%A5%8D%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem&amp;body=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%207%3A%20React%20%E0%A4%87%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%A8%20%E0%A4%9C%E0%A4%BE%E0%A4%B2%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%E0%A5%87%20%E0%A4%AB%E0%A4%B2%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A4%AE%E0%A5%8D%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%0A%0Ahttps%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-7%2F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>विद्युत्पत्रम्</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>सम्पर्कं प्रतिलिख</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>प्रसारय…</span></button>
+</div><p class="share__msg" aria-live="polite"></p></div>
+<p class="pnav"><a href="/learn/sa/capsule-6/">← पूर्वः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-8/">अग्रिमः: पाठ्यक्रमः 8, सङ्केतसहायक-यन्त्रैः संस्कृतेन क्रमलेखनम्</a></p>
+</section>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/learn/sa/">अध्ययनम्</a><a href="/panini/">पाणिनेः सूत्राणि</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">अध्ययनगोष्ठी</a></div></footer>
+</body></html>

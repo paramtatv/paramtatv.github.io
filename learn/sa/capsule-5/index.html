@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="sa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च — संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः — Paramtatv</title>
+<meta name="description" content="Linux x86-64 सेवके Sassembly-सङ्कुलं स्थापय, तस्य SHA-256 परीक्षस्व, पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय, cron इत्यनेन तस्य चालनकालं नियोजय, git इत्यस्मिन् तं रक्ष, संकलकस्य स्वपुनर्निर्माणपरीक्षां च पुनः कुरु। प्रदर्शनं मेघसेवकस्य स्थाने Linux x86-64 धारके (container) चलति। चलच्चित्रेण परीक्षया च सह पञ्च लघुपाठाः।">
+<link rel="canonical" href="https://paramtatv.github.io/learn/sa/capsule-5/">
+<link rel="alternate" hreflang="sa" href="https://paramtatv.github.io/learn/sa/capsule-5/"><link rel="alternate" hreflang="en" href="https://paramtatv.github.io/learn/capsule-5/"><link rel="alternate" hreflang="x-default" href="https://paramtatv.github.io/learn/capsule-5/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="ParamTatva">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatv"><meta property="og:locale" content="sa_IN"><meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च"><meta property="og:description" content="Linux x86-64 सेवके Sassembly-सङ्कुलं स्थापय, तस्य SHA-256 परीक्षस्व, पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय, cron इत्यनेन तस्य चालनकालं नियोजय, git इत्यस्मिन् तं रक्ष, संकलकस्य स्वपुनर्निर्माणपरीक्षां च पुनः कुरु। प्रदर्शनं मेघसेवकस्य स्थाने Linux x86-64 धारके (container) चलति। चलच्चित्रेण परीक्षया च सह पञ्च लघुपाठाः।"><meta property="og:url" content="https://paramtatv.github.io/learn/sa/capsule-5/">
+<meta property="og:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Paramtatv-पत्रकम्: संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः">
+<meta property="og:video" content="https://www.youtube.com/watch?v=PeDjZwRV3Y4">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च"><meta name="twitter:description" content="Linux x86-64 सेवके Sassembly-सङ्कुलं स्थापय, तस्य SHA-256 परीक्षस्व, पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय, cron इत्यनेन तस्य चालनकालं नियोजय, git इत्यस्मिन् तं रक्ष, संकलकस्य स्वपुनर्निर्माणपरीक्षां च पुनः कुरु। प्रदर्शनं मेघसेवकस्य स्थाने Linux x86-64 धारके (container) चलति। चलच्चित्रेण परीक्षया च सह पञ्च लघुपाठाः।"><meta name="twitter:image" content="https://paramtatv.github.io/panini/1.1.1/og.jpg"><meta name="twitter:image:alt" content="Paramtatv-पत्रकम्: संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः">
+<link rel="prev" href="https://paramtatv.github.io/learn/sa/capsule-4/part-2/"><link rel="next" href="https://paramtatv.github.io/learn/sa/capsule-6/"><link rel="up" href="https://paramtatv.github.io/learn/sa/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paramtatv.github.io/#org","name":"ParamTatva","url":"https://paramtatv.github.io/","sameAs":["https://x.com/sanskritAI","https://www.linkedin.com/company/107551600/","https://github.com/paramtatv"]},{"@type":"LearningResource","@id":"https://paramtatv.github.io/learn/sa/capsule-5/#lesson","url":"https://paramtatv.github.io/learn/sa/capsule-5/","name":"पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च","headline":"पाठ्यक्रमः 5. स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च","description":"Linux x86-64 सेवके Sassembly-सङ्कुलं स्थापय, तस्य SHA-256 परीक्षस्व, पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय, cron इत्यनेन तस्य चालनकालं नियोजय, git इत्यस्मिन् तं रक्ष, संकलकस्य स्वपुनर्निर्माणपरीक्षां च पुनः कुरु। प्रदर्शनं मेघसेवकस्य स्थाने Linux x86-64 धारके (container) चलति। चलच्चित्रेण परीक्षया च सह पञ्च लघुपाठाः।","inLanguage":"sa","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"teaches":["Sassembly-सङ्कुलाय Linux x86-64 सेवके किम् आवश्यकम्","अवतारितायाः सञ्चिकायाः SHA-256 परीक्षणाङ्कसञ्चिकया (checksum file) सह परीक्षणम्","क्रमलेखस्य निर्माणं चालनं च, तस्य निर्गमाङ्कस्य (exit code) पठनं च","cron इत्यनेन नियतकाले कार्यस्य चालनं वृत्तलेखेन (log) सह, सङ्केतस्य git इत्यस्मिन् रक्षणं च","संकलकः स्वयं पुनर्निर्मितः तान् एव अष्टकान् (bytes) ददाति इति परीक्षणम्"],"position":5,"image":"https://paramtatv.github.io/panini/1.1.1/og.jpg","isPartOf":{"@type":"Course","@id":"https://paramtatv.github.io/learn/sa/#course","name":"संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः","url":"https://paramtatv.github.io/learn/sa/","description":"14 माहेश्वरसूत्रेभ्यः आरभ्य पाणिनेः सूत्राणां पठनं संस्कृतेन क्रमलेखनं च यावत् क्रमिकः मार्गः।","inLanguage":"sa","provider":{"@id":"https://paramtatv.github.io/#org"}},"publisher":{"@id":"https://paramtatv.github.io/#org"},"video":{"@id":"https://paramtatv.github.io/learn/sa/capsule-5/#video"},"isBasedOn":"https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1","translationOfWork":{"@id":"https://paramtatv.github.io/learn/capsule-5/#lesson"}},{"@type":"VideoObject","@id":"https://paramtatv.github.io/learn/sa/capsule-5/#video","name":"Capsule 5: Build and run your Sanskrit program on a Linux server | Learn Sanskrit as a system","description":"Install the Sassembly package on a Linux x86-64 server, check its SHA-256, build and run a Capsule 4 program, schedule it with cron, keep it in git, and repeat the compiler's self-rebuild check. The demo runs in a Linux x86-64 container standing in for a cloud server. Five short lessons with a video and a test.","thumbnailUrl":["https://i.ytimg.com/vi/PeDjZwRV3Y4/hqdefault.jpg"],"uploadDate":"2026-12-17T16:51:00+05:30","duration":"PT8M50S","contentUrl":"https://www.youtube.com/watch?v=PeDjZwRV3Y4","embedUrl":"https://www.youtube-nocookie.com/embed/PeDjZwRV3Y4","inLanguage":"en","publisher":{"@id":"https://paramtatv.github.io/#org"},"hasPart":[{"@type":"Clip","name":"Intro","startOffset":0,"endOffset":20,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=0s"},{"@type":"Clip","name":"Opening","startOffset":19,"endOffset":68,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=19s"},{"@type":"Clip","name":"Step 1 · What you need: a Linux x86-64 server and SSH","startOffset":68,"endOffset":166,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=68s"},{"@type":"Clip","name":"Step 2 · Install the package and check its SHA-256","startOffset":166,"endOffset":242,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=166s"},{"@type":"Clip","name":"Step 3 · Build and run a program from Capsule 4","startOffset":241,"endOffset":312,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=241s"},{"@type":"Clip","name":"Step 4 · Run it on a schedule with cron, keep logs, keep the code in git","startOffset":311,"endOffset":388,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=311s"},{"@type":"Clip","name":"Step 5 · Why you can trust the build","startOffset":388,"endOffset":500,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=388s"},{"@type":"Clip","name":"Next: Capsule 6","startOffset":500,"endOffset":516,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=500s"},{"@type":"Clip","name":"Outro","startOffset":516,"endOffset":530,"url":"https://www.youtube.com/watch?v=PeDjZwRV3Y4&t=516s"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paramtatv","item":"https://paramtatv.github.io/"},{"@type":"ListItem","position":2,"name":"अध्ययनम्","item":"https://paramtatv.github.io/learn/sa/"},{"@type":"ListItem","position":3,"name":"पाठ्यक्रमः 5","item":"https://paramtatv.github.io/learn/sa/capsule-5/"}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/learn/assets/lesson-v2.css">
+<style>.lesson .col,.lesson .stepbar,.lesson .player__note,.lesson h1,.lesson h2,.lesson h3,.lesson .eyebrow,.lesson .quiz legend{font-family:var(--deva)}.lesson code,.lesson pre{font-family:var(--mono)}</style>
+<script type="application/json" id="lesson-config">{"videoId":"PeDjZwRV3Y4","url":"https://paramtatv.github.io/learn/sa/capsule-5/","title":"पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च","shareText":"पाठ्यक्रमः 5: स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च — संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः","chapters":[{"t":0,"target":"intro"},{"t":19.6,"target":"intro"},{"t":68.259,"target":"step-1"},{"t":166.277,"target":"step-2"},{"t":241.973,"target":"step-3"},{"t":311.589,"target":"step-4"},{"t":388.139,"target":"step-5"},{"t":500.053,"target":"next"},{"t":516.2,"target":"test"}]}</script>
+<script src="/learn/assets/lesson-v2.js" defer></script>
+<script src="/learn/assets/lesson-sa-v1.js" defer></script>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatv</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><label class="sr-only" for="langsel">Language · भाषा</label><select class="langpick" id="langsel" onchange="location.href=this.value" aria-label="Language · भाषा"><option value="/learn/capsule-5/" lang="en">English</option><option value="/learn/sa/capsule-5/" lang="sa" selected>संस्कृतम्</option></select><noscript> <a class="btn btn--sm" href="/learn/capsule-5/">English</a></noscript> <a class="btn btn--sm" href="/learn/sa/">सर्वे पाठ्यक्रमाः</a></div></header>
+<main class="lesson">
+<div class="wrap">
+<div class="player"><div class="player__box"><div class="player__frame"><iframe id="yt-frame" src="https://www.youtube-nocookie.com/embed/PeDjZwRV3Y4?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="चलच्चित्रम्: पाठ्यक्रमः 5: स्वस्य संस्कृतक्रमलेखस्य Linux-सेवके निर्माणं चालनं च | संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><button type="button" class="player__close" aria-label="लघुवादकं पिधेहि">×</button></div></div></div>
+<p class="player__note">वाचनम्: कृत्रिमः स्वरः। अस्य चलच्चित्रस्य वाचनम् आङ्ग्लभाषायाम् अस्ति। · <a href="https://youtu.be/PeDjZwRV3Y4" target="_blank" rel="noopener">यूट्यूब-जालस्थाने पश्य</a> · <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a></p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600">प्रदर्शनस्य स्थानम्: लेखकस्य Mac-सङ्गणके Linux x86-64 धारकः (Ubuntu 24.04), मेघसेवकस्य स्थाने। कोऽपि मेघसेवकः न प्रयुक्तः। ते एव आदेशाः x86-64 उपरि Ubuntu चालयति DigitalOcean droplet-सेवके AWS EC2 instance-सेवके वा अपि प्रयुज्यन्ते।</p>
+<p class="player__note repo-link" style="font-size:18px;font-weight:600"><a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">सङ्कुलं तस्य परीक्षणाङ्काः च: GitHub इत्यत्र Sassembly-प्रकाशनम् v1.2.1-1</a></p>
+</div>
+<nav class="stepbar" aria-label="अस्य पाठ्यक्रमस्य सोपानानि"><div class="wrap stepbar__in"><ol class="stepbar__list">
+<li><a href="#intro" data-target="intro" data-seek="0">प्रस्तावना</a></li>
+<li><a href="#step-1" data-target="step-1" data-seek="68.259">1 · सेवकः</a></li>
+<li><a href="#step-2" data-target="step-2" data-seek="166.277">2 · परीक्षणाङ्कः</a></li>
+<li><a href="#step-3" data-target="step-3" data-seek="241.973">3 · निर्माणं चालनं च</a></li>
+<li><a href="#step-4" data-target="step-4" data-seek="311.589">4 · cron, git च</a></li>
+<li><a href="#step-5" data-target="step-5" data-seek="388.139">5 · स्वपरीक्षणम्</a></li>
+<li><a href="#next" data-target="next" data-seek="500.053">अग्रिमम्</a></li>
+<li><a href="#test" data-target="test">परीक्षा</a></li>
+</ol><button type="button" class="follow" id="follow" aria-pressed="true" hidden>अनुसर<span class="follow__long">&nbsp;चलच्चित्रम्</span></button></div>
+<div class="stepbar__progress" aria-hidden="true"><span></span></div></nav>
+<div class="wrap"><div class="col">
+<section id="intro" class="block" aria-labelledby="intro-h">
+<p class="eyebrow">संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः · पाठ्यक्रमः 5 (8 मध्ये)</p>
+<h1 id="intro-h">पाठ्यक्रमः 5. स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च</h1>
+<h3>किं ज्ञास्यसि</h3>
+<p>अस्य पाठ्यक्रमस्य अनन्तरं त्वं Linux-सेवके Sassembly स्थापयितुं शक्नोषि, परियोजनया प्रकाशितम् एव इदं सङ्कुलम् इति परीक्षितुं च शक्नोषि। पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्मातुं, चालयितुं, तस्य निर्गमाङ्कं पठितुं च शक्नोषि। नियतकाले क्रमलेखं चालयितुं, प्रत्येकस्य चालनस्य वृत्तलेखं (log) रक्षितुं, सङ्केतं git इत्यस्मिन् रक्षितुं च शक्नोषि। संकलकः स्वयं पुनर्निर्मितः तान् एव अष्टकान् ददाति इति दर्शयन्तीम् एकां परीक्षाम् अपि पुनः कर्तुं शक्नोषि।</p>
+<p>अस्मिन् पाठ्यक्रमे 8 तः 10 निमेषपर्यन्तं चलच्चित्रं पञ्च पाठाः च सन्ति।</p>
+<h3>प्रदर्शनं कुत्र चलति</h3>
+<p>अस्य पाठ्यक्रमस्य प्रदर्शनं मेघसेवकं न प्रयुङ्क्ते। तत् लेखकस्य Mac-सङ्गणके Linux x86-64 धारके चलति। धारकः x86-64 संसाधकस्य कृते Ubuntu 24.04 अस्ति, सः मेघसेवकस्य स्थाने तिष्ठति। ते एव आदेशाः x86-64 संसाधके Ubuntu चालयति DigitalOcean droplet-सेवके AWS EC2 instance-सेवके वा अपि प्रयुज्यन्ते। अस्य पाठ्यक्रमस्य कृते कोऽपि मेघलेखा (cloud account) न रचिता।</p>
+<p>अस्मिन् पाठ्यक्रमे प्रत्येकः आदेशः तस्मिन् एव धारके चालितः। दर्शितानि निर्गमफलानि वास्तविकानि एव। सम्पूर्णाः वृत्तलेखाः <code>capsule-05/runs/</code> इत्यत्र सन्ति। आदेशाः <code>COMMANDS-v1.md</code> इत्यत्र सङ्गृहीताः।</p>
+<h3>पाठ्यक्रमः 4 इत्यस्मात् किम् आवश्यकम्</h3>
+<ul><li><code>.t1</code>-सञ्चिका Sassembly-क्रमलेखः भवति।</li><li><code>sassembly-build</code> तं प्रतिबिम्बे (image) परिवर्तयति। <code>sassembly-run</code> प्रतिबिम्बं चालयति।</li><li>प्रवेशोपक्रमः (entry routine) यां सङ्ख्यां ददाति, सा चालनस्य स्थितिः (status) भवति।</li></ul>
+<h3>निर्गमफलानां विषये द्वे टिप्पण्यौ</h3>
+<ul><li><code>sassembly-build</code> प्रगतेः द्वे पङ्क्ती मुद्रयति: प्रयुक्तः प्रवेशः, लिखितस्य प्रतिबिम्बस्य नाम परिमाणं च। अधः दत्तेषु निर्गमफलेषु ते न दर्शिते। ते वृत्तलेखेषु सन्ति।</li><li>यदा क्रमलेखः आदेशपङ्क्तितर्कान् (command-line arguments) न स्वीकरोति, तदा <code>sassembly-run</code> <code>args: not handed over</code> इत्यनेन आरभमाणां सूचनापङ्क्तिं मुद्रयति। सा सूचना एव, न दोषः। पाठ्यक्रमः 4 तां व्याख्याति। अधः सा पङ्क्तिः <code>args: not handed over …</code> इति ह्रस्वीकृता।</li></ul>
+<div class="check" id="not-as-written"><h3>यत् लिखितरूपेण न अचलत्, यत् च न परीक्षितम्</h3><p>अधः पाठाः वदन्ति, कुत्र अभिलिखितं चालनं परियोजनायाः लेखेभ्यः भिन्नम् अभवत्। संक्षेपेण:</p><ul><li>README-लेखस्य अवतारणपङ्क्तिः <code>gh</code> प्रयुङ्क्ते, यत् GitHub इत्यस्य आदेशपङ्क्ति-उपकरणम्। नूतने सेवके तत् GitHub-प्रवेशं याचते स्थगति च (पाठः 2)।</li><li>README <code>v1.2.1</code> इति चिह्नम् (tag) अवतारयति। प्रकाशनं तु <code>v1.2.1-1</code> इति चिह्नेन प्रकाशितम्। पाठः ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनात् विना प्रवेशेन अवतारयति (पाठः 2)।</li><li><code>docs/safety-and-verification.md</code> इति मार्गदर्शिकायां स्वपुनर्निर्माणादेशः v1.1.0 कृते लिखितः, तस्मिन् <code>YANTRA_STEPS</code> नास्ति। तेन विना चालनं 1,000,000 निर्देशानां पूर्वनिर्धारितसीमायां स्थगितम्, प्रतिबिम्बं च न अभवत्। पाठः <code>tools/fixpoint.sh</code> यत् मूल्यं प्रयुङ्क्ते, तत् योजयति (पाठः 5)।</li><li>README v1.2 Stage 1 प्रतिबिम्बस्य परिमाणं 1,146,370 अष्टकाः इति ददाति। परीक्षया पुनर्निर्मितस्य v1.2.1 प्रतिबिम्बस्य परिमाणं 1,161,026 अष्टकाः (पाठः 5)।</li><li>वास्तविकः मेघसेवकः न प्रयुक्तः। SSH <code>scp</code> च कस्मिंश्चित् सेवके न चालिते, cron-सेवा धारके हस्तेन आरब्धा, कालाः च Apple silicon Mac-सङ्गणके x86-64 अनुकरणे (emulation) मापिताः (पाठाः 1, 3, 4 च)।</li></ul></div>
+<h3>अस्य पृष्ठस्य उपयोगविधिः</h3>
+<p>चलच्चित्रं पाठः च समानानि सोपानानि अनुसरतः। यदा चलच्चित्रं चलति, तदा पृष्ठं पाठ्यमानं सोपानं प्रति स्वयं गच्छति, सोपानपट्टिकायां तत् सोपानं चिह्नयति च। त्वं कदापि स्वयं पृष्ठम् उपरि अधः वा चालयितुं शक्नोषि; तदा पृष्ठं कतिचित् क्षणान् प्रतीक्ष्य पुनः चलच्चित्रम् अनुसरति। पृष्ठस्य स्वयंचलनं निवारयितुं "चलच्चित्रम् अनुसर" इति गुण्डं निष्क्रियं कुरु। सोपानपट्टिकायां किमपि सोपानं चिनु, तदा चलच्चित्रं तस्मात् सोपानात् चलिष्यति।</p>
+<p class="pnav"><a href="/learn/sa/capsule-4/part-2/">← पूर्वः: पाठ्यक्रमः 4, भागः 2</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-6/">अग्रिमः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a></p>
+</section>
+<section id="step-1" class="block step" aria-labelledby="step-1-h">
+<p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 1 (5 मध्ये)</p>
+<h2 id="step-1-h">पाठः 1. किम् आवश्यकम्: Linux x86-64 सेवकः SSH च</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं वक्तुं शक्नोषि — Sassembly कीदृशं सेवकम् अपेक्षते, तं कथं प्राप्नोषि, तस्य संसाधकप्रकारं कथं परीक्षसे इति।</p>
+<h3>सेवकः</h3>
+<p>Sassembly v1.2.1 प्रकाशने तिसृणां प्रणालीनां कृते सङ्कुलानि सन्ति: Linux x86-64, Apple silicon उपरि macOS, Intel उपरि macOS च। v1.2.1 मध्ये Windows-सङ्कुलं नास्ति, ARM-संसाधकानां कृते Linux-सङ्कुलम् अपि नास्ति।</p>
+<p>अतः अस्य पाठ्यक्रमस्य मेघसेवकः x86-64 संसाधके Linux चालयेत्। द्वौ प्रसिद्धौ प्रदातारौ स्तः: DigitalOcean AWS च।</p>
+<div class="tbl"><table><thead><tr><th>प्रदाता</th><th>सेवकस्य नाम</th><th>तस्य प्रलेखः किं वदति</th></tr></thead><tbody><tr><td>DigitalOcean</td><td>droplet इति</td><td>Create Droplet पृष्ठं गच्छ। दत्तांशकेन्द्रस्य प्रदेशं (datacenter region), प्रतिबिम्बं (OS-प्रतिबिम्बेषु Ubuntu अस्ति), योजनां (स्मृतिः, सङ्ग्रहस्थानं, CPU-केन्द्राणि च) च चिनु। SSH-कुञ्चिकाः गुप्तशब्दं वा चिनु। droplet सिद्धे सति नियन्त्रणफलकं तस्य IP-सङ्केतस्थानं दर्शयति।</td></tr><tr><td>AWS</td><td>EC2 instance इति</td><td>EC2 console उद्घाटय, Launch instance इति चिनु। प्रचालनतन्त्रस्य प्रतिबिम्बं (AMI) instance-प्रकारं च चिनु। कुञ्चिकायुग्मं (key pair) चिनु रचय वा। पूर्वनिर्धारितः security group SSH अनुमन्यते। AMI एकस्याः संसाधकवास्तुरचनायाः (architecture) कृते विशिष्टम्, AMI instance-प्रकारेण सह सङ्गतं भवेत्।</td></tr></tbody></table></div>
+<p>स्रोतांसि प्रदातॄणां स्वपृष्ठानि, यानि <code>FACTS-v1.md</code> (विभागः P) इत्यत्र सूचितानि। विस्तराय तानि पृष्ठानि अनुसर। तानि कालान्तरे परिवर्तन्ते। अयं पाठ्यक्रमः शुल्कानि न ददाति।</p>
+<p>मेघसेवकः यावत् वर्तते, तावत् शुल्कं भवति। AWS-शिक्षणपत्रस्य अन्ते स्वच्छीकरणसोपानम् अस्ति: instance-समापनेन (terminate) तस्य शुल्कं स्थगति। यः सेवकः न आवश्यकः, तं निष्कासय।</p>
+<h3>SSH</h3>
+<p>त्वं सेवकं SSH इत्यनेन प्राप्नोषि। SSH एकः क्रमलेखः, यः अन्यस्मिन् सङ्गणके आदेशपटलम् उद्घाटयति। त्रीणि वस्तूनि आवश्यकानि: सेवकस्य सङ्केतस्थानम्, उपयोक्तृनाम, कुञ्चिका गुप्तशब्दः वा।</p>
+<div class="tbl"><table><thead><tr><th>सेवकः</th><th>पूर्वनिर्धारितम् उपयोक्तृनाम</th><th>स्रोतः</th></tr></thead><tbody><tr><td>Ubuntu-युक्तः DigitalOcean droplet</td><td><code>root</code></td><td>DigitalOcean, "Connect with SSH" इति पृष्ठम्</td></tr><tr><td>Ubuntu-युक्तः AWS EC2 instance</td><td><code>ubuntu</code></td><td>AWS, "General connection prerequisites" इति पृष्ठम्</td></tr></tbody></table></div>
+<p>आदेशस्य रूपम् एवम्:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>ssh USER@ADDRESS                    # DigitalOcean: ssh root@YOUR-DROPLET-IP
+ssh -i KEY.pem USER@ADDRESS         # AWS: ssh -i KEY.pem ubuntu@YOUR-PUBLIC-DNS</code></pre>
+<p>AWS प्रथमं <code>chmod 400 KEY.pem</code> इत्यनेन कुञ्चिकासञ्चिकां रक्षितुं वदति। अयं पाठ्यक्रमः वास्तविकं मेघसेवकं न संयोजितवान्। उपरि दत्ताः SSH-पङ्क्तयः प्रदातॄणां पृष्ठानि अनुसरन्ति, किन्तु न चालिताः।</p>
+<h3>साधितम् उदाहरणम्: संसाधकं परीक्षस्व</h3>
+<p>कस्मिन्नपि नूतने सेवके प्रथमः आदेशः संसाधकप्रकारं परीक्षते।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ uname -m
+x86_64
+$ . /etc/os-release &amp;&amp; echo "$PRETTY_NAME"
+Ubuntu 24.04.5 LTS</code></pre>
+<p><code>x86_64</code> इति x86-64 संसाधकस्य कृते Linux-दत्तं नाम। यदि सेवकः <code>aarch64</code> मुद्रयति, तर्हि तस्मिन् ARM-संसाधकः अस्ति, v1.2.1 Linux-सङ्कुलं च तस्मिन् न चलिष्यति।</p>
+<h3>पाठैः प्रयुक्तानि उपकरणानि</h3>
+<p>पाठाः अवतारणाय <code>curl</code>, सङ्केतरक्षणाय <code>git</code>, नियतकाले क्रमलेखचालनाय <code>cron</code> च प्रयुञ्जते। रिक्ते Ubuntu 24.04 धारके एतेषु एकम् अपि नास्ति। सेवके तानि सङ्कुलप्रबन्धकेन स्थापय:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sudo apt-get update &amp;&amp; sudo apt-get install -y curl ca-certificates git cron</code></pre>
+<p>धारके उपयोक्ता <code>root</code> आसीत्, अतः आदेशः <code>sudo</code> विना अचलत्।</p>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>स्वसेवके <code>uname -m</code> चालय। Linux-सङ्कुलस्य स्थापनात् पूर्वं तत् किं मुद्रयेत्?</p>
+<details><summary>उत्तरं दर्शय</summary><p><code>x86_64</code> (चालनवृत्तलेखः <code>runs/run-07-tryit-v1.log</code>)।</p></details></div>
+<div class="check"><h3>परीक्षाप्रश्नः</h3>
+<p>ARM-संसाधकयुक्तः सेवकः अस्मै पाठ्यक्रमाय किमर्थं न उपयुज्यते?</p>
+<details><summary>उत्तरं दर्शय</summary><p>v1.2.1 प्रकाशने ARM-संसाधकानां कृते Linux-सङ्कुलं नास्ति। Linux-सङ्कुलं केवलं x86-64 कृते अस्ति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 1"><h3>स्वयं परीक्षस्व</h3><p>सेवकं स्रोतांसि च स्वयं परीक्षस्व।</p><ul><li><b>तव सेवकः।</b> <code>uname -m</code> चालय। तत् <code>x86_64</code> मुद्रयेत्। यदि <code>aarch64</code> मुद्रयति, तर्हि v1.2.1 Linux-सङ्कुलं तस्मिन् न चलिष्यति।</li><li><b>सङ्कुलानि।</b> commit 099426e इत्यस्मिन् Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27-L32" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तयः 27 तः 32</a>, v1.2.1 सङ्कुलानि सूचयति, Windows-निर्माणं Linux aarch64 सङ्कुलं च नास्ति इति वदति।</li><li><b>प्रदातॄणां पृष्ठानि।</b> DigitalOcean: <a href="https://docs.digitalocean.com/products/droplets/how-to/create/" target="_blank" rel="noopener">Create a Droplet</a>, <a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-ssh/" target="_blank" rel="noopener">Connect with SSH</a> च। AWS: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" target="_blank" rel="noopener">Get started with Amazon EC2</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html" target="_blank" rel="noopener">General connection prerequisites</a> च (उपयोक्तृनाम <code>ubuntu</code>, <code>chmod 400</code>)।</li></ul></aside>
+<h3>अग्रिमम्</h3>
+<p>पाठः 2 सङ्कुलम् अवतारयति, तत् प्रकाशिता एव सञ्चिका इति च परीक्षते।</p>
+</section>
+<section id="step-2" class="block step" aria-labelledby="step-2-h">
+<p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 2 (5 मध्ये)</p>
+<h2 id="step-2-h">पाठः 2. सङ्कुलं स्थापय, तस्य SHA-256 च परीक्षस्व</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं Sassembly v1.2.1 Linux-सङ्कुलम् अवतारयितुं, प्रकाशितपरीक्षणाङ्केन सह परीक्षितुं, उद्घाटयितुं (unpack), तस्य उदाहरणं चालयितुं च शक्नोषि।</p>
+<h3>परीक्षणाङ्कः (checksum) किम्</h3>
+<p>SHA-256 परीक्षणाङ्कः सञ्चिकायाः प्रत्येकस्मात् अष्टकात् गणिता 64-अक्षरात्मिका सङ्ख्या। यदि सञ्चिकायाः एकः अपि अष्टकः परिवर्तते, तर्हि परीक्षणाङ्कः परिवर्तते। परियोजना प्रत्येकस्य सङ्कुलस्य परीक्षणाङ्कं <code>SHA256SUMS-v1.2.1</code> इति नाम्न्यां सञ्चिकायां प्रकाशयति। त्वं अवतारितायाः सञ्चिकायाः परीक्षणाङ्कं गणयित्वा द्वौ तुलयसि। यदि तौ समानौ, तर्हि तव समीपे प्रकाशिता एव सञ्चिका अस्ति।</p>
+<p>Linux-सङ्कुलस्य स एव परीक्षणाङ्कः परियोजनायाः Getting started मार्गदर्शिकायाम् अपि दृश्यते: <code>d427aec1…239194a</code>। अतः त्वं द्वाभ्यां स्थानाभ्यां सह तुलयितुं शक्नोषि।</p>
+<h3>README-लेखे आदेशाः</h3>
+<p>commit 099426e इत्यस्मिन् README पञ्च पङ्क्तीः ददाति (README पङ्क्तयः 40 तः 44)। <code>x86_64-linux</code> इति लक्ष्ये (target) पूरिते, ताः एवम्:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>V=v1.2.1; T=…-$V-x86_64-linux.tar.gz
+gh release download $V -R paramtatv/sassembly -p "$T" -p SHA256SUMS-$V
+grep " $T\$" SHA256SUMS-$V | sha256sum -c -
+tar xzf $T &amp;&amp; cd $PKG
+bin/sassembly-build -o n.elf example/namaste.t1 &amp;&amp; bin/sassembly-run n.elf</code></pre>
+<p>अस्मिन् पृष्ठे <code>$T</code> Linux x86-64 सङ्कुलस्य सञ्चिकानाम (<code>.tar.gz</code>) सूचयति, <code>$PKG</code> च सा यस्यां निर्देशिकायाम् उद्घाट्यते, ताम्। उभे पूर्णनाम्नी <code>v1.2.1-1</code> प्रकाशनपृष्ठे स्तः।</p>
+<p>नूतने सेवके द्वितीया पङ्क्तिः द्वाभ्यां कारणाभ्यां न अचलत्:</p>
+<ol><li><code>gh</code> इति GitHub इत्यस्य आदेशपङ्क्ति-उपकरणम्। तत् प्रथमं GitHub-प्रवेशं याचते। धारके तत् <code>To get started with GitHub CLI, please run:  gh auth login</code> इति मुद्रयित्वा स्थगितम्।</li><li>प्रकाशनं <code>v1.2.1-1</code> इति चिह्नेन (tag) प्रकाशितम्, न तु <code>v1.2.1</code> इति। README तत् <code>releases/tag/v1.2.1-1</code> इति रूपेण सम्बध्नाति (README पङ्क्तिः 37)। GitHub इत्यस्य सार्वजनिकप्रकाशनसूच्यां <code>v1.2.1</code> इति चिह्नेन युक्तं प्रकाशनं नास्ति।</li></ol>
+<p>अतः पाठः ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनपृष्ठात् अवतारयति। GitHub-प्रवेशः न आवश्यकः। README-लेखस्य अन्याः पङ्क्तयः यथालिखितम् एव प्रयुक्ताः।</p>
+<h3>साधितम् उदाहरणम्: अवतारय, परीक्षस्व, उद्घाटय, चालय</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ V=v1.2.1; T=…-$V-x86_64-linux.tar.gz
+$ curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/$T
+$ curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/SHA256SUMS-$V
+$ grep " $T\$" SHA256SUMS-$V | sha256sum -c -
+…x86_64-linux.tar.gz: OK
+$ tar xzf $T &amp;&amp; cd $PKG
+$ cat lib/VERSION
+v1.2.1 x86_64-linux
+$ bin/sassembly-build -o n.elf example/namaste.t1 &amp;&amp; bin/sassembly-run n.elf
+namaste
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }</code></pre>
+<p>परीक्षापङ्क्तिं वामतः दक्षिणं प्रति पठ। <code>grep</code> <code>SHA256SUMS-v1.2.1</code> इत्यस्मात् Linux-सङ्कुलस्य पङ्क्तिं चिनोति। <code>sha256sum -c -</code> अवतारितायाः सञ्चिकायाः परीक्षणाङ्कं गणयित्वा तया पङ्क्त्या सह तुलयति। <code>OK</code> इत्यस्य अर्थः — तौ समानौ।</p>
+<p>अवतारितायाः सञ्चिकायाः परिमाणं 8,056,421 अष्टकाः। उद्घाटितायां निर्देशिकायां <code>bin/</code> (द्वौ आदेशौ), <code>lib/</code> (संकलकः अनुवादकः च, x86-64 Linux कृते सज्जीकृतौ), <code>example/</code>, अनुज्ञापत्रसञ्चिकाः, द्वितीया <code>SHA256SUMS</code> च सन्ति।</p>
+<h3>द्वितीया परीक्षा: सङ्कुलस्य अन्तः प्रत्येका सञ्चिका</h3>
+<p>सङ्कुलं स्वकीयां <code>SHA256SUMS</code> वहति, यस्यां तस्य प्रत्येकस्याः सञ्चिकायाः कृते एका पङ्क्तिः अस्ति।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sha256sum -c SHA256SUMS
+./bin/sassembly-build: OK
+./bin/sassembly-run: OK
+./COMMERCIAL-LICENSE.md: OK
+./example/namaste.t1: OK
+…
+./README-BIN.txt: OK</code></pre>
+<p>सर्वाः 11 पङ्क्तयः <code>OK</code> इत्यनेन समाप्यन्ते। सम्पूर्णा सूची <code>runs/run-02-inside-v1.log</code> इत्यत्र अस्ति।</p>
+<p>सङ्कुलं केवलं <code>sh</code>, <code>awk</code>, <code>od</code>, <code>grep</code>, <code>sha256sum</code> च अपेक्षते। Ubuntu इत्यस्मिन् एतानि सर्वाणि सन्ति।</p>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>परीक्षणाङ्कसञ्चिकायाः एकां प्रतिलिपिं कुरु, यस्यां hash-मूल्यस्य एकः वर्णः परिवर्तितः, पुनः परीक्षस्व च:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sed 's/^d427/e427/' SHA256SUMS-$V &gt; wrong-sums
+grep " $T\$" wrong-sums | sha256sum -c -</code></pre>
+<p><code>sha256sum</code> किं मुद्रयति, तस्य निर्गमाङ्कः कः?</p>
+<details><summary>उत्तरं दर्शय</summary><p>सञ्चिकानाम, ततः <code>FAILED</code>, ततः <code>sha256sum: WARNING: 1 computed checksum did NOT match</code>; निर्गमाङ्कः 1 (चालनवृत्तलेखः <code>runs/run-07-tryit-v1.log</code>)। या सञ्चिका इमां परीक्षां न उत्तरति, तां मा प्रयुङ्क्ष्व।</p></details></div>
+<div class="check"><h3>परीक्षाप्रश्नः</h3>
+<p>सञ्चिकानाम्नः अनन्तरं <code>OK</code> त्वां किं वदति, किं च न वदति?</p>
+<details><summary>उत्तरं दर्शय</summary><p>तत् वदति यत् अवतारितायाः सञ्चिकायाः SHA-256 <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् स्थितया पङ्क्त्या समानम्, अतः मार्गे कोऽपि अष्टकः न परिवर्तितः। क्रमलेखः किं करोति इति तत् न वदति। पाठः 5 संकलकस्य एव एकां परीक्षां दर्शयति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 2"><h3>स्वयं परीक्षस्व</h3><p>परीक्षणाङ्कं प्रकाशितसञ्चिकाभिः सह तुलय।</p><ul><li><b>प्रकाशनपृष्ठम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशनम्</a> उद्घाटय। तत् त्रीणि सङ्कुलानि, <code>sassembly-v1.2.1-stage1.elf</code>, <code>SHA256SUMS-v1.2.1</code> च सूचयति।</li><li><b>प्रकाशितं मूल्यम्।</b> <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् Linux x86-64 सङ्कुलस्य पङ्क्तौ <code>d427aec117b4ae7a41bc3837e92c079669d3f8cc4b515eccd6466d073239194a</code> इति मूल्यम् अस्ति। Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तिः 27</a>, तदेव मूल्यं ददाति।</li><li><b>तव यन्त्रे।</b> <code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code> सञ्चिकानाम <code>OK</code> च मुद्रयेत्। Mac-सङ्गणके <code>shasum -a 256 -c -</code> प्रयुङ्क्ष्व (<a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L42" target="_blank" rel="noopener">README पङ्क्तिः 42</a>)। README-लेखस्य पञ्च स्थापनपङ्क्तयः <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L40-L44" target="_blank" rel="noopener">README पङ्क्तयः 40 तः 44</a> इत्यत्र सन्ति।</li></ul></aside>
+<h3>अग्रिमम्</h3>
+<p>पाठः 3 सेवके पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालयति।</p>
+</section>
+<section id="step-3" class="block step" aria-labelledby="step-3-h">
+<p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 3 (5 मध्ये)</p>
+<h2 id="step-3-h">पाठः 3. पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं सेवके <code>.t1</code> क्रमलेखं निर्मातुं, चालयितुं, तस्य निर्गमाङ्कं पठितुं च शक्नोषि।</p>
+<h3>आदेशान् PATH इत्यस्मिन् योजय</h3>
+<p>द्वौ आदेशौ सङ्कुलस्य <code>bin/</code> निर्देशिकायां स्तः। तां निर्देशिकां PATH इत्यस्मिन् योजय, येन कस्याम् अपि निर्देशिकायां आदेशनामानि टङ्कयितुं शक्नुयाः:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>export PATH="$PKG/bin:$PATH"</code></pre>
+<p>अत्र <code>$PKG</code> सङ्कुलनिर्देशिकायाः पूर्णमार्गं सूचयति: <code>$HOME/</code> ततः निर्देशिकानाम। मार्गं पूर्णतया लिख, अथवा प्रथमं <code>PKG</code> तस्मिन् मार्गे नियोजय।</p>
+<p>प्रत्येकस्मिन् नूतने प्रवेशे इदं रक्षितुं, ताम् एव पङ्क्तिं <code>~/.bashrc</code> सञ्चिकायां योजय।</p>
+<h3>क्रमलेखः</h3>
+<p>क्रमलेखः पाठ्यक्रमः 4, पाठः 1 इत्यस्मात् <code>p1-01-first.t1</code> अस्ति। सः <span class="deva" lang="sa">नमः</span> इति पदं पाठ्यरूपेण रक्षति, आवर्तने एकैकम् अष्टकं मुद्रयति, नूतनपङ्क्तिं मुद्रयति, 0 च ददाति। कार्याय एकां निर्देशिकां रचय, सञ्चिकां च तस्यां <code>first.t1</code> इति नाम्ना प्रतिलिख।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code><span class="deva" lang="sa">मण्डलम् प्रथमम् ॥</span>
+<span class="deva" lang="sa">आयातः अष्टक ।</span>
+
+<span class="deva" lang="sa">॰</span> The smallest useful program: print "<span class="deva" lang="sa">नमः</span>", a new line, and give 0.
+<span class="deva" lang="sa">सार्वजनिक वृत्तिः मुख्यम् ददाति न६४ आदि</span>
+    <span class="deva" lang="sa">चरः वाक्यम् ॱॱ अङ्कः अन्तः अ८ भवति उक्तम् नमः इति ।</span>
+    <span class="deva" lang="sa">चरः क्रमः ॱॱ न६४ भवति ० ।</span>
+    <span class="deva" lang="sa">यावत् क्रमः न्यूनम् वाक्यम् ॱ दैर्घ्य आदि</span>
+        <span class="deva" lang="sa">चरः ग ॱॱ न६४ भवति अष्टकॱमुद्रणम् वाक्यम् अङ्कः क्रमः अन्तः ।</span>
+        <span class="deva" lang="sa">क्रमः भवति क्रमः योगः १ ।</span>
+    <span class="deva" lang="sa">इति</span>
+    <span class="deva" lang="sa">चरः घ ॱॱ न६४ भवति अष्टकॱमुद्रणम् १० ।</span>
+    <span class="deva" lang="sa">प्रत्यागमनम् ० ।</span>
+<span class="deva" lang="sa">इति</span></code></pre>
+<p>स्वसङ्गणकात् सेवकं प्रति सञ्चिकां प्रतिलेखयितुं <code>scp</code> प्रयुङ्क्ष्व, यत् SSH सह एव आगच्छति: <code>scp first.t1 USER@ADDRESS:namaste-job/</code>। इयं पङ्क्तिः वास्तविके सेवके न चालिता।</p>
+<h3>साधितम् उदाहरणम्: निर्माणं, चालनं, निर्गमाङ्कस्य पठनं च</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ mkdir -p ~/namaste-job &amp;&amp; cd ~/namaste-job
+$ sassembly-build -o first.elf first.t1
+$ ls -l first.elf
+-rwxr-xr-x 1 root root 585 Dec 17 09:55 first.elf
+$ sassembly-run first.elf; echo "exit code: $?"
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0</code></pre>
+<p>प्रतिबिम्बस्य <code>first.elf</code> परिमाणं 585 अष्टकाः। चालनं <span class="deva" lang="sa">नमः</span> मुद्रयति। <code>halt:</code> पङ्क्तिः स्थितिं 0 दर्शयति। <code>echo "exit code: $?"</code> तस्मात् पूर्वस्य आदेशस्य निर्गमाङ्कं मुद्रयति।</p>
+<h3>निर्गमाङ्कः स्थितिम् अनुसरति</h3>
+<p><code>sassembly-run</code> स्थितिः 0 चेत् 0 इत्यनेन निर्गच्छति, अन्यस्यां कस्याम् अपि स्थितौ 1 इत्यनेन। पाठ्यक्रमः 4 इत्यस्मात् <code>p1-02-status.t1</code> क्रमलेखः किमपि न मुद्रयति, 7 च ददाति।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ sassembly-build -o status.elf status.t1
+$ sassembly-run status.elf; echo "exit code: $?"
+args: not handed over …
+halt: Finisher { value: 471859, status: Some(7) }
+exit code: 1</code></pre>
+<p>निर्गमाङ्कः 1 स्थितेः विषये सूचना। सा उपकरणस्य विफलता न। सेवके निर्गमाङ्कः महत्त्वपूर्णः: कालनियोजकः, लिपिः (script), निरीक्षणोपकरणं वा केवलं निर्गमाङ्कं पश्यति।</p>
+<h3>एकं चालनं कियन्तं कालं गृह्णाति</h3>
+<p>नूतनस्य प्रतिबिम्बस्य प्रथमं चालनं तत् संसाधकाय सज्जीकरोति, फलं च <code>~/.cache/</code> इत्यस्य अधः संग्रहनिर्देशिकायां (cache) रक्षति। अनन्तराणि चालनानि तं संग्रहं प्रयुञ्जते। धारके <code>first.elf</code> इत्यस्य अनन्तरं चालनं 1.4 क्षणान् (वास्तविककालः) अगृह्णात्। धारकः Apple silicon Mac-सङ्गणके x86-64 अनुकरणेन अचलत्, अतः वास्तविकः x86-64 सेवकः शीघ्रतरः भवेत्। अयं कालः वास्तविके सेवके न मापितः।</p>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>पाठ्यक्रमः 4 इत्यस्मात् <code>p1-07-control.t1</code> सेवकं प्रति प्रतिलिख, निर्माय चालय च। तत् किं मुद्रयति, निर्गमाङ्कः च कः?</p>
+<details><summary>उत्तरं दर्शय</summary><p>तत् <code>1 2 3 55 56</code> मुद्रयति, निर्गमाङ्कः 0 (चालनवृत्तलेखः <code>runs/run-07-tryit-v1.log</code>)।</p></details></div>
+<div class="check"><h3>परीक्षाप्रश्नः</h3>
+<p>एकं चालनं <code>status: Some(3)</code> मुद्रयति। <code>sassembly-run</code> कं निर्गमाङ्कं ददाति?</p>
+<details><summary>उत्तरं दर्शय</summary><p>1. 0 इत्यस्मात् अन्या प्रत्येका स्थितिः निर्गमाङ्कं 1 ददाति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 3"><h3>स्वयं परीक्षस्व</h3><p>निर्गमाङ्कनियमं स्वयं परीक्षस्व।</p><ul><li><b>नियमः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L68" target="_blank" rel="noopener">Getting started, पङ्क्तिः 68</a>: <code>bin/sassembly-run</code> halt-स्थितिः 0 चेत् 0 इत्यनेन निर्गच्छति, अन्यथा 1 इत्यनेन। "सा सूचना, न तु उपकरणस्य विफलता।"</li><li><b>चालय।</b> <a href="/learn/sa/capsule-4/">पाठ्यक्रमः 4</a> इत्यस्मात् <code>p1-02-status.t1</code> निर्माय <code>sassembly-run status.elf; echo "exit code: $?"</code> चालय। halt-पङ्क्तिः <code>Some(7)</code> दर्शयति, अन्तिमा पङ्क्तिः च <code>exit code: 1</code>।</li><li><b>प्रतिबिम्बस्य परिमाणम्।</b> <code>ls -l first.elf</code> <code>first.t1</code> कृते 585 अष्टकान् दर्शयति।</li></ul></aside>
+<h3>अग्रिमम्</h3>
+<p>पाठः 4 क्रमलेखं नियतकाले चालयति, सङ्केतं च git इत्यस्मिन् रक्षति।</p>
+</section>
+<section id="step-4" class="block step" aria-labelledby="step-4-h">
+<p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 4 (5 मध्ये)</p>
+<h2 id="step-4-h">पाठः 4. cron इत्यनेन नियतकाले चालय, वृत्तलेखान् रक्ष, सङ्केतं git इत्यस्मिन् रक्ष</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं cron इत्यनेन निश्चितकालेषु क्रमलेखं चालयितुं, प्रत्येकस्य चालनस्य वृत्तलेखं रक्षितुं, स्रोतसङ्केतं git-सङ्ग्रहे (repository) रक्षितुं च शक्नोषि।</p>
+<h3>एकस्मै चालनाय लघुः लिपिः (script)</h3>
+<p>cron आदेशपटलं विना आदेशान् चालयति, तव प्रवेशविन्यासान् (यथा <code>~/.bashrc</code>) च न पठति। तस्य PATH सङ्कुलस्य <code>bin/</code> निर्देशिकां न अन्तर्भावयति। धारके cron-कार्यं केवलं प्रणालीनिर्देशिकाः अपश्यत्: <code>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin</code>। अतः कार्यं लघुलिपिरूपेण लिखितम्, या पूर्णमार्गान् प्रयुङ्क्ते, सर्वं च वृत्तलेखसञ्चिकायां लिखति। तां <code>~/namaste-job/run-job.sh</code> इति रक्ष:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>#!/bin/sh
+# run-job.sh: run the program once and add the result to a log file.
+cd "$HOME/namaste-job" || exit 1
+mkdir -p logs
+{
+  echo "=== $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+  "$PKG/bin/sassembly-run" first.elf
+  echo "exit code: $?"
+} &gt;&gt; logs/run.log 2&gt;&amp;1</code></pre>
+<p>सञ्चिकायां <code>$PKG</code> पूर्णतया लिखितम्: <code>$HOME/</code> ततः सङ्कुलनिर्देशिकानाम। cron <code>PKG</code> इति चरं न जानाति।</p>
+<p>प्रत्येकं चालनं <code>logs/run.log</code> इत्यस्मिन् चतुरः अंशान् योजयति: कालयुक्ता पङ्क्तिः, क्रमलेखस्य निर्गमफलम्, <code>halt:</code> पङ्क्तिः, निर्गमाङ्कः च। <code>&gt;&gt;</code> सञ्चिकायाः अन्ते योजयति। <code>2&gt;&amp;1</code> दोषनिर्गमम् अपि तस्याम् एव सञ्चिकायां प्रेषयति।</p>
+<p><code>chmod +x run-job.sh</code> इत्यनेन तां चालनयोग्यां कुरु, कालनियोजनात् पूर्वं च एकवारं हस्तेन चालय।</p>
+<h3>cron-पङ्क्तिः</h3>
+<p>cron Linux-प्रणाल्याः कालनियोजकः। प्रत्येकस्य उपयोक्तुः कार्याणां सारणी भवति, या crontab इति उच्यते। प्रत्येकस्यां पङ्क्तौ पञ्च कालक्षेत्राणि ततः एकः आदेशः च भवन्ति:</p>
+<div class="tbl"><table><thead><tr><th>क्षेत्रम्</th><th>मूल्यानि</th><th><code>*</code> इत्यस्य अर्थः</th></tr></thead><tbody><tr><td>निमेषः</td><td>0–59</td><td>प्रतिनिमेषम्</td></tr><tr><td>होरा</td><td>0–23</td><td>प्रतिहोरम्</td></tr><tr><td>मासस्य दिनम्</td><td>1–31</td><td>प्रतिदिनम्</td></tr><tr><td>मासः</td><td>1–12</td><td>प्रतिमासम्</td></tr><tr><td>सप्ताहस्य दिनम्</td><td>0–7 (0, 7 च रविवासरः)</td><td>सप्ताहस्य प्रतिदिनम्</td></tr></tbody></table></div>
+<p><code>* * * * *</code> इत्यस्य अर्थः प्रतिनिमेषम्। <code>*/5 * * * *</code> इत्यस्य अर्थः प्रति पञ्च निमेषान्। <code>0 6 * * *</code> इत्यस्य अर्थः प्रतिदिनं 06:00 वादने।</p>
+<h3>साधितम् उदाहरणम्: प्रतिनिमेषं, वृत्तलेखेन सह</h3>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ ( crontab -l 2&gt;/dev/null; echo '* * * * * $HOME/namaste-job/run-job.sh' ) | crontab -
+$ crontab -l
+* * * * * $HOME/namaste-job/run-job.sh</code></pre>
+<p>प्रथमः आदेशः crontab इत्यस्मिन् पूर्वस्थिताः पङ्क्तीः रक्षति, एकां च योजयति। द्वयोः निमेषयोः अनन्तरं वृत्तलेखे हस्तेन कृतं चालनं cron-कृते द्वे चालने च सन्ति:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ cat logs/run.log
+=== 2026-12-17 09:55:51 UTC
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0
+=== 2026-12-17 09:56:01 UTC
+<span class="deva" lang="sa">नमः</span>
+args: not handed over …
+halt: Finisher { value: 21845, status: Some(0) }
+exit code: 0
+=== 2026-12-17 09:57:01 UTC
+…</code></pre>
+<p>cron-चालनानि निमेषारम्भात् एकं क्षणम् अनन्तरम् आरभन्ते। धारके cron षट् निमेषान् अचलत्, प्रत्येकं चालनं च निर्गमाङ्कं 0 अददात्। कालनियोजनं स्थगयितुं <code>crontab -r</code> इत्यनेन सारणीं निष्कासय, अथवा <code>crontab -e</code> इत्यनेन तां सम्पादय।</p>
+<p>धारके cron हस्तेन स्थापनीयः <code>service cron start</code> इत्यनेन आरम्भणीयः च आसीत्, यतः धारकः कामपि सेवां (service) स्वयं न आरभते। Ubuntu-सेवके <code>apt-get install cron</code> cron-सेवां स्थापयति। तत् सोपानं वास्तविके सेवके न परीक्षितम्।</p>
+<h3>सङ्केतं git इत्यस्मिन् रक्ष</h3>
+<p>स्रोतसङ्केतं, लिपिं, उपेक्षणीयसञ्चिकानां सूचीं च git-सङ्ग्रहे रक्ष। प्रतिबिम्बं वृत्तलेखाः च स्रोतात् निर्मीयन्ते, अतः ते git इत्यस्मात् बहिः तिष्ठन्ति।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ git init -q &amp;&amp; printf '*.elf\nlogs/\n' &gt; .gitignore
+$ git add first.t1 status.t1 run-job.sh .gitignore
+$ git commit -q -m "First Sassembly job: build, run, schedule" &amp;&amp; git log --oneline
+f602477 First Sassembly job: build, run, schedule
+$ git status --short --ignored
+!! first.elf
+!! logs/
+!! status.elf</code></pre>
+<p><code>!!</code> उपेक्षिताः सञ्चिकाः चिह्नयति। प्रथमात् commit इत्यस्मात् पूर्वं <code>git config --global user.name</code> <code>git config --global user.email</code> च इत्याभ्यां git इत्यस्मै स्वनाम ई-पत्रसङ्केतं च वद। सेवकात् दूरे प्रतिलिपिं रक्षितुं सङ्ग्रहं GitHub इत्यत्र अन्यत्र वा प्रेषयितुं (push) शक्नोषि।</p>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>cron-पङ्क्तिं परिवर्तय, येन कार्यं प्रति पञ्च निमेषान् चलेत्। दश निमेषान् प्रतीक्षस्व। वृत्तलेखे नूतनाः पङ्क्तयः केषु निमेषेषु आरभन्ते?</p>
+<details><summary>उत्तरं दर्शय</summary><p>पञ्चगुणितेषु निमेषेषु (चालने: <code>10:10:01</code>, <code>10:15:01</code> च), निमेषारम्भात् एकं क्षणम् अनन्तरम् (चालनवृत्तलेखः <code>runs/run-07-tryit-v1.log</code>)।</p></details></div>
+<div class="check"><h3>परीक्षाप्रश्नः</h3>
+<p><code>run-job.sh</code> <code>sassembly-run</code> किमर्थं पूर्णमार्गेण आह्वयति?</p>
+<details><summary>उत्तरं दर्शय</summary><p>cron कार्याय यं PATH ददाति, सः सङ्कुलस्य <code>bin/</code> निर्देशिकां न अन्तर्भावयति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 4"><h3>स्वयं परीक्षस्व</h3><p>कालनियोजनं सङ्ग्रहं च स्वयं परीक्षस्व।</p><ul><li><b>crontab-क्षेत्राणि।</b> <a href="https://manpages.ubuntu.com/manpages/noble/man5/crontab.5.html" target="_blank" rel="noopener">Ubuntu 24.04 कृते crontab(5) manual-पृष्ठम्</a> पञ्च कालक्षेत्राणि <code>*/N</code> इति सोपानरूपं च सूचयति।</li><li><b>तव वृत्तलेखः।</b> पङ्क्तियोजनात् द्वयोः निमेषयोः अनन्तरं <code>cat logs/run.log</code> प्रतिनिमेषम् एकां प्रविष्टिं दर्शयति — प्रत्येकां निमेषारम्भात् एकं क्षणम् अनन्तरम्, प्रत्येकां <code>exit code: 0</code> इत्यनेन समाप्ताम्।</li><li><b>तव सङ्ग्रहः।</b> <code>git status --short --ignored</code> <code>first.elf</code>, <code>status.elf</code>, <code>logs/</code> च <code>!!</code> इत्यनेन चिह्नयति।</li></ul></aside>
+<h3>अग्रिमम्</h3>
+<p>पाठः 5 संकलके एव चालयितुं शक्याम् एकां परीक्षां दर्शयति।</p>
+</section>
+<section id="step-5" class="block step" aria-labelledby="step-5-h">
+<p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 5 (5 मध्ये)</p>
+<h2 id="step-5-h">पाठः 5. निर्माणे किमर्थं विश्वसितुं शक्नोषि</h2>
+<h3>लक्ष्यम्</h3>
+<p>अस्य पाठस्य अनन्तरं त्वं संकलकस्य स्वपुनर्निर्माणपरीक्षा किं दर्शयति इति वक्तुं, तां स्वसेवके चालयितुं च शक्नोषि।</p>
+<h3>संकलकः स्वयं पुनर्निर्माति</h3>
+<p>Sassembly-संकलकः Sassembly-भाषायां लिखितः। यः संकलकः स्वभाषायां लिखितः, सः स्वस्य स्रोतसङ्केतं संकलयितुं शक्नोति। तथा कृते सः पुनः स्वयम् एव उत्पादयेत्: न तु समानरीत्या कार्यं कुर्वन्तं क्रमलेखम्, अपि तु तान् एव अष्टकान्। README इदं fixpoint इति वदति (README पङ्क्तयः 85 तः 91)।</p>
+<ul><li>Stage 1 इति संकलकस्य स्वस्रोतांसि, संकलितानि।</li><li>Stage 2 इति Stage 1 तानि एव स्रोतांसि पुनः संकलयत्।</li><li>Stage 2 Stage 1 इत्यनेन अष्टकशः समानं भवेत्।</li></ul>
+<p>README v1.2 Stage 1 प्रतिबिम्बस्य परिमाणं 1,146,370 अष्टकाः इति ददाति। v1.2.1 प्रकाशनं स्वस्य Stage 1 प्रतिबिम्बं <code>sassembly-v1.2.1-stage1.elf</code> इति सञ्चिकारूपेण प्रकाशयति, यस्याः परिमाणं 1,161,026 अष्टकाः। Linux-सङ्कुले स्थितः संकलकः तस्याः सञ्चिकायाः निर्मितः: तस्य <code>README-BIN.txt</code> तदेव SHA-256 नाम्ना वदति, <code>269ac263…24e1</code>।</p>
+<h3>तव कृते किमर्थं महत्त्वपूर्णम्</h3>
+<p>यदि तव सङ्कुलस्य संकलकः प्रकाशितस्रोतसङ्केतात् प्रकाशितं संकलकप्रतिबिम्बम् अष्टकशः पुनर्निर्माति, तर्हि त्वं यं संकलकं चालयसि सः स्वस्रोतेन सह सङ्गच्छते। वर्णने विश्वासः न आवश्यकः। त्वं परीक्षां स्वयं चालयितुं शक्नोषि।</p>
+<h3>साधितम् उदाहरणम्: सेवके परीक्षा</h3>
+<p>आदेशाः परियोजनायाः <code>docs/safety-and-verification.md</code> मार्गदर्शिकायाः विधिम् (पङ्क्तयः 76 तः 87) अनुसरन्ति, v1.2.1 सञ्चिकानामभिः सह। पाठः 2 इत्यस्य अनन्तरं तान् स्वगृहनिर्देशिकायां (home folder) चालय।</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/sassembly-v1.2.1-stage1.elf
+grep " sassembly-v1.2.1-stage1.elf\$" SHA256SUMS-v1.2.1 | sha256sum -c -
+git clone -q https://github.com/paramtatv/sassembly &amp;&amp; cd sassembly &amp;&amp; git checkout -q 099426e
+sh tools/pack-corpus.sh corpus.blob crates/sadhana-t1/src/*.t1
+env -u YANTRA_INPUT_ENTRY YANTRA_INPUT=corpus.blob YANTRA_INPUT_NAME=<span class="deva" lang="sa">शृङ्खला</span> YANTRA_RAM=2684354560 YANTRA_STEPS=4000000000000 \
+    $PKG/lib/stage1.… &gt; sink 2&gt; log
+tail -1 log
+off=$(LC_ALL=C grep -abo "$(printf '\177ELF')" sink | head -n 1 | cut -d: -f1); len=$(wc -c &lt; sink | tr -d ' ')
+head -c $((len - 1)) sink | tail -c +$((off + 1)) &gt; s2.elf
+cmp s2.elf ~/sassembly-v1.2.1-stage1.elf &amp;&amp; echo FIXPOINT HOLDS</code></pre>
+<p><code>$PKG/lib/stage1.…</code> इति सङ्कुलस्य <code>lib/</code> निर्देशिकायां स्थिता Stage 1 संकलकसञ्चिका। <code>ls $PKG/lib</code> तस्याः पूर्णनाम दर्शयति।</p>
+<p>धारके निर्गमफलम्:</p>
+<pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sassembly-v1.2.1-stage1.elf: OK
+packed 25 source(s), 5825090 octets -&gt; corpus.blob
+halt: Finisher { value: 78656307, status: Some(1200) }
+$ wc -c &lt; s2.elf
+1161026
+$ sha256sum s2.elf
+269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1  s2.elf
+FIXPOINT HOLDS</code></pre>
+<p>प्रत्येकं सोपानं किं करोति:</p>
+<ol><li>प्रकाशितं संकलकप्रतिबिम्बम् अवतारय, तस्य SHA-256 परीक्षस्व च।</li><li>commit 099426e इत्यस्मिन् संकलकस्य स्रोतसङ्केतं प्राप्नुहि। तस्य 25 <code>.t1</code> सञ्चिकासु 53,974 पङ्क्तयः सन्ति।</li><li>स्रोतांसि एकस्यां निवेशसञ्चिकायां (input file) सङ्गृहाण।</li><li>सङ्कुलस्य संकलकं तस्मिन् निवेशे चालय। स्थितिः 1200 इत्यस्य अर्थः "निर्मितम्"।</li><li>निर्गमफलात् नूतनं प्रतिबिम्बं पृथक् कुरु, यथा <code>bin/sassembly-build</code> करोति तथा एव।</li><li>तत् प्रकाशितप्रतिबिम्बेन सह अष्टकशः तुलय। सञ्चिके समाने सति <code>cmp</code> किमपि न मुद्रयति, ततः <code>FIXPOINT HOLDS</code> अनुवर्तते।</li></ol>
+<p>चालनात् द्वे टिप्पण्यौ:</p>
+<ul><li>मार्गदर्शिकायाः आदेशः, v1.1.0 कृते लिखितः, <code>YANTRA_STEPS</code> न धारयति। तेन विना चालनं 1,000,000 निर्देशानां पूर्वनिर्धारितसीमायां स्थगितम्, प्रतिबिम्बं च न अभवत्। परियोजनायाः स्वलिपिः <code>tools/fixpoint.sh</code> <code>YANTRA_STEPS=4000000000000</code> इति नियोजयति, तेन मूल्येन च चालनं समाप्तम्।</li><li>धारके संकलनं 2 निमेषान् 8 क्षणान् च अगृह्णात्, Mac-सङ्गणके x86-64 अनुकरणे। <code>YANTRA_RAM=2684354560</code> संकलकस्य स्मृतिं 2.5 GiB नियोजयति। धारके 8 GiB स्मृतिः आसीत्। न्यूनस्मृतियुक्तः सेवकः अस्यै परीक्षायै न परीक्षितः।</li></ul>
+<div class="try"><h3>स्वयं कुरु</h3>
+<p>स्वसेवके परीक्षां चालय। किं <code>cmp</code> <code>FIXPOINT HOLDS</code> मुद्रयति?</p>
+<details><summary>उत्तरं दर्शय</summary><p>आम्। धारके चालनं <code>FIXPOINT HOLDS</code> अमुद्रयत् (चालनवृत्तलेखः <code>runs/run-05-selfcheck-v2.log</code>)।</p></details></div>
+<div class="check"><h3>परीक्षाप्रश्नः</h3>
+<p>Stage 2 == Stage 1 इत्यस्य कः अर्थः?</p>
+<details><summary>उत्तरं दर्शय</summary><p>संकलकः स्वस्रोतसङ्केतं संकलयन् यथावत् स्वस्य एव अष्टकान् उदपादयत्।</p></details></div>
+<h3>पुनरावलोकनम्</h3>
+<ul><li>सेवकः x86-64 संसाधके Linux चालयेत्। <code>uname -m</code> इत्यनेन परीक्षस्व।</li><li><code>v1.2.1-1</code> प्रकाशनात् सङ्कुलं <code>SHA256SUMS-v1.2.1</code> च अवतारय, <code>sha256sum -c</code> इत्यनेन परीक्षस्व च।</li><li><code>sassembly-build</code> इत्यनेन निर्माणं कुरु, <code>sassembly-run</code> इत्यनेन चालय। स्थितिः 0 चेत् निर्गमाङ्कः 0, अन्यस्यां कस्याम् अपि स्थितौ 1।</li><li>कार्यं पूर्णमार्गयुक्तलिपिरूपेण लिख, crontab-पङ्क्त्या तस्य कालं नियोजय, तस्य निर्गमफलं वृत्तलेखसञ्चिकां प्रति प्रेषय।</li><li>स्रोतं git इत्यस्मिन् रक्ष। प्रतिबिम्बानि वृत्तलेखान् च बहिः त्यज।</li><li>संकलकः स्वयं पुनर्निर्मितः तान् एव अष्टकान् ददाति, त्वं च तत् परीक्षितुं शक्नोषि।</li></ul>
+<div class="check"><h3>आत्मपरीक्षणम्</h3>
+<ol><li>यस्मिन् सेवके Linux-सङ्कुलं चलितुं शक्नोति, तस्मिन् <code>uname -m</code> किं मुद्रयति?</li><li>कः आदेशः अवतारितं सङ्कुलं प्रकाशितपरीक्षणाङ्केन सह परीक्षते?</li><li>कश्चित् क्रमलेखः स्थितिं 0 ददाति। <code>sassembly-run</code> इत्यस्य निर्गमाङ्कः कः?</li><li>crontab इत्यस्मिन् <code>*/5 * * * *</code> इत्यस्य कः अर्थः?</li><li><code>*.elf</code> <code>logs/</code> च <code>.gitignore</code> इत्यस्मिन् किमर्थं स्तः?</li><li>परीक्षया पुनर्निर्मितस्य v1.2.1 संकलकप्रतिबिम्बस्य परिमाणं कति अष्टकाः?</li></ol>
+<details><summary>उत्तराणि दर्शय</summary><ol><li><code>x86_64</code>.</li><li><code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code>.</li><li>0.</li><li>प्रति पञ्च निमेषान्।</li><li>ते स्रोतात् चालनेभ्यः च निर्मीयन्ते। केवलं स्रोतः रक्ष्यते।</li><li>1,161,026.</li></ol></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 5"><h3>स्वयं परीक्षस्व</h3><p>स्वपुनर्निर्माणं स्वयं परीक्षस्व।</p><ul><li><b>प्रकाशितं प्रतिबिम्बम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशने</a> <code>sassembly-v1.2.1-stage1.elf</code> अस्ति। <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् तस्य पङ्क्तिः <code>269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1</code>, यत् मूल्यं पुनर्निर्मितस्य <code>s2.elf</code> आसीत्।</li><li><b>fixpoint इति।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L85-L91" target="_blank" rel="noopener">README पङ्क्तयः 85 तः 91</a> Stage 1, Stage 2, अष्टकतुलनां च व्याख्यान्ति। ताः v1.2 प्रतिबिम्बाय 1,146,370 अष्टकान् ददति; v1.2.1 प्रतिबिम्बं तु 1,161,026 अष्टकपरिमितम्।</li><li><b>विधिः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/safety-and-verification.md#L76-L87" target="_blank" rel="noopener"><code>docs/safety-and-verification.md</code> पङ्क्तयः 76 तः 87</a> (v1.1.0 कृते लिखिताः, <code>YANTRA_STEPS</code> विना), <a href="https://github.com/paramtatv/sassembly/blob/099426e/tools/fixpoint.sh#L173" target="_blank" rel="noopener"><code>tools/fixpoint.sh</code> पङ्क्तिः 173</a> च, या <code>YANTRA_STEPS</code> 4000000000000 इति नियोजयति।</li></ul></aside>
+</section>
+
+<section id="next" class="block" aria-labelledby="next-h">
+<h2 id="next-h">अग्रिमम्</h2>
+<p>पाठ्यक्रमः 6 तस्मिन् एव सेवके KoshaDB इत्यनेन दत्तांशं रक्षति: सारण्यः, SSH-सुरङ्गया (tunnel) पृच्छाः, प्रतिलिपयः च।</p>
+<p class="pnav"><a href="/learn/sa/capsule-4/part-2/">← पूर्वः: पाठ्यक्रमः 4, भागः 2</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-6/">अग्रिमः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a></p>
+</section>
+<section id="test" class="block" aria-labelledby="test-h">
+<h2 id="test-h">स्वयं परीक्षस्व</h2>
+<p>अस्मिन् पाठ्यक्रमे 6 प्रश्नाः सन्ति। प्रत्येकस्य प्रश्नस्य एकम् उत्तरं चिनु। तत् उत्तरं सम्यक् वा न वा इति लघुना कारणेन सह सद्यः द्रक्ष्यसि। त्वया चितं किमपि अस्मात् पृष्ठात् बहिः न गच्छति।</p>
+<ol class="quiz" id="quiz">
+<li class="q" id="q1" data-answer="2" data-why="कोऽपि मेघसेवकः न प्रयुक्तः। धारके x86-64 कृते Ubuntu 24.04 अचलत्। ते एव आदेशाः x86-64 उपरि Ubuntu चालयति droplet-सेवके EC2 instance-सेवके वा अपि प्रयुज्यन्ते।">
+<fieldset><legend>अस्य पाठ्यक्रमस्य प्रदर्शनं कुत्र अचलत्?</legend>
+<label><input type="radio" name="q1" value="0"> <span>DigitalOcean droplet-सेवके</span></label>
+<label><input type="radio" name="q1" value="1"> <span>AWS EC2 instance-सेवके</span></label>
+<label><input type="radio" name="q1" value="2"> <span>लेखकस्य Mac-सङ्गणके Linux x86-64 धारके, मेघसेवकस्य स्थाने</span></label>
+<label><input type="radio" name="q1" value="3"> <span>जालदर्शके क्रीडाङ्गणे</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>लेखकस्य Mac-सङ्गणके Linux x86-64 धारके, मेघसेवकस्य स्थाने।</b> कोऽपि मेघसेवकः न प्रयुक्तः। धारके x86-64 कृते Ubuntu 24.04 अचलत्। ते एव आदेशाः x86-64 उपरि Ubuntu चालयति droplet-सेवके EC2 instance-सेवके वा अपि प्रयुज्यन्ते।</p></details>
+</li>
+<li class="q" id="q2" data-answer="0" data-why="x86_64 इति x86-64 संसाधकस्य (processor) कृते Linux-दत्तं नाम। v1.2.1 प्रकाशने ARM-संसाधकानां कृते Linux-सङ्कुलं नास्ति।">
+<fieldset><legend>v1.2.1 Linux-सङ्कुलस्य स्थापनात् पूर्वं सेवके uname -m किं मुद्रयेत्?</legend>
+<label><input type="radio" name="q2" value="0"> <span>x86_64</span></label>
+<label><input type="radio" name="q2" value="1"> <span>aarch64</span></label>
+<label><input type="radio" name="q2" value="2"> <span>arm64</span></label>
+<label><input type="radio" name="q2" value="3"> <span>Ubuntu</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>x86_64.</b> x86_64 इति x86-64 संसाधकस्य (processor) कृते Linux-दत्तं नाम। v1.2.1 प्रकाशने ARM-संसाधकानां कृते Linux-सङ्कुलं नास्ति।</p></details>
+</li>
+<li class="q" id="q3" data-answer="1" data-why="gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। पाठः ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।">
+<fieldset><legend>README-लेखस्य gh release download पङ्क्तिः नूतने सेवके किमर्थं न अचलत्?</legend>
+<label><input type="radio" name="q3" value="0"> <span>परीक्षणाङ्कसञ्चिका न आसीत्</span></label>
+<label><input type="radio" name="q3" value="1"> <span>gh GitHub-प्रवेशं याचते, प्रकाशनं च v1.2.1-1 इति चिह्नेन प्रकाशितम्, न तु v1.2.1 इति</span></label>
+<label><input type="radio" name="q3" value="2"> <span>curl स्थापितं न आसीत्</span></label>
+<label><input type="radio" name="q3" value="3"> <span>सङ्कुलम् अवतारणाय अतिमहत्</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>gh GitHub-प्रवेशं याचते, प्रकाशनं च v1.2.1-1 इति चिह्नेन प्रकाशितम्, न तु v1.2.1 इति।</b> gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। पाठः ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।</p></details>
+</li>
+<li class="q" id="q4" data-answer="3" data-why="स्थितिः (status) 0 चेत् sassembly-run 0 इति निर्गमाङ्कं ददाति, अन्यस्यां कस्याम् अपि स्थितौ 1 इति। सा स्थितेः विषये सूचना, न तु उपकरणस्य विफलता।">
+<fieldset><legend>कश्चित् क्रमलेखः स्थितिं 7 ददाति। sassembly-run कं निर्गमाङ्कं ददाति?</legend>
+<label><input type="radio" name="q4" value="0"> <span>0</span></label>
+<label><input type="radio" name="q4" value="1"> <span>7</span></label>
+<label><input type="radio" name="q4" value="2"> <span>127</span></label>
+<label><input type="radio" name="q4" value="3"> <span>1</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>1.</b> स्थितिः (status) 0 चेत् sassembly-run 0 इति निर्गमाङ्कं ददाति, अन्यस्यां कस्याम् अपि स्थितौ 1 इति। सा स्थितेः विषये सूचना, न तु उपकरणस्य विफलता।</p></details>
+</li>
+<li class="q" id="q5" data-answer="0" data-why="cron तव प्रवेशविन्यासान् (यथा ~/.bashrc) न पठति। धारके cron-कार्यं केवलं प्रणालीनिर्देशिकाः अपश्यत्।">
+<fieldset><legend>run-job.sh sassembly-run किमर्थं पूर्णमार्गेण आह्वयति?</legend>
+<label><input type="radio" name="q5" value="0"> <span>cron कार्याय यं PATH ददाति, सः सङ्कुलस्य bin/ निर्देशिकां न अन्तर्भावयति</span></label>
+<label><input type="radio" name="q5" value="1"> <span>cron shell-लिपीः चालयितुं न शक्नोति</span></label>
+<label><input type="radio" name="q5" value="2"> <span>पूर्णमार्गः क्रमलेखं शीघ्रतरं करोति</span></label>
+<label><input type="radio" name="q5" value="3"> <span>git पूर्णमार्गम् अपेक्षते</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>cron कार्याय यं PATH ददाति, सः सङ्कुलस्य bin/ निर्देशिकां न अन्तर्भावयति।</b> cron तव प्रवेशविन्यासान् (यथा ~/.bashrc) न पठति। धारके cron-कार्यं केवलं प्रणालीनिर्देशिकाः अपश्यत्।</p></details>
+</li>
+<li class="q" id="q6" data-answer="2" data-why="पुनर्निर्मितस्य s2.elf इत्यस्य परिमाणं 1,161,026 अष्टकाः आसीत्, तस्य SHA-256 प्रकाशितप्रतिबिम्बस्य समानम् आसीत्, cmp किमपि न अमुद्रयत्, अतः FIXPOINT HOLDS इति अनुवर्तत।">
+<fieldset><legend>स्वपुनर्निर्माणपरीक्षा किम् अदर्शयत्?</legend>
+<label><input type="radio" name="q6" value="0"> <span>संकलकः README यथा वदति तथा 1,146,370 अष्टकपरिमितः</span></label>
+<label><input type="radio" name="q6" value="1"> <span>सङ्कुलस्य परीक्षणाङ्कः Getting started मार्गदर्शिकया सह समानः आसीत्</span></label>
+<label><input type="radio" name="q6" value="2"> <span>संकलकः स्वस्रोतसङ्केतं संकलयन् प्रकाशितस्य v1.2.1 प्रतिबिम्बस्य यथावत् अष्टकान् उदपादयत्</span></label>
+<label><input type="radio" name="q6" value="3"> <span>संकलनम् एकात् क्षणात् न्यूनं कालम् अगृह्णात्</span></label>
+</fieldset>
+<p class="q__fb" aria-live="polite" hidden></p>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>संकलकः स्वस्रोतसङ्केतं संकलयन् प्रकाशितस्य v1.2.1 प्रतिबिम्बस्य यथावत् अष्टकान् उदपादयत्।</b> पुनर्निर्मितस्य s2.elf इत्यस्य परिमाणं 1,161,026 अष्टकाः आसीत्, तस्य SHA-256 प्रकाशितप्रतिबिम्बस्य समानम् आसीत्, cmp किमपि न अमुद्रयत्, अतः FIXPOINT HOLDS इति अनुवर्तत।</p></details>
+</li>
+</ol>
+<p class="quiz__score" id="quiz-score" aria-live="polite"></p>
+<p><button type="button" class="btn btn--sm" id="quiz-reset" hidden>पुनः प्रयतस्व</button></p>
+<p class="fine">प्रसारितेषु फलेषु सम्पर्केषु च #LearnSanskritAsASystem इति चिह्नं भवति। ये अध्येतारः स्वान् अङ्कान् प्रसारयन्ति, तेषां फलानि <a href="/learn/sa/#learner-wall">अध्येतॄणां फलके</a> दर्शयितुं शक्यन्ते, किन्तु केवलं तेषाम् अनुमत्या एव।</p>
+<div class="share" id="share-result" hidden>
+<h3>मम परीक्षाफलं प्रसारय</h3>
+<div class="share__btns">
+<a data-net="x" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" aria-disabled="true" tabindex="-1" class="is-disabled" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" aria-disabled="true" tabindex="-1" class="is-disabled"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>विद्युत्पत्रम्</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>फलं प्रतिलिख</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>प्रसारय…</span></button>
+</div><p class="share__msg" aria-live="polite">स्वान् अङ्कान् प्रसारयितुं परीक्षां समापय।</p></div>
+<div class="share" id="share-page">
+<h3>इदं पृष्ठं प्रसारय</h3>
+<div class="share__btns">
+<a data-net="x" href="https://x.com/intent/post?text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%205%3A%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%82%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A4%82%20%E0%A4%9A%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%20%40sanskritAI&amp;url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>X</span></a>
+<a data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>LinkedIn</span></a>
+<a data-net="whatsapp" href="https://wa.me/?text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%205%3A%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%82%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A4%82%20%E0%A4%9A%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%20https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.8 6.5 6.5 6.5l.8-1.6-1.8-.9-.9 1c-1.1-.5-2-1.4-2.5-2.5l1-.9-.9-1.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+<a data-net="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8h-1.6c-1.1 0-1.9.8-1.9 1.9V21M10 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Facebook</span></a>
+<a data-net="telegram" href="https://t.me/share/url?url=https%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F&amp;text=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%205%3A%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%82%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A4%82%20%E0%A4%9A%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 4L3 11.2l6 2.2L18 7l-6.8 7.6.3 5.4 3-3.6 4 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Telegram</span></a>
+<a data-net="email" href="mailto:?subject=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%205%3A%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%82%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A4%82%20%E0%A4%9A%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem&amp;body=%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%83%205%3A%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%96%E0%A4%B8%E0%A5%8D%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%98%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%82%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A4%82%20%E0%A4%9A%20%E2%80%94%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%83%E0%A4%A4%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%83%20%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%BF%E0%A4%95%E0%A4%83%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%AF%E0%A4%A8%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83%20%23LearnSanskritAsASystem%0A%0Ahttps%3A%2F%2Fparamtatv.github.io%2Flearn%2Fsa%2Fcapsule-5%2F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>विद्युत्पत्रम्</span></a>
+<button type="button" data-act="copy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>सम्पर्कं प्रतिलिख</span></button>
+<button type="button" data-act="webshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" stroke="currentColor" stroke-width="2"/></svg><span>प्रसारय…</span></button>
+</div><p class="share__msg" aria-live="polite"></p></div>
+<p class="pnav"><a href="/learn/sa/capsule-4/part-2/">← पूर्वः: पाठ्यक्रमः 4, भागः 2</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-6/">अग्रिमः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a></p>
+</section>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/learn/sa/">अध्ययनम्</a><a href="/panini/">पाणिनेः सूत्राणि</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">अध्ययनगोष्ठी</a></div></footer>
+</body></html>
