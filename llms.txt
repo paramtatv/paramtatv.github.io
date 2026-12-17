@@ -10,6 +10,8 @@
 - [Capsule 1: The 14 Māheśvara Sūtras](https://paramtatv.github.io/learn/capsule-1/): lesson page with the video, five steps and a short test
 - [Capsule 2: Reading one Pāṇini rule](https://paramtatv.github.io/learn/capsule-2/): lesson page with the video, five steps and a short test
 - [Capsule 3: Running rules by hand](https://paramtatv.github.io/learn/capsule-3/): lesson page with the video, five steps and a short test
+- [Capsule 4, Part 1: Your first program in Sanskrit](https://paramtatv.github.io/learn/capsule-4/): lesson page with the video, verified code examples and a short test
+- [Capsule 4, Part 2: The full Sassembly syntax](https://paramtatv.github.io/learn/capsule-4/part-2/): kāraka sigils, T0 instructions, memory, text, devices, named errors, and a syntax cheat sheet
 - [Capsule 8: Code in Sanskrit with coding agents](https://paramtatv.github.io/learn/capsule-8/): a coding agent builds a Sassembly + KoshaDB + React app live; video, lessons, test, and the public repo
 
 ## Pages
