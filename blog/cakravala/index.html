@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhāskara&#x27;s wheel: solving x² − 61y² = 1 step by step — Paramtatv</title><meta name="description" content="In 1657 Fermat set Europe&#x27;s mathematicians equations like x² − 61y² = 1: find whole numbers x and y that make it true. It looks small. The smallest answer is not: x = 1,766,319,049 and y =…">
+<link rel="canonical" href="https://paramtatva.org/blog/cakravala/">
+<link rel="alternate" type="application/atom+xml" href="https://paramtatva.org/blog/feed.xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../assets/blog.css">
+<script src="/assets/theme.js"></script></head>
+<body><header class="bh"><div class="bw"><a class="brand" href="/"><span class="deva">परमतत्त्वम्</span> Paramtatv</a>
+<span class="mark" aria-hidden="true">॥</span><a href="../">Blog</a><a href="../feed.xml">Feed</a></div></header>
+<main class="bw" lang="en"><article><h1>Bhāskara&#x27;s wheel: solving x² − 61y² = 1 step by step</h1><p class="meta"><time datetime="2026-12-18">2026-12-18</time> · Paramtatva <span class="tag">ganita</span><span class="tag">bhaskara</span><span class="tag">sassembly</span></p><div class="post"><p>In 1657 Fermat set Europe's mathematicians equations like <strong>x² − 61y² = 1</strong>: find whole numbers x and y that make it true. It looks small. The smallest answer is not:</p>
+<p><strong>x = 1,766,319,049 and y = 226,153,980.</strong></p>
+<p>Bhāskara II had already solved this equation in his <em>Bījagaṇita</em> (1150), with a method called <strong>cakravāla</strong>, "the wheel". He even set the problem as a riddle in verse, to a friend:</p>
+<blockquote>
+<p>का चैकषष्टिनिहता च सखे सरूपा
+<em>kā caikaṣaṣṭinihatā ca sakhe sarūpā</em>
+"Friend, which square, times sixty-one, plus one, is a square?"</p>
+</blockquote>
+<h2>Why it matters</h2>
+<p>The cakravāla is not a lucky guess. It is a procedure: one rule, applied again and again, until it is done. That is exactly what a computer program is. The rule was written in Sanskrit verse more than eight hundred years ago, and it still works on any N you give it.</p>
+<h2>How the wheel turns</h2>
+<p>Bhāskara writes the problem as x² = N·y² + k. He calls y the lesser root (<em>hrasva</em>), x the greater root (<em>jyeṣṭha</em>) and k the additive (<em>kṣepa</em>).</p>
+<ol>
+<li>Start with a pair that is close: for N = 61, 8² = 61·1² + 3, so x = 8, y = 1, k = 3.</li>
+<li>Choose a multiplier m (<em>guṇaka</em>) so that the division in the next step comes out exact, with m² as close to N as possible.</li>
+<li>Compute a new x, y and k from the old ones and m.</li>
+<li>Repeat. When k reaches −1, combine the pair with itself (Brahmagupta's <em>bhāvanā</em>, 628), and k becomes 1. That pair is the answer.</li>
+</ol>
+<p>For N = 61 the wheel turns six times, then one <em>bhāvanā</em> gives the ten-digit answer above.</p>
+<h2>See every step</h2>
+<p>We built a small page that runs the method for any N and shows each step with its numbers and the line of the verse that licenses it. It shows Bhāskara's own shorter route for 61 beside it, in exact fractions, and can display numbers in Devanagari numerals with Indian grouping (१,७६,६३,१९,०४९). Nothing is fetched from the network; you can check every number by hand.</p>
+<p><strong>Open it: <a href="https://paramtatva.org/ganita/cakravala/">paramtatva.org/ganita/cakravala/</a></strong></p>
+<p>There is also a 52-second explainer: <a href="https://youtube.com/shorts/gEJbxAB-jFQ">youtube.com/shorts/gEJbxAB-jFQ</a>.</p>
+<h2>The same rule as a program</h2>
+<p>We also wrote the rule in Sassembly, a programming language with Sanskrit keywords. The program prints each turn of the wheel with Bhāskara's terms (ज्येष्ठः, ह्रस्वः, क्षेपः, गुणकः) and checks its answer: x² − 61y² = 1. Its output is the same, character for character, as the page's.</p>
+<h2>Sources and corrections</h2>
+<p>The verse text follows Hayashi's 2009 edition of the <em>Bījagaṇita</em>; the Devanagari is our transliteration of his IAST. Brahmagupta's composition rule is <em>Brāhmasphuṭasiddhānta</em> 18.65–66. Accounts differ on the exact recipients of Fermat's 1657 challenges, so we say only that equations like this one were set then. Corrections on the readings and on which verse line goes with which step are welcome.</p></div></article></main></body></html>
