@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>चक्रवालम् — Bhāskara's cyclic method for वर्गप्रकृति, step by step</title>
+<link rel="canonical" href="https://paramtatva.org/ganita/cakravala/">
+<meta name="description" content="Bhāskara II's cakravāla method for x² − N·y² = 1 (Bījagaṇita, 1150), worked step by step in your browser: each step shows the numbers and the verse line that licenses it, with Bhāskara's own route for N = 61, Devanagari numerals and sources.">
+<meta property="og:title" content="चक्रवालम् — Bhāskara's cyclic method, step by step">
+<meta property="og:description" content="Solve x² − N·y² = 1 the way Bhāskara II did, with each step tied to his verse. Runs offline in the browser.">
+<meta property="og:url" content="https://paramtatva.org/ganita/cakravala/">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1b18; --muted:#55504a; --line:#d9d3ca; --card:#ffffff;
+  --accent:#8a2f12; --accent-bg:#f6e9e2; --ok:#1f6b2e; --bad:#9b1c1c; --code:#f3f0ea;
+  --deva:"Kohinoor Devanagari","Devanagari Sangam MN","Devanagari MT","Noto Sans Devanagari","Noto Serif Devanagari","Nirmala UI","Mangal","Lohit Devanagari","Sanskrit Text",sans-serif;
+  --latin:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171615; --fg:#ece8e1; --muted:#b5aea4; --line:#3a3632; --card:#211f1d;
+    --accent:#f0a27f; --accent-bg:#3a2a22; --ok:#7fd18f; --bad:#ff9a9a; --code:#2a2825;}
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--latin),var(--deva);line-height:1.55}
+[lang="sa"],.sa{font-family:var(--deva),var(--latin);line-height:1.8}
+main{max-width:1180px;margin:0 auto;padding:1rem 1rem 3rem}
+header{border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+h1{font-size:1.6rem;line-height:1.35;margin:.4rem 0}
+h1 .sa{font-size:1.9rem}
+h2{font-size:1.25rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.25rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+p{margin:.4rem 0 .7rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lead{color:var(--muted);max-width:60rem}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 1rem}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.terms td:first-child{font-family:var(--deva);font-size:1.1rem;white-space:nowrap}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end}
+.controls label{display:block;font-weight:600;margin-bottom:.2rem}
+.controls input[type=text]{font-size:1.2rem;width:9rem;padding:.35rem .5rem;border:1px solid var(--muted);border-radius:5px;background:var(--bg);color:var(--fg);font-family:var(--deva),var(--latin)}
+button{font:inherit;cursor:pointer;border:1px solid var(--muted);background:var(--bg);color:var(--fg);border-radius:5px;padding:.3rem .65rem;min-height:2.2rem}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){button.primary{color:#1a1110}}
+.quick button{margin:.1rem .15rem .1rem 0}
+.toggle{display:inline-flex;border:1px solid var(--muted);border-radius:5px;overflow:hidden}
+.toggle button{border:0;border-radius:0;min-width:6.5rem}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.toggle button[aria-pressed="true"]{color:#1a1110}}
+.msg{color:var(--bad);font-weight:600;min-height:1.2rem;margin:.4rem 0}
+.cols{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:1rem}
+@media (min-width:980px){.cols{grid-template-columns:1fr 1fr}}
+.col{min-width:0}
+.col>h2{margin-top:.4rem}
+.step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0}
+.step h3{margin:.1rem 0 .4rem;font-family:var(--deva),var(--latin)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .7rem;margin:.2rem 0 .4rem}
+.kv dt{font-family:var(--deva);font-weight:600}
+.kv dd{margin:0;font-family:var(--mono);font-size:.95rem;overflow-wrap:anywhere}
+.calc{font-family:var(--mono);font-size:.9rem;background:var(--code);border-radius:4px;padding:.35rem .5rem;margin:.3rem 0;overflow-wrap:anywhere}
+.calc .sa{font-family:var(--deva)}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.rule{border-top:1px dashed var(--line);margin-top:.5rem;padding-top:.4rem;font-size:.95rem}
+.rule .sa{font-size:1.05rem}
+.rule .ref{color:var(--muted);font-size:.85rem}
+.why{color:var(--muted);font-size:.93rem}
+.result{background:var(--accent-bg);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.big{font-family:var(--mono);font-size:1.15rem;overflow-wrap:anywhere}
+.places{font-size:.95rem}
+.places td{font-family:var(--deva);text-align:center;padding:.2rem .35rem}
+.places td.zero{color:var(--muted)}
+.places th{font-weight:normal;font-family:var(--deva);text-align:center;font-size:.85rem;padding:.2rem .3rem}
+.scroll{overflow-x:auto}
+blockquote{margin:.5rem 0;padding:.4rem .8rem;border-left:3px solid var(--line);background:var(--card)}
+blockquote .line{display:block}
+.iast{font-style:italic;color:var(--muted)}
+.target:target{background:var(--accent-bg)}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600}
+pre{font-family:var(--deva),var(--mono);background:var(--code);padding:.6rem .8rem;border-radius:4px;overflow-x:auto;line-height:1.7}
+.note{font-size:.9rem;color:var(--muted)}
+ol.src li{margin:.3rem 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.92rem;color:var(--muted)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span class="sa" lang="sa">चक्रवालम्</span> — Bhāskara's cyclic method for <span class="sa" lang="sa">वर्गप्रकृति</span> (x² − N·y² = 1), step by step</h1>
+  <p class="lead">This page solves x² − N·y² = 1 in whole numbers by the cakravāla rule of Bhāskara II (<i>Bījagaṇita</i>, 1150 CE). Every step shows its numbers and the line of the rule verse that licenses it. All arithmetic is exact and runs in your browser. Nothing is fetched from the network. You can check every number by hand.</p>
+</header>
+
+<section aria-labelledby="h-terms">
+<h2 id="h-terms">Bhāskara's terms</h2>
+<p>Bhāskara writes the problem as x² = N·y² + k. The names below are his. They are used for the labels on this page.</p>
+<table class="terms">
+  <thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Here</th></tr></thead>
+  <tbody>
+    <tr><td lang="sa">प्रकृतिः</td><td>prakṛti, "nature": the multiplier of the square</td><td>N</td></tr>
+    <tr><td lang="sa">ह्रस्वः</td><td>hrasva (also kaniṣṭha), the lesser root</td><td>y</td></tr>
+    <tr><td lang="sa">ज्येष्ठः</td><td>jyeṣṭha, the greater root</td><td>x</td></tr>
+    <tr><td lang="sa">क्षेपः</td><td>kṣepa, the additive</td><td>k in x² − N·y² = k</td></tr>
+    <tr><td lang="sa">गुणकः</td><td>guṇaka, the multiplier chosen in each turn</td><td>m</td></tr>
+    <tr><td lang="sa">भावना</td><td>bhāvanā, composition of two solutions (Brahmagupta's rule)</td><td>see verse below</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section aria-labelledby="h-tool">
+<h2 id="h-tool">Compute</h2>
+<form class="controls" id="form" onsubmit="return false">
+  <div>
+    <label for="nIn"><span lang="sa" class="sa">प्रकृतिः</span> N</label>
+    <input type="text" id="nIn" inputmode="numeric" autocomplete="off" value="61" aria-describedby="nHelp">
+    <button type="submit" class="primary" id="go">Compute</button>
+    <div id="nHelp" class="note">Devanagari (६१) or Western (61) digits. N must not be a perfect square.</div>
+  </div>
+  <div class="quick" role="group" aria-label="Quick values of N">
+    <span class="note" style="display:block">Quick values</span>
+    <button type="button" data-n="61">61</button><button type="button" data-n="67">67</button><button type="button" data-n="13">13</button><button type="button" data-n="103">103</button><button type="button" data-n="109">109</button><button type="button" data-n="151">151</button><button type="button" data-n="313">313</button>
+  </div>
+  <div>
+    <span class="note" id="numLbl" style="display:block">Numerals</span>
+    <div class="toggle" role="group" aria-labelledby="numLbl">
+      <button type="button" id="dDeva" aria-pressed="true"><span lang="sa">०१२</span> Devanagari</button>
+      <button type="button" id="dWest" aria-pressed="false">012 Western</button>
+    </div>
+  </div>
+</form>
+<div class="msg" id="msg" role="alert" aria-live="assertive"></div>
+
+<div class="result" id="result" aria-live="polite"></div>
+
+<div class="cols">
+  <section class="col" aria-labelledby="h-plain">
+    <h2 id="h-plain">A. Plain cakravāla for N = <span id="nShow"></span></h2>
+    <p class="why">Rule used here. Start with ज्येष्ठः = the whole number nearest √N, ह्रस्वः = 1, क्षेपः = ज्येष्ठः² − N. In each turn choose गुणकः m so that (ज्येष्ठः + ह्रस्वः·m) divides exactly by |क्षेपः|, and among those m take the one with |m² − N| smallest (m from 1 upward; on a tie, the smaller m). Then new ज्येष्ठः = (ज्येष्ठः·m + N·ह्रस्वः)/|क्षेपः|, new ह्रस्वः = (ज्येष्ठः + ह्रस्वः·m)/|क्षेपः|, new क्षेपः = (m² − N)/क्षेपः. Repeat until क्षेपः is 1. If क्षेपः becomes −1, compose the pair with itself (भावना) once.</p>
+    <p class="why">The verse leaves the choice of m to the reader. The fixed choice above is ours, and it is the same choice the Sassembly program makes. The verse also allows stopping at क्षेपः ±2 or ±4 (verses 49–50ab). This plain version does not use that shortcut.</p>
+    <div id="plainSteps"></div>
+  </section>
+  <section class="col" aria-labelledby="h-bh">
+    <h2 id="h-bh">B. Bhāskara's own route for N = 61</h2>
+    <p class="why">This is a fixed worked example. It follows Bhāskara's prose solution to his example verse E29, as printed by Hayashi (2009). He makes one cakravāla turn, reaches क्षेपः −4, and then uses the shortcut: halve both roots so that the क्षेपः becomes −1, and compose. It does not change when you change N above. Each line is recomputed here with exact fractions.</p>
+    <div id="bhSteps"></div>
+  </section>
+</div>
+</section>
+
+<details id="runPanel">
+  <summary>Sassembly v1.2.1 run (N = 61), shown exactly as the program printed it</summary>
+  <p class="note">This is the unmodified standard output of the Sassembly program <code>cakravala-v2.t1</code>, run for N = 61 on 2026-12-18. Its numerals are left as printed. The program uses signed 64-bit integers; for N = 109 it stops with an overflow refusal. This page uses JavaScript BigInt, so it has no such limit. <span id="runCmp"></span></p>
+<pre id="sas-run" lang="sa">प्रकृतिः 61
+आरम्भः ज्येष्ठः 8 ह्रस्वः 1 क्षेपः 3
+चक्रम् 1 ज्येष्ठः 8 ह्रस्वः 1 क्षेपः 3 गुणकः 7
+चक्रम् 2 ज्येष्ठः 39 ह्रस्वः 5 क्षेपः -4 गुणकः 9
+चक्रम् 3 ज्येष्ठः 164 ह्रस्वः 21 क्षेपः -5 गुणकः 6
+चक्रम् 4 ज्येष्ठः 453 ह्रस्वः 58 क्षेपः 5 गुणकः 9
+चक्रम् 5 ज्येष्ठः 1523 ह्रस्वः 195 क्षेपः 4 गुणकः 7
+चक्रम् 6 ज्येष्ठः 5639 ह्रस्वः 722 क्षेपः -3 गुणकः 8
+भावना ज्येष्ठः 29718 ह्रस्वः 3805 क्षेपः -1
+फलम् ज्येष्ठः 1766319049 ह्रस्वः 226153980
+परीक्षा 1
+</pre>
+</details>
+
+<section aria-labelledby="h-verses">
+<h2 id="h-verses">The rule verses</h2>
+<p class="note">Texts are quoted from the Paramtatva research note "Sūtra Method v1" (2026-12-18), §3.3, §3.4 and §3.6. The IAST is as printed in the source named. The Devanagari is the note author's transliteration of that IAST; it was not copied from a printed Devanagari edition. The English translations are the note author's own.</p>
+
+<h3 id="v-bij">Bhāskara II, <i>Bījagaṇita</i> 46cd–50ab (cakravāla)</h3>
+<p class="note">IAST from Hayashi (2009). Devanagari: the note author's transliteration of Hayashi's IAST.</p>
+<blockquote lang="sa">
+  <span class="line target" id="c1">ह्रस्वज्येष्ठपदक्षेपान् भाज्यप्रक्षेपभाजकान् ।</span>
+  <span class="line target" id="c2">कृत्वा कल्प्यो गुणस्तत्र तथा प्रकृतितश्च्युते ।</span>
+  <span class="line target" id="c3">गुणवर्गे प्रकृत्योनेऽथवाल्पं शेषकं यथा ॥४७॥</span>
+  <span class="line target" id="c4">तत्तु क्षेपहृतं क्षेपो व्यस्तः प्रकृतितश्च्युते ।</span>
+  <span class="line target" id="c5">गुणलब्धिः पदं ह्रस्वं ततो ज्येष्ठमतोऽसकृत् ॥४८॥</span>
+  <span class="line target" id="c6">त्यक्त्वा पूर्वपदक्षेपांश्चक्रवालमिदं जगुः ।</span>
+  <span class="line target" id="c7">चतुर्द्व्येकयुतावेवमभिन्ने भवतः पदे ॥४९॥</span>
+  <span class="line target" id="c8">चतुर्द्विक्षेपमूलाभ्यां रूपक्षेपार्थभावना ।</span>
+</blockquote>
+<blockquote class="iast" lang="sa-Latn">
+  <span class="line">hrasvajyeṣṭhapadakṣepān bhājyaprakṣepabhājakān /46cd/</span>
+  <span class="line">kṛtvā kalpyo guṇas tatra tathā prakṛtitaś cyute /</span>
+  <span class="line">guṇavarge prakṛtyone 'thavālpaṃ śeṣakaṃ yathā //47//</span>
+  <span class="line">tat tu kṣepahṛtaṃ kṣepo vyastaḥ prakṛtitaś cyute /</span>
+  <span class="line">guṇalabdhiḥ padaṃ hrasvaṃ tato jyeṣṭham ato 'sakṛt //48//</span>
+  <span class="line">tyaktvā pūrvapadakṣepāṃś cakravālam idaṃ jaguḥ /</span>
+  <span class="line">caturdvyekayutāv evam abhinne bhavataḥ pade //49//</span>
+  <span class="line">caturdvikṣepamūlābhyāṃ rūpakṣepārthabhāvanā /50ab/</span>
+</blockquote>
+<p>Translation (note author): "Make the lesser root, the greater root and the additive into the dividend, the additive and the divisor. Then choose a multiplier, such that its square, subtracted from the prakṛti or with the prakṛti subtracted from it, leaves a small remainder. That remainder, divided by the old additive, is the new additive. Its sign is reversed when the square was subtracted from the prakṛti. The quotient that goes with the multiplier is the new lesser root. From it comes the greater root. Do this again and again, setting aside the earlier roots and additives. They call this the cakravāla. In this way one gets whole-number roots for additive four, two or one. From roots for additive four or two, composition gives roots for additive one."</p>
+
+<h3 id="v-bss">Brahmagupta, <i>Brāhmasphuṭasiddhānta</i> 18.65–66 (bhāvanā)</h3>
+<p class="note">IAST as printed by Kichenassamy (2021), whose verse numbering is used. Devanagari: the note author's transliteration of that IAST.</p>
+<blockquote lang="sa">
+  <span class="line target" id="b1">मूलं द्विधेष्टवर्गाद् गुणकगुणादिष्टयुतविहीनाच्च ।</span>
+  <span class="line target" id="b2">आद्यवधो गुणकगुणः सहान्त्यघातेन कृतमन्त्यम् ॥</span>
+  <span class="line target" id="b3">वज्रवधैक्यं प्रथमं प्रक्षेपः क्षेपवधतुल्यः ।</span>
+  <span class="line target" id="b4">प्रक्षेपशोधकहृते मूले प्रक्षेपके रूपे ॥</span>
+</blockquote>
+<blockquote class="iast" lang="sa-Latn">
+  <span class="line">mūlaṃ dvidheṣṭavargād guṇakaguṇādiṣṭayutavihīnācca |</span>
+  <span class="line">ādyavadho guṇakaguṇaḥ sahāntyaghātena kṛtamantyam ||</span>
+  <span class="line">vajravadhaikyam prathamam prakṣepaḥ kṣepavadhatulyaḥ |</span>
+  <span class="line">prakṣepaśodhakahṛte mūle prakṣepake rūpe ||</span>
+</blockquote>
+<p>Translation (note author): "Set down twice a root from a chosen square that is multiplied by the multiplier and increased or decreased by a chosen number. The product of the first roots, times the multiplier, added to the product of the last roots, gives the new last root. The sum of the cross products gives the new first root. The new additive equals the product of the additives. When the wanted additive is one, divide both roots by the additive or subtractive."</p>
+<p>In modern form: if x₁² − N·y₁² = k₁ and x₂² − N·y₂² = k₂, then (x₁x₂ + N·y₁y₂)² − N·(x₁y₂ + x₂y₁)² = k₁k₂. Composing a pair with itself is "equal composition" (<i>tulyabhāvanā</i>).</p>
+
+<h3 id="v-e29">Bhāskara II, <i>Bījagaṇita</i>, example verse E29</h3>
+<p class="note">IAST from Hayashi (2009). Devanagari: the note author's transliteration. Hayashi records the reading <i>guṇitā</i> for <i>nihatā</i> in two editions.</p>
+<blockquote lang="sa">का सप्तषष्टिगुणिता कृतिरेकयुक्ता का चैकषष्टिनिहता च सखे सरूपा । स्यान्मूलदा यदि कृतिप्रकृतिर्नितान्तं त्वच्चेतसि प्रवद तात तता लतावत् ॥</blockquote>
+<blockquote class="iast" lang="sa-Latn">
+  <span class="line">kā saptaṣaṣṭiguṇitā kṛtir ekayuktā</span>
+  <span class="line">kā caikaṣaṣṭinihatā ca sakhe sarūpā /</span>
+  <span class="line">syān mūladā yadi kṛtiprakṛtir nitāntaṃ</span>
+  <span class="line">tvaccetasi pravada tāta tatā latāvat //E29//</span>
+</blockquote>
+<p>Translation (note author): "Friend, which square, multiplied by sixty-seven and increased by one, gives a square? Which square, multiplied by sixty-one and increased by one, does so? If the square-nature method has spread through your mind like a creeper, say it, dear one."</p>
+</section>
+
+<section aria-labelledby="h-places">
+<h2 id="h-places">How the numbers are written</h2>
+<p>The numeral switch above changes every computed number between Devanagari digits (०–९) and Western digits (0–9). The Sassembly run is always shown as printed.</p>
+<p>The final x and y are also shown in Indian grouping: the last three digits, then groups of two (lakh, crore). Example: १,७६,६३,१९,०४९.</p>
+<p>Place names. Each place, from the units upward, is ten times the one before. This page uses the list of eighteen names usually cited from Bhāskara's <i>Līlāvatī</i>: <span lang="sa" class="sa">एक, दश, शत, सहस्र, अयुत, लक्ष, प्रयुत, कोटि, अर्बुद, अब्ज, खर्व, निखर्व, महापद्म, शङ्कु, जलधि, अन्त्य, मध्य, परार्ध</span> (10⁰ to 10¹⁷). Lists differ between texts, especially above कोटि (10⁷). For example, some lists use other names or a different order for the higher places. We did not check this list against a printed edition of the <i>Līlāvatī</i> for this page. Names are given in stem form, without case endings. A number with more than eighteen digits is shown in digit grouping only.</p>
+</section>
+
+<section aria-labelledby="h-corr">
+<h2 id="h-corr"><span lang="sa" class="sa">पाठशोधनम्</span> / Corrections welcome</h2>
+<p>These questions are open in the research note. Corrections, better readings and references to printed editions are welcome.</p>
+<ul>
+  <li><b>Devanagari of the verses.</b> All Devanagari here is a transliteration of the IAST in Hayashi (2009) and Kichenassamy (2021). It was not copied from a printed Devanagari edition. Word joining and sandhi in it are the note author's.</li>
+  <li><b>Variant reading in E29.</b> Hayashi records <i>guṇitā</i> for <i>nihatā</i> in two editions.</li>
+  <li><b>Brahmagupta's verse numbers.</b> Kichenassamy's numbering (18.65–66) is used. Other editions may number these verses differently.</li>
+  <li><b>Verse 44 of the <i>Bījagaṇita</i>.</b> Bhāskara's route (step 2) halves the roots by this verse. Its text is not quoted in the note, so it is not shown here.</li>
+  <li><b>Jayadeva.</b> About twenty of his verses survive as quotations in Udayadivākara's <i>Sundarī</i> (epoch 1073 CE; published by K. S. Shukla in 1954). The note author did not see any of them.</li>
+  <li><b>Fermat and N = 61.</b> Sources disagree. MacTutor says the 1657 challenge went to the mathematicians of Europe and England and names N = 61. Waldschmidt's slides list a challenge from Fermat to Brouncker with N = 61 and 109. Wikipedia mentions letters to Frénicle and Digby (February 1657) and a later challenge by Frénicle to Wallis with N = 151 or 313, without linking N = 61 to Fermat. Fermat's letters were not seen. This page says only that N = 61 appears in accounts of Fermat's 1657 challenges.</li>
+  <li><b>Place-value names.</b> The list above was not checked against a printed <i>Līlāvatī</i>. Lists differ between texts.</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-src">
+<h2 id="h-src">Sources</h2>
+<p class="note">Citations as given in the research note, §10. All were opened on 2026-12-18.</p>
+<ol class="src">
+  <li>Takao Hayashi, "Bījagaṇita of Bhāskara", <i>SCIAMVS</i> 10 (2009), 3–301. <a href="https://sciamvs.org/files/SCIAMVS_10_003-031_Hayashi.pdf">sciamvs.org/files/SCIAMVS_10_003-031_Hayashi.pdf</a> — Bījagaṇita 46cd–50ab (cakravāla), 41–45 (bhāvanā), example E29 and its prose solution for N = 61 and 67.</li>
+  <li>Satyanad Kichenassamy, "Further examples of apodictic discourse, I", <i>Gaṇita Bhāratī</i> 43(2) (2021). <a href="https://arxiv.org/pdf/2504.19548">arxiv.org/pdf/2504.19548</a> — Brāhmasphuṭasiddhānta 18.65–66 in IAST.</li>
+  <li>MacTutor, "Pell's equation". <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Pell/">mathshistory.st-andrews.ac.uk/HistTopics/Pell/</a> — Brahmagupta 628; Bhāskara II 1150; Fermat 1657 and N = 61.</li>
+  <li>Wikipedia, "Pell's equation". <a href="https://en.wikipedia.org/wiki/Pell%27s_equation">en.wikipedia.org/wiki/Pell's_equation</a> — February 1657 letters to Frénicle and Digby; Wallis and N = 151, 313.</li>
+  <li>M. Waldschmidt, "On the Brahmagupta–Fermat–Pell equation" (slides). <a href="https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/BrahmaguptaFermatPellEnVI.pdf">webusers.imj-prg.fr/~michel.waldschmidt/…/BrahmaguptaFermatPellEnVI.pdf</a> — Fermat to Brouncker, N = 61 and 109.</li>
+  <li>Wikipedia, "Jayadeva (mathematician)" and "Udayadivākara". <a href="https://en.wikipedia.org/wiki/Jayadeva_(mathematician)">en.wikipedia.org/wiki/Jayadeva_(mathematician)</a>, <a href="https://en.wikipedia.org/wiki/Udayadivākara">en.wikipedia.org/wiki/Udayadivākara</a> — Jayadeva c. 1000; Sundarī, epoch 1073; Shukla 1954.</li>
+</ol>
+</section>
+
+<footer>
+  <p>Prepared by Paramtatva (<a href="https://paramtatva.org">paramtatva.org</a>). Texts and readings: the Paramtatva research note "Sūtra Method v1" (draft, 2026-12-18).</p>
+  <p>The same method also runs as a Sassembly program (run shown above) and is explained in a short video: <a href="https://youtube.com/shorts/gEJbxAB-jFQ">youtube.com/shorts/gEJbxAB-jFQ</a>.</p>
+</footer>
+</main>
+
+<script>
+// BEGIN SOLVER
+// Exact cakravala solver, BigInt only. Mirrors the choice rule of the
+// Sassembly program cakravala-v2.t1 and its Python reference.
+var Cakravala = (function () {
+  function absB(v) { return v < 0n ? -v : v; }
+  function isqrt(n) {
+    if (n < 0n) throw new Error("negative");
+    if (n < 2n) return n;
+    var x = BigInt(Math.floor(Math.sqrt(Number(n))));
+    if (x === 0n) x = 1n;
+    for (;;) { var y = (x + n / x) / 2n; if (absB(y - x) <= 1n) { x = y; break; } x = y; }
+    while (x * x > n) x -= 1n;
+    while ((x + 1n) * (x + 1n) <= n) x += 1n;
+    return x;
+  }
+  function gcd(a, b) { a = absB(a); b = absB(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function mod(a, m) { var r = a % m; return r < 0n ? r + m : r; }
+  function modinv(b, m) {
+    var r0 = m, r1 = mod(b, m), s0 = 0n, s1 = 1n;
+    while (r1 !== 0n) { var q = r0 / r1; var t = r0 - q * r1; r0 = r1; r1 = t; t = s0 - q * s1; s0 = s1; s1 = t; }
+    if (r0 !== 1n) return null;
+    return mod(s0, m);
+  }
+  // Choose m >= 1 with (x + y*m) % |k| == 0 and |m*m - N| smallest; on a tie the smaller m.
+  function chooseM(x, y, k, N, s) {
+    var ak = absB(k), m0 = null;
+    if (ak === 1n) m0 = 0n;
+    else {
+      var inv = modinv(y, ak);
+      if (inv !== null) m0 = mod(-x * inv, ak);
+      else { for (var t = 0n; t < ak; t++) if ((x + y * t) % ak === 0n) { m0 = t; break; } }
+    }
+    if (m0 === null) throw new Error("no multiplier found");
+    var lo = s - mod(s - m0, ak);      // largest admissible m <= s
+    var hi = lo + ak;                   // smallest admissible m > s
+    if (lo < 1n) return hi;
+    return absB(lo * lo - N) <= absB(hi * hi - N) ? lo : hi;
+  }
+  function parseN(text) {
+    var t = String(text).replace(/[०-९]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); });
+    t = t.replace(/[\s,_]/g, "");
+    if (!/^[0-9]+$/.test(t)) return null;
+    return BigInt(t);
+  }
+  function solve(Nin, maxCycles) {
+    var N = BigInt(Nin);
+    maxCycles = maxCycles || 200000;
+    if (N < 2n) return { error: "small", N: N };
+    var s = isqrt(N);
+    if (s * s === N) return { error: "square", N: N };
+    var x = ((s + 1n) * (s + 1n) - N < N - s * s) ? s + 1n : s;
+    var y = 1n, k = x * x - N;
+    var steps = [{ kind: "start", x: x, y: y, k: k }];
+    var cycle = 0;
+    while (k !== 1n) {
+      if (k === -1n) {
+        var X = x * x + N * y * y, Y = 2n * x * y;
+        steps.push({ kind: "bhavana", x: x, y: y, k: k, X: X, Y: Y, K: 1n });
+        x = X; y = Y; k = 1n;
+        break;
+      }
+      var ak = absB(k);
+      var m = chooseM(x, y, k, N, s);
+      var numX = x * m + N * y, numY = x + y * m, numK = m * m - N;
+      if (numX % ak !== 0n || numY % ak !== 0n || numK % k !== 0n) throw new Error("division not exact");
+      cycle++;
+      var st = { kind: "cycle", cycle: cycle, x: x, y: y, k: k, m: m, numX: numX, numY: numY, numK: numK,
+                 X: numX / ak, Y: numY / ak, K: numK / k };
+      steps.push(st);
+      x = st.X; y = st.Y; k = st.K;
+      if (cycle > maxCycles) return { error: "toolong", N: N };
+    }
+    return { N: N, x: x, y: y, steps: steps, cycles: cycle, check: x * x - N * y * y };
+  }
+  // The same lines, in the same format, as the Sassembly program prints.
+  function runText(res) {
+    var L = ["प्रकृतिः " + res.N];
+    res.steps.forEach(function (st) {
+      if (st.kind === "start") L.push("आरम्भः ज्येष्ठः " + st.x + " ह्रस्वः " + st.y + " क्षेपः " + st.k);
+      else if (st.kind === "cycle") L.push("चक्रम् " + st.cycle + " ज्येष्ठः " + st.x + " ह्रस्वः " + st.y + " क्षेपः " + st.k + " गुणकः " + st.m);
+      else L.push("भावना ज्येष्ठः " + st.x + " ह्रस्वः " + st.y + " क्षेपः " + st.k);
+    });
+    L.push("फलम् ज्येष्ठः " + res.x + " ह्रस्वः " + res.y);
+    L.push("परीक्षा " + res.check);
+    return L.join("\n") + "\n";
+  }
+  // Exact fractions [num, den], den > 0.
+  function fr(n, d) { d = d === undefined ? 1n : d; if (d < 0n) { n = -n; d = -d; } var g = gcd(n, d) || 1n; return [n / g, d / g]; }
+  function fmul(a, b) { return fr(a[0] * b[0], a[1] * b[1]); }
+  function fadd(a, b) { return fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
+  function fint(n) { return fr(BigInt(n), 1n); }
+  // Composition (bhavana) of (y1, x1, k1) with (y2, x2, k2).
+  function compose(A, B, N) {
+    var n = fint(N);
+    return { y: fadd(fmul(A.y, B.x), fmul(B.y, A.x)),
+             x: fadd(fmul(A.x, B.x), fmul(n, fmul(A.y, B.y))),
+             k: fmul(A.k, B.k) };
+  }
+  function kOf(P, N) { return fadd(fmul(P.x, P.x), fmul(fint(-N), fmul(P.y, P.y))); }
+  // Bhaskara's route for N = 61 as in his prose solution (Hayashi 2009; research note 3.6).
+  function bhaskaraRoute61() {
+    var N = 61n, S = [];
+    var p0 = { y: fint(1), x: fint(8), k: fint(3) };
+    S.push({ id: 0, P: p0 });
+    var m = 7n;
+    var p1 = { y: fr(8n + 1n * m, 3n), x: fr(8n * m + N * 1n, 3n), k: fr(m * m - N, 3n) };
+    S.push({ id: 1, P: p1, m: m });
+    var p2 = { y: fmul(p1.y, fr(1n, 2n)), x: fmul(p1.x, fr(1n, 2n)), k: fmul(p1.k, fr(1n, 4n)) };
+    S.push({ id: 2, P: p2 });
+    var p3 = compose(p2, p2, N); S.push({ id: 3, P: p3 });
+    var p4 = compose(p2, p3, N); S.push({ id: 4, P: p4 });
+    var p5 = compose(p4, p4, N); S.push({ id: 5, P: p5 });
+    S.forEach(function (st) { var c = kOf(st.P, N); st.ok = (c[0] === st.P.k[0] && c[1] === st.P.k[1]); });
+    return S;
+  }
+  return { solve: solve, runText: runText, parseN: parseN, isqrt: isqrt, chooseM: chooseM,
+           bhaskaraRoute61: bhaskaraRoute61, compose: compose, kOf: kOf, fr: fr };
+})();
+if (typeof module !== "undefined") module.exports = Cakravala;
+// END SOLVER
+</script>
+
+<script>
+(function () {
+  var DEVA = "०१२३४५६७८९";
+  var PLACES = ["एक","दश","शत","सहस्र","अयुत","लक्ष","प्रयुत","कोटि","अर्बुद","अब्ज","खर्व","निखर्व","महापद्म","शङ्कु","जलधि","अन्त्य","मध्य","परार्ध"];
+  var state = { deva: true, res: null };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function digits(s) { s = String(s); return state.deva ? s.replace(/[0-9]/g, function (c) { return DEVA[+c]; }) : s; }
+  function num(v) { var s = String(v); if (s[0] === "-") s = "−" + s.slice(1); return digits(s); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function frac(f) { return f[1] === 1n ? num(f[0]) : num(f[0]) + "/" + num(f[1]); }
+  function indian(v) {
+    var s = String(v), neg = s[0] === "-"; if (neg) s = s.slice(1);
+    if (s.length > 3) {
+      var head = s.slice(0, -3), tail = s.slice(-3), parts = [];
+      while (head.length > 2) { parts.unshift(head.slice(-2)); head = head.slice(0, -2); }
+      if (head) parts.unshift(head);
+      s = parts.join(",") + "," + tail;
+    }
+    return (neg ? "−" : "") + digits(s);
+  }
+  var RULES = {
+    c1: "ह्रस्वज्येष्ठपदक्षेपान् भाज्यप्रक्षेपभाजकान् ।",
+    c2: "कृत्वा कल्प्यो गुणस्तत्र तथा प्रकृतितश्च्युते ।",
+    c3: "गुणवर्गे प्रकृत्योनेऽथवाल्पं शेषकं यथा ॥४७॥",
+    c4: "तत्तु क्षेपहृतं क्षेपो व्यस्तः प्रकृतितश्च्युते ।",
+    c5: "गुणलब्धिः पदं ह्रस्वं ततो ज्येष्ठमतोऽसकृत् ॥४८॥",
+    c6: "त्यक्त्वा पूर्वपदक्षेपांश्चक्रवालमिदं जगुः ।",
+    c7: "चतुर्द्व्येकयुतावेवमभिन्ने भवतः पदे ॥४९॥",
+    c8: "चतुर्द्विक्षेपमूलाभ्यां रूपक्षेपार्थभावना ।",
+    b2: "आद्यवधो गुणकगुणः सहान्त्यघातेन कृतमन्त्यम् ॥",
+    b3: "वज्रवधैक्यं प्रथमं प्रक्षेपः क्षेपवधतुल्यः ।",
+    b4: "प्रक्षेपशोधकहृते मूले प्रक्षेपके रूपे ॥"
+  };
+  var REF = { c1: "Bījagaṇita 46cd", c2: "Bījagaṇita 47", c3: "Bījagaṇita 47", c4: "Bījagaṇita 48", c5: "Bījagaṇita 48",
+              c6: "Bījagaṇita 49", c7: "Bījagaṇita 49", c8: "Bījagaṇita 50ab", b2: "Brāhmasphuṭasiddhānta 18.65–66",
+              b3: "Brāhmasphuṭasiddhānta 18.65–66", b4: "Brāhmasphuṭasiddhānta 18.65–66" };
+  function rule(ids, gloss) {
+    var h = '<div class="rule"><div class="ref">Rule: ' + esc(gloss) + '</div>';
+    ids.forEach(function (id) {
+      h += '<div><span class="sa" lang="sa">' + RULES[id] + '</span> <a class="ref" href="#' + id + '">' + REF[id] + '</a></div>';
+    });
+    return h + "</div>";
+  }
+  function kv(pairs) {
+    return '<dl class="kv">' + pairs.map(function (p) { return "<dt>" + p[0] + "</dt><dd>" + p[1] + "</dd>"; }).join("") + "</dl>";
+  }
+  function checkLine(x, y, k, N) {
+    var lhs = x * x - N * y * y;
+    var ok = lhs === k;
+    return '<div class="calc"><span class="sa" lang="sa">परीक्षा</span>: ' + num(x) + "² − " + num(N) + "·" + num(y) + "² = " +
+      num(x * x) + " − " + num(N * y * y) + " = " + num(lhs) + ' <span class="' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ equals क्षेपः" : "✗ does not match") + "</span></div>";
+  }
+
+  function renderPlain(res) {
+    var N = res.N, out = [], steps = res.steps, n = steps.length;
+    var LIMIT = 160, show = function (i) { return n <= LIMIT || i < 100 || i >= n - 40; }, skipped = false;
+    steps.forEach(function (st, i) {
+      if (!show(i)) { if (!skipped) { out.push('<p class="note">… ' + digits(n - 140) + " middle turns not drawn, to keep the page fast. The result below uses all turns.</p>"); skipped = true; } return; }
+      var h = '<article class="step">';
+      if (st.kind === "start") {
+        h += '<h3 lang="sa">आरम्भः <span class="why" lang="en">(start)</span></h3>';
+        h += kv([["ज्येष्ठः", num(st.x)], ["ह्रस्वः", num(st.y)], ["क्षेपः", num(st.k)]]);
+        h += '<div class="calc">√' + num(N) + " ≈ " + digits(Math.sqrt(Number(N)).toFixed(3)) + "; nearest whole number " + num(st.x) + ". क्षेपः = " + num(st.x) + "² − " + num(N) + " = " + num(st.k) + "</div>";
+        h += '<div class="rule"><div class="ref">Rule: the verse leaves the starting pair to the reader. Here: the nearest whole root, with ह्रस्वः 1. Bhāskara starts N = 61 the same way: 8² = 61·1² + 3.</div></div>';
+      } else if (st.kind === "cycle") {
+        var ak = st.k < 0n ? -st.k : st.k;
+        h += '<h3 lang="sa">चक्रम् ' + digits(st.cycle) + ' · गुणकः ' + num(st.m) + "</h3>";
+        h += kv([["ज्येष्ठः", num(st.x)], ["ह्रस्वः", num(st.y)], ["क्षेपः", num(st.k)]]);
+        h += '<div class="calc">गुणकः m = ' + num(st.m) + ": ज्येष्ठः + ह्रस्वः·m = " + num(st.x) + " + " + num(st.y) + "·" + num(st.m) + " = " + num(st.numY) +
+             ", divisible by |क्षेपः| = " + num(ak) + ". |m² − N| = |" + num(st.m * st.m) + " − " + num(N) + "| = " + num(st.numK < 0n ? -st.numK : st.numK) + ", the smallest for such m.</div>";
+        h += '<div class="calc">new क्षेपः = (m² − N)/क्षेपः = ' + num(st.numK) + "/" + num(st.k) + " = " + num(st.K) + "</div>";
+        h += '<div class="calc">new ह्रस्वः = (ज्येष्ठः + ह्रस्वः·m)/|क्षेपः| = ' + num(st.numY) + "/" + num(ak) + " = " + num(st.Y) + "</div>";
+        h += '<div class="calc">new ज्येष्ठः = (ज्येष्ठः·m + N·ह्रस्वः)/|क्षेपः| = (' + num(st.x * st.m) + " + " + num(N * st.y) + ")/" + num(ak) + " = " + num(st.X) + "</div>";
+        h += checkLine(st.X, st.Y, st.K, N);
+        h += rule(["c1", "c2", "c3"], "choose the गुणकः so the division is exact and m² is close to N");
+        h += rule(["c4"], "new क्षेपः = remainder (m² − N) divided by the old क्षेपः, sign as the verse says");
+        h += rule(["c5", "c6"], "the quotient is the new ह्रस्वः; from it the ज्येष्ठः; set aside the old values and repeat");
+        if (st.K === 1n) h += rule(["c7"], "whole-number roots for क्षेपः 1 are reached; stop");
+      } else {
+        h += '<h3 lang="sa">भावना <span class="why" lang="en">(composition with itself, because क्षेपः = −1)</span></h3>';
+        h += kv([["ज्येष्ठः", num(st.x)], ["ह्रस्वः", num(st.y)], ["क्षेपः", num(st.k)]]);
+        h += '<div class="calc">new ज्येष्ठः = ज्येष्ठः² + N·ह्रस्वः² = ' + num(st.x * st.x) + " + " + num(N * st.y * st.y) + " = " + num(st.X) + "</div>";
+        h += '<div class="calc">new ह्रस्वः = 2·ज्येष्ठः·ह्रस्वः = ' + num(st.Y) + "</div>";
+        h += '<div class="calc">new क्षेपः = (−1)·(−1) = ' + num(1) + "</div>";
+        h += checkLine(st.X, st.Y, st.K, N);
+        h += rule(["b2", "b3"], "Brahmagupta's composition: product of first roots times the multiplier (here the prakṛti), plus product of last roots; sum of cross products; product of additives");
+      }
+      out.push(h + "</article>");
+    });
+    $("plainSteps").innerHTML = out.join("");
+  }
+
+  function renderBh() {
+    var S = Cakravala.bhaskaraRoute61(), N = 61n, out = [];
+    var info = {
+      0: ["Start with ह्रस्वः 1: 8² = 61·1² + 3", '<div class="rule"><div class="ref">Rule: starting pair chosen by Bhāskara in his solution to E29 (<a href="#v-e29">verse</a>).</div></div>'],
+      1: ["One cakravāla turn with गुणकः 7: (49 − 61)/3 = −4", rule(["c2", "c3"], "choose the गुणकः") + rule(["c4", "c5"], "new क्षेपः and new ह्रस्वः")],
+      2: ["Divide both roots by 2; the क्षेपः is divided by 4", '<div class="rule"><div class="ref">Rule: Bījagaṇita verse 44, as Bhāskara cites it in his prose solution (Hayashi 2009). The text of verse 44 is not quoted in our research note, so it is not shown here.</div></div>'],
+      3: ["Compose step 2 with itself", rule(["c8"], "from roots for क्षेपः 4 or 2, composition gives roots for क्षेपः 1") + rule(["b2", "b3"], "Brahmagupta's composition")],
+      4: ["Compose step 2 with step 3", rule(["b2", "b3"], "Brahmagupta's composition")],
+      5: ["Compose step 4 with itself (tulyabhāvanā)", rule(["b2", "b3"], "Brahmagupta's composition")]
+    };
+    S.forEach(function (st) {
+      var P = st.P;
+      var h = '<article class="step"><h3>' + (st.id === 0 ? '<span lang="sa">आरम्भः</span>' : "Step " + digits(st.id)) + " — " + esc(info[st.id][0]).replace(/[0-9]/g, function (c) { return digits(c); }) + "</h3>";
+      h += kv([["ह्रस्वः", frac(P.y)], ["ज्येष्ठः", frac(P.x)], ["क्षेपः", frac(P.k)]]);
+      h += '<div class="calc"><span class="sa" lang="sa">परीक्षा</span>: (' + frac(P.x) + ")² − " + num(N) + "·(" + frac(P.y) + ")² = " + frac(Cakravala.kOf(P, N)) +
+           ' <span class="' + (st.ok ? "ok" : "bad") + '">' + (st.ok ? "✓ equals क्षेपः" : "✗") + "</span></div>";
+      h += info[st.id][1] + "</article>";
+      out.push(h);
+    });
+    $("bhSteps").innerHTML = out.join("");
+  }
+
+  function placeTable(v, label) {
+    var s = String(v);
+    if (s.length > PLACES.length) return '<p class="note">' + label + " has " + digits(s.length) + " digits, more than the eighteen names in the list; shown in digit grouping only.</p>";
+    var ds = s.split("").reverse(), head = "", body = "";
+    for (var i = ds.length - 1; i >= 0; i--) {
+      head += '<th scope="col">' + PLACES[i] + "</th>";
+      body += '<td class="' + (ds[i] === "0" ? "zero" : "") + '">' + digits(ds[i]) + "</td>";
+    }
+    return '<div class="scroll"><table class="places" aria-label="' + label + ' by place names"><thead><tr><th scope="row">place</th>' + head + '</tr></thead><tbody><tr><th scope="row">' + label + "</th>" + body + "</tr></tbody></table></div>";
+  }
+
+  function renderResult(res) {
+    var N = res.N, ok = res.check === 1n;
+    var h = '<h2 style="margin-top:0">Result for <span lang="sa" class="sa">प्रकृतिः</span> N = ' + num(N) + "</h2>";
+    h += '<p><span lang="sa" class="sa">फलम्</span> after ' + digits(res.cycles) + " turn" + (res.cycles === 1 ? "" : "s") +
+         (res.steps.some(function (s) { return s.kind === "bhavana"; }) ? " and one भावना" : "") + ".</p>";
+    h += kv([["ज्येष्ठः x", '<span class="big">' + num(res.x) + "</span>"], ["ह्रस्वः y", '<span class="big">' + num(res.y) + "</span>"],
+             ["x (Indian grouping)", indian(res.x)], ["y (Indian grouping)", indian(res.y)]]);
+    h += '<div class="calc"><span class="sa" lang="sa">परीक्षा</span>: x² − N·y² = ' + num(res.x * res.x) + " − " + num(N * res.y * res.y) + " = " + num(res.check) +
+         ' <span class="' + (ok ? "ok" : "bad") + '">' + (ok ? "✓" : "✗") + "</span></div>";
+    h += "<h3>Place names (stem forms; list from the <i>Līlāvatī</i>, see below)</h3>";
+    h += placeTable(res.x, "x") + placeTable(res.y, "y");
+    $("result").innerHTML = h;
+  }
+
+  function compute() {
+    var raw = $("nIn").value, N = Cakravala.parseN(raw);
+    $("msg").textContent = "";
+    if (N === null) { $("msg").textContent = "Please enter a whole number, in Devanagari (०–९) or Western (0–9) digits."; return; }
+    if (N > 10n ** 12n) { $("msg").textContent = "Please enter N up to 10¹² (one lakh crore). Larger N can need very many turns."; return; }
+    var res = Cakravala.solve(N);
+    if (res.error === "small") { $("msg").textContent = "N must be 2 or more."; return; }
+    if (res.error === "square") { $("msg").textContent = "N = " + N + " is a perfect square (वर्गः). Then x² − N·y² = 1 has no solution with y > 0."; return; }
+    if (res.error) { $("msg").textContent = "Too many turns for this page."; return; }
+    state.res = res;
+    render();
+  }
+  function render() {
+    var res = state.res; if (!res) return;
+    $("nShow").textContent = num(res.N);
+    renderResult(res); renderPlain(res); renderBh();
+    var cmp = $("runCmp");
+    var r61 = Cakravala.runText(Cakravala.solve(61n));
+    var same = r61 === $("sas-run").textContent;
+    cmp.innerHTML = same ? '<span class="ok">The solver on this page, run for N = 61, prints these same lines character for character.</span>'
+                         : '<span class="bad">The solver on this page does not reproduce this run exactly.</span>';
+  }
+  function setDeva(on) {
+    state.deva = on;
+    $("dDeva").setAttribute("aria-pressed", on ? "true" : "false");
+    $("dWest").setAttribute("aria-pressed", on ? "false" : "true");
+    render();
+  }
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); compute(); });
+  document.querySelectorAll(".quick button").forEach(function (b) {
+    b.addEventListener("click", function () { $("nIn").value = state.deva ? digits(b.dataset.n) : b.dataset.n; compute(); });
+    b.textContent = b.dataset.n;
+  });
+  $("dDeva").addEventListener("click", function () { setDeva(true); relabel(); });
+  $("dWest").addEventListener("click", function () { setDeva(false); relabel(); });
+  function relabel() { document.querySelectorAll(".quick button").forEach(function (b) { b.textContent = digits(b.dataset.n); }); }
+  var q = /[?&#]N=([^&]+)/.exec(location.search + location.hash);
+  if (q) $("nIn").value = decodeURIComponent(q[1]);
+  if (/[?&#]digits=western/.test(location.search + location.hash)) state.deva = false;
+  setDeva(state.deva); relabel(); compute();
+})();
+</script>
+</body>
+</html>
