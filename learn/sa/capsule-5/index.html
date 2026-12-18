@@ -47,7 +47,7 @@
 <h1 id="intro-h">पाठ्यक्रमः 5. स्वस्य क्रमलेखस्य मेघसेवके निर्माणं चालनं च</h1>
 <h3>किं ज्ञास्यसि</h3>
 <p>अस्य पाठ्यक्रमस्य अनन्तरं त्वं Linux-सेवके Sassembly स्थापयितुं शक्नोषि, परियोजनया प्रकाशितम् एव इदं सङ्कुलम् इति परीक्षितुं च शक्नोषि। पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्मातुं, चालयितुं, तस्य निर्गमाङ्कं पठितुं च शक्नोषि। नियतकाले क्रमलेखं चालयितुं, प्रत्येकस्य चालनस्य वृत्तलेखं (log) रक्षितुं, सङ्केतं git इत्यस्मिन् रक्षितुं च शक्नोषि। संकलकः स्वयं पुनर्निर्मितः तान् एव अष्टकान् ददाति इति दर्शयन्तीम् एकां परीक्षाम् अपि पुनः कर्तुं शक्नोषि।</p>
-<p>अस्मिन् पाठ्यक्रमे 8 तः 10 निमेषपर्यन्तं चलच्चित्रं पञ्च पाठाः च सन्ति।</p>
+<p>अस्मिन् पाठ्यक्रमे 8 तः 10 निमेषपर्यन्तं चलच्चित्रं पञ्च सोपानानि च सन्ति।</p>
 <h3>प्रदर्शनं कुत्र चलति</h3>
 <p>अस्य पाठ्यक्रमस्य प्रदर्शनं मेघसेवकं न प्रयुङ्क्ते। तत् लेखकस्य Mac-सङ्गणके Linux x86-64 धारके चलति। धारकः x86-64 संसाधकस्य कृते Ubuntu 24.04 अस्ति, सः मेघसेवकस्य स्थाने तिष्ठति। ते एव आदेशाः x86-64 संसाधके Ubuntu चालयति DigitalOcean droplet-सेवके AWS EC2 instance-सेवके वा अपि प्रयुज्यन्ते। अस्य पाठ्यक्रमस्य कृते कोऽपि मेघलेखा (cloud account) न रचिता।</p>
 <p>अस्मिन् पाठ्यक्रमे प्रत्येकः आदेशः तस्मिन् एव धारके चालितः। दर्शितानि निर्गमफलानि वास्तविकानि एव। सम्पूर्णाः वृत्तलेखाः <code>capsule-05/runs/</code> इत्यत्र सन्ति। आदेशाः <code>COMMANDS-v1.md</code> इत्यत्र सङ्गृहीताः।</p>
@@ -55,16 +55,16 @@
 <ul><li><code>.t1</code>-सञ्चिका Sassembly-क्रमलेखः भवति।</li><li><code>sassembly-build</code> तं प्रतिबिम्बे (image) परिवर्तयति। <code>sassembly-run</code> प्रतिबिम्बं चालयति।</li><li>प्रवेशोपक्रमः (entry routine) यां सङ्ख्यां ददाति, सा चालनस्य स्थितिः (status) भवति।</li></ul>
 <h3>निर्गमफलानां विषये द्वे टिप्पण्यौ</h3>
 <ul><li><code>sassembly-build</code> प्रगतेः द्वे पङ्क्ती मुद्रयति: प्रयुक्तः प्रवेशः, लिखितस्य प्रतिबिम्बस्य नाम परिमाणं च। अधः दत्तेषु निर्गमफलेषु ते न दर्शिते। ते वृत्तलेखेषु सन्ति।</li><li>यदा क्रमलेखः आदेशपङ्क्तितर्कान् (command-line arguments) न स्वीकरोति, तदा <code>sassembly-run</code> <code>args: not handed over</code> इत्यनेन आरभमाणां सूचनापङ्क्तिं मुद्रयति। सा सूचना एव, न दोषः। पाठ्यक्रमः 4 तां व्याख्याति। अधः सा पङ्क्तिः <code>args: not handed over …</code> इति ह्रस्वीकृता।</li></ul>
-<div class="check" id="not-as-written"><h3>यत् लिखितरूपेण न अचलत्, यत् च न परीक्षितम्</h3><p>अधः पाठाः वदन्ति, कुत्र अभिलिखितं चालनं परियोजनायाः लेखेभ्यः भिन्नम् अभवत्। संक्षेपेण:</p><ul><li>README-लेखस्य अवतारणपङ्क्तिः <code>gh</code> प्रयुङ्क्ते, यत् GitHub इत्यस्य आदेशपङ्क्ति-उपकरणम्। नूतने सेवके तत् GitHub-प्रवेशं याचते स्थगति च (पाठः 2)।</li><li>README <code>v1.2.1</code> इति चिह्नम् (tag) अवतारयति। प्रकाशनं तु <code>v1.2.1-1</code> इति चिह्नेन प्रकाशितम्। पाठः ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनात् विना प्रवेशेन अवतारयति (पाठः 2)।</li><li><code>docs/safety-and-verification.md</code> इति मार्गदर्शिकायां स्वपुनर्निर्माणादेशः v1.1.0 कृते लिखितः, तस्मिन् <code>YANTRA_STEPS</code> नास्ति। तेन विना चालनं 1,000,000 निर्देशानां पूर्वनिर्धारितसीमायां स्थगितम्, प्रतिबिम्बं च न अभवत्। पाठः <code>tools/fixpoint.sh</code> यत् मूल्यं प्रयुङ्क्ते, तत् योजयति (पाठः 5)।</li><li>README v1.2 Stage 1 प्रतिबिम्बस्य परिमाणं 1,146,370 अष्टकाः इति ददाति। परीक्षया पुनर्निर्मितस्य v1.2.1 प्रतिबिम्बस्य परिमाणं 1,161,026 अष्टकाः (पाठः 5)।</li><li>वास्तविकः मेघसेवकः न प्रयुक्तः। SSH <code>scp</code> च कस्मिंश्चित् सेवके न चालिते, cron-सेवा धारके हस्तेन आरब्धा, कालाः च Apple silicon Mac-सङ्गणके x86-64 अनुकरणे (emulation) मापिताः (पाठाः 1, 3, 4 च)।</li></ul></div>
+<div class="check" id="not-as-written"><h3>यत् लिखितरूपेण न अचलत्, यत् च न परीक्षितम्</h3><p>अधः सोपानानि वदन्ति, कुत्र अभिलिखितं चालनं परियोजनायाः लेखेभ्यः भिन्नम् अभवत्। संक्षेपेण:</p><ul><li>README-लेखस्य अवतारणपङ्क्तिः <code>gh</code> प्रयुङ्क्ते, यत् GitHub इत्यस्य आदेशपङ्क्ति-उपकरणम्। नूतने सेवके तत् GitHub-प्रवेशं याचते स्थगति च (सोपानम् 2)।</li><li>README <code>v1.2.1</code> इति चिह्नम् (tag) अवतारयति। प्रकाशनं तु <code>v1.2.1-1</code> इति चिह्नेन प्रकाशितम्। सोपानम् ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनात् विना प्रवेशेन अवतारयति (सोपानम् 2)।</li><li><code>docs/safety-and-verification.md</code> इति मार्गदर्शिकायां स्वपुनर्निर्माणादेशः v1.1.0 कृते लिखितः, तस्मिन् <code>YANTRA_STEPS</code> नास्ति। तेन विना चालनं 1,000,000 निर्देशानां पूर्वनिर्धारितसीमायां स्थगितम्, प्रतिबिम्बं च न अभवत्। सोपानम् <code>tools/fixpoint.sh</code> यत् मूल्यं प्रयुङ्क्ते, तत् योजयति (सोपानम् 5)।</li><li>README v1.2 Stage 1 प्रतिबिम्बस्य परिमाणं 1,146,370 अष्टकाः इति ददाति। परीक्षया पुनर्निर्मितस्य v1.2.1 प्रतिबिम्बस्य परिमाणं 1,161,026 अष्टकाः (सोपानम् 5)।</li><li>वास्तविकः मेघसेवकः न प्रयुक्तः। SSH <code>scp</code> च कस्मिंश्चित् सेवके न चालिते, cron-सेवा धारके हस्तेन आरब्धा, कालाः च Apple silicon Mac-सङ्गणके x86-64 अनुकरणे (emulation) मापिताः (सोपानानि 1, 3, 4 च)।</li></ul></div>
 <h3>अस्य पृष्ठस्य उपयोगविधिः</h3>
 <p>चलच्चित्रं पाठः च समानानि सोपानानि अनुसरतः। यदा चलच्चित्रं चलति, तदा पृष्ठं पाठ्यमानं सोपानं प्रति स्वयं गच्छति, सोपानपट्टिकायां तत् सोपानं चिह्नयति च। त्वं कदापि स्वयं पृष्ठम् उपरि अधः वा चालयितुं शक्नोषि; तदा पृष्ठं कतिचित् क्षणान् प्रतीक्ष्य पुनः चलच्चित्रम् अनुसरति। पृष्ठस्य स्वयंचलनं निवारयितुं "चलच्चित्रम् अनुसर" इति गुण्डं निष्क्रियं कुरु। सोपानपट्टिकायां किमपि सोपानं चिनु, तदा चलच्चित्रं तस्मात् सोपानात् चलिष्यति।</p>
 <p class="pnav"><a href="/learn/sa/capsule-4/part-2/">← पूर्वः: पाठ्यक्रमः 4, भागः 2</a> <a href="/learn/sa/">सर्वे पाठ्यक्रमाः</a> <a href="/learn/sa/capsule-6/">अग्रिमः: पाठ्यक्रमः 6, KoshaDB इत्यनेन दत्तांशरक्षणम्</a></p>
 </section>
 <section id="step-1" class="block step" aria-labelledby="step-1-h">
 <p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 1 (5 मध्ये)</p>
-<h2 id="step-1-h">पाठः 1. किम् आवश्यकम्: Linux x86-64 सेवकः SSH च</h2>
+<h2 id="step-1-h">सोपानम् 1. किम् आवश्यकम्: Linux x86-64 सेवकः SSH च</h2>
 <h3>लक्ष्यम्</h3>
-<p>अस्य पाठस्य अनन्तरं त्वं वक्तुं शक्नोषि — Sassembly कीदृशं सेवकम् अपेक्षते, तं कथं प्राप्नोषि, तस्य संसाधकप्रकारं कथं परीक्षसे इति।</p>
+<p>अस्य सोपानस्य अनन्तरं त्वं वक्तुं शक्नोषि — Sassembly कीदृशं सेवकम् अपेक्षते, तं कथं प्राप्नोषि, तस्य संसाधकप्रकारं कथं परीक्षसे इति।</p>
 <h3>सेवकः</h3>
 <p>Sassembly v1.2.1 प्रकाशने तिसृणां प्रणालीनां कृते सङ्कुलानि सन्ति: Linux x86-64, Apple silicon उपरि macOS, Intel उपरि macOS च। v1.2.1 मध्ये Windows-सङ्कुलं नास्ति, ARM-संसाधकानां कृते Linux-सङ्कुलम् अपि नास्ति।</p>
 <p>अतः अस्य पाठ्यक्रमस्य मेघसेवकः x86-64 संसाधके Linux चालयेत्। द्वौ प्रसिद्धौ प्रदातारौ स्तः: DigitalOcean AWS च।</p>
@@ -85,8 +85,8 @@ x86_64
 $ . /etc/os-release &amp;&amp; echo "$PRETTY_NAME"
 Ubuntu 24.04.5 LTS</code></pre>
 <p><code>x86_64</code> इति x86-64 संसाधकस्य कृते Linux-दत्तं नाम। यदि सेवकः <code>aarch64</code> मुद्रयति, तर्हि तस्मिन् ARM-संसाधकः अस्ति, v1.2.1 Linux-सङ्कुलं च तस्मिन् न चलिष्यति।</p>
-<h3>पाठैः प्रयुक्तानि उपकरणानि</h3>
-<p>पाठाः अवतारणाय <code>curl</code>, सङ्केतरक्षणाय <code>git</code>, नियतकाले क्रमलेखचालनाय <code>cron</code> च प्रयुञ्जते। रिक्ते Ubuntu 24.04 धारके एतेषु एकम् अपि नास्ति। सेवके तानि सङ्कुलप्रबन्धकेन स्थापय:</p>
+<h3>सोपानैः प्रयुक्तानि उपकरणानि</h3>
+<p>सोपानानि अवतारणाय <code>curl</code>, सङ्केतरक्षणाय <code>git</code>, नियतकाले क्रमलेखचालनाय <code>cron</code> च प्रयुञ्जते। रिक्ते Ubuntu 24.04 धारके एतेषु एकम् अपि नास्ति। सेवके तानि सङ्कुलप्रबन्धकेन स्थापय:</p>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>sudo apt-get update &amp;&amp; sudo apt-get install -y curl ca-certificates git cron</code></pre>
 <p>धारके उपयोक्ता <code>root</code> आसीत्, अतः आदेशः <code>sudo</code> विना अचलत्।</p>
 <div class="try"><h3>स्वयं कुरु</h3>
@@ -95,15 +95,15 @@ Ubuntu 24.04.5 LTS</code></pre>
 <div class="check"><h3>परीक्षाप्रश्नः</h3>
 <p>ARM-संसाधकयुक्तः सेवकः अस्मै पाठ्यक्रमाय किमर्थं न उपयुज्यते?</p>
 <details><summary>उत्तरं दर्शय</summary><p>v1.2.1 प्रकाशने ARM-संसाधकानां कृते Linux-सङ्कुलं नास्ति। Linux-सङ्कुलं केवलं x86-64 कृते अस्ति।</p></details></div>
-<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 1"><h3>स्वयं परीक्षस्व</h3><p>सेवकं स्रोतांसि च स्वयं परीक्षस्व।</p><ul><li><b>तव सेवकः।</b> <code>uname -m</code> चालय। तत् <code>x86_64</code> मुद्रयेत्। यदि <code>aarch64</code> मुद्रयति, तर्हि v1.2.1 Linux-सङ्कुलं तस्मिन् न चलिष्यति।</li><li><b>सङ्कुलानि।</b> commit 099426e इत्यस्मिन् Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27-L32" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तयः 27 तः 32</a>, v1.2.1 सङ्कुलानि सूचयति, Windows-निर्माणं Linux aarch64 सङ्कुलं च नास्ति इति वदति।</li><li><b>प्रदातॄणां पृष्ठानि।</b> DigitalOcean: <a href="https://docs.digitalocean.com/products/droplets/how-to/create/" target="_blank" rel="noopener">Create a Droplet</a>, <a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-ssh/" target="_blank" rel="noopener">Connect with SSH</a> च। AWS: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" target="_blank" rel="noopener">Get started with Amazon EC2</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html" target="_blank" rel="noopener">General connection prerequisites</a> च (उपयोक्तृनाम <code>ubuntu</code>, <code>chmod 400</code>)।</li></ul></aside>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: सोपानम् 1"><h3>स्वयं परीक्षस्व</h3><p>सेवकं स्रोतांसि च स्वयं परीक्षस्व।</p><ul><li><b>तव सेवकः।</b> <code>uname -m</code> चालय। तत् <code>x86_64</code> मुद्रयेत्। यदि <code>aarch64</code> मुद्रयति, तर्हि v1.2.1 Linux-सङ्कुलं तस्मिन् न चलिष्यति।</li><li><b>सङ्कुलानि।</b> commit 099426e इत्यस्मिन् Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27-L32" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तयः 27 तः 32</a>, v1.2.1 सङ्कुलानि सूचयति, Windows-निर्माणं Linux aarch64 सङ्कुलं च नास्ति इति वदति।</li><li><b>प्रदातॄणां पृष्ठानि।</b> DigitalOcean: <a href="https://docs.digitalocean.com/products/droplets/how-to/create/" target="_blank" rel="noopener">Create a Droplet</a>, <a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-ssh/" target="_blank" rel="noopener">Connect with SSH</a> च। AWS: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html" target="_blank" rel="noopener">Get started with Amazon EC2</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connection-prereqs-general.html" target="_blank" rel="noopener">General connection prerequisites</a> च (उपयोक्तृनाम <code>ubuntu</code>, <code>chmod 400</code>)।</li></ul></aside>
 <h3>अग्रिमम्</h3>
-<p>पाठः 2 सङ्कुलम् अवतारयति, तत् प्रकाशिता एव सञ्चिका इति च परीक्षते।</p>
+<p>सोपानम् 2 सङ्कुलम् अवतारयति, तत् प्रकाशिता एव सञ्चिका इति च परीक्षते।</p>
 </section>
 <section id="step-2" class="block step" aria-labelledby="step-2-h">
 <p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 2 (5 मध्ये)</p>
-<h2 id="step-2-h">पाठः 2. सङ्कुलं स्थापय, तस्य SHA-256 च परीक्षस्व</h2>
+<h2 id="step-2-h">सोपानम् 2. सङ्कुलं स्थापय, तस्य SHA-256 च परीक्षस्व</h2>
 <h3>लक्ष्यम्</h3>
-<p>अस्य पाठस्य अनन्तरं त्वं Sassembly v1.2.1 Linux-सङ्कुलम् अवतारयितुं, प्रकाशितपरीक्षणाङ्केन सह परीक्षितुं, उद्घाटयितुं (unpack), तस्य उदाहरणं चालयितुं च शक्नोषि।</p>
+<p>अस्य सोपानस्य अनन्तरं त्वं Sassembly v1.2.1 Linux-सङ्कुलम् अवतारयितुं, प्रकाशितपरीक्षणाङ्केन सह परीक्षितुं, उद्घाटयितुं (unpack), तस्य उदाहरणं चालयितुं च शक्नोषि।</p>
 <h3>परीक्षणाङ्कः (checksum) किम्</h3>
 <p>SHA-256 परीक्षणाङ्कः सञ्चिकायाः प्रत्येकस्मात् अष्टकात् गणिता 64-अक्षरात्मिका सङ्ख्या। यदि सञ्चिकायाः एकः अपि अष्टकः परिवर्तते, तर्हि परीक्षणाङ्कः परिवर्तते। परियोजना प्रत्येकस्य सङ्कुलस्य परीक्षणाङ्कं <code>SHA256SUMS-v1.2.1</code> इति नाम्न्यां सञ्चिकायां प्रकाशयति। त्वं अवतारितायाः सञ्चिकायाः परीक्षणाङ्कं गणयित्वा द्वौ तुलयसि। यदि तौ समानौ, तर्हि तव समीपे प्रकाशिता एव सञ्चिका अस्ति।</p>
 <p>Linux-सङ्कुलस्य स एव परीक्षणाङ्कः परियोजनायाः Getting started मार्गदर्शिकायाम् अपि दृश्यते: <code>d427aec1…239194a</code>। अतः त्वं द्वाभ्यां स्थानाभ्यां सह तुलयितुं शक्नोषि।</p>
@@ -117,7 +117,7 @@ bin/sassembly-build -o n.elf example/namaste.t1 &amp;&amp; bin/sassembly-run n.e
 <p>अस्मिन् पृष्ठे <code>$T</code> Linux x86-64 सङ्कुलस्य सञ्चिकानाम (<code>.tar.gz</code>) सूचयति, <code>$PKG</code> च सा यस्यां निर्देशिकायाम् उद्घाट्यते, ताम्। उभे पूर्णनाम्नी <code>v1.2.1-1</code> प्रकाशनपृष्ठे स्तः।</p>
 <p>नूतने सेवके द्वितीया पङ्क्तिः द्वाभ्यां कारणाभ्यां न अचलत्:</p>
 <ol><li><code>gh</code> इति GitHub इत्यस्य आदेशपङ्क्ति-उपकरणम्। तत् प्रथमं GitHub-प्रवेशं याचते। धारके तत् <code>To get started with GitHub CLI, please run:  gh auth login</code> इति मुद्रयित्वा स्थगितम्।</li><li>प्रकाशनं <code>v1.2.1-1</code> इति चिह्नेन (tag) प्रकाशितम्, न तु <code>v1.2.1</code> इति। README तत् <code>releases/tag/v1.2.1-1</code> इति रूपेण सम्बध्नाति (README पङ्क्तिः 37)। GitHub इत्यस्य सार्वजनिकप्रकाशनसूच्यां <code>v1.2.1</code> इति चिह्नेन युक्तं प्रकाशनं नास्ति।</li></ol>
-<p>अतः पाठः ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनपृष्ठात् अवतारयति। GitHub-प्रवेशः न आवश्यकः। README-लेखस्य अन्याः पङ्क्तयः यथालिखितम् एव प्रयुक्ताः।</p>
+<p>अतः सोपानम् ते एव द्वे सञ्चिके <code>curl</code> इत्यनेन <code>v1.2.1-1</code> प्रकाशनपृष्ठात् अवतारयति। GitHub-प्रवेशः न आवश्यकः। README-लेखस्य अन्याः पङ्क्तयः यथालिखितम् एव प्रयुक्ताः।</p>
 <h3>साधितम् उदाहरणम्: अवतारय, परीक्षस्व, उद्घाटय, चालय</h3>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>$ V=v1.2.1; T=…-$V-x86_64-linux.tar.gz
 $ curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/$T
@@ -152,23 +152,23 @@ grep " $T\$" wrong-sums | sha256sum -c -</code></pre>
 <details><summary>उत्तरं दर्शय</summary><p>सञ्चिकानाम, ततः <code>FAILED</code>, ततः <code>sha256sum: WARNING: 1 computed checksum did NOT match</code>; निर्गमाङ्कः 1 (चालनवृत्तलेखः <code>runs/run-07-tryit-v1.log</code>)। या सञ्चिका इमां परीक्षां न उत्तरति, तां मा प्रयुङ्क्ष्व।</p></details></div>
 <div class="check"><h3>परीक्षाप्रश्नः</h3>
 <p>सञ्चिकानाम्नः अनन्तरं <code>OK</code> त्वां किं वदति, किं च न वदति?</p>
-<details><summary>उत्तरं दर्शय</summary><p>तत् वदति यत् अवतारितायाः सञ्चिकायाः SHA-256 <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् स्थितया पङ्क्त्या समानम्, अतः मार्गे कोऽपि अष्टकः न परिवर्तितः। क्रमलेखः किं करोति इति तत् न वदति। पाठः 5 संकलकस्य एव एकां परीक्षां दर्शयति।</p></details></div>
-<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 2"><h3>स्वयं परीक्षस्व</h3><p>परीक्षणाङ्कं प्रकाशितसञ्चिकाभिः सह तुलय।</p><ul><li><b>प्रकाशनपृष्ठम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशनम्</a> उद्घाटय। तत् त्रीणि सङ्कुलानि, <code>sassembly-v1.2.1-stage1.elf</code>, <code>SHA256SUMS-v1.2.1</code> च सूचयति।</li><li><b>प्रकाशितं मूल्यम्।</b> <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् Linux x86-64 सङ्कुलस्य पङ्क्तौ <code>d427aec117b4ae7a41bc3837e92c079669d3f8cc4b515eccd6466d073239194a</code> इति मूल्यम् अस्ति। Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तिः 27</a>, तदेव मूल्यं ददाति।</li><li><b>तव यन्त्रे।</b> <code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code> सञ्चिकानाम <code>OK</code> च मुद्रयेत्। Mac-सङ्गणके <code>shasum -a 256 -c -</code> प्रयुङ्क्ष्व (<a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L42" target="_blank" rel="noopener">README पङ्क्तिः 42</a>)। README-लेखस्य पञ्च स्थापनपङ्क्तयः <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L40-L44" target="_blank" rel="noopener">README पङ्क्तयः 40 तः 44</a> इत्यत्र सन्ति।</li></ul></aside>
+<details><summary>उत्तरं दर्शय</summary><p>तत् वदति यत् अवतारितायाः सञ्चिकायाः SHA-256 <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् स्थितया पङ्क्त्या समानम्, अतः मार्गे कोऽपि अष्टकः न परिवर्तितः। क्रमलेखः किं करोति इति तत् न वदति। सोपानम् 5 संकलकस्य एव एकां परीक्षां दर्शयति।</p></details></div>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: सोपानम् 2"><h3>स्वयं परीक्षस्व</h3><p>परीक्षणाङ्कं प्रकाशितसञ्चिकाभिः सह तुलय।</p><ul><li><b>प्रकाशनपृष्ठम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशनम्</a> उद्घाटय। तत् त्रीणि सङ्कुलानि, <code>sassembly-v1.2.1-stage1.elf</code>, <code>SHA256SUMS-v1.2.1</code> च सूचयति।</li><li><b>प्रकाशितं मूल्यम्।</b> <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् Linux x86-64 सङ्कुलस्य पङ्क्तौ <code>d427aec117b4ae7a41bc3837e92c079669d3f8cc4b515eccd6466d073239194a</code> इति मूल्यम् अस्ति। Getting started मार्गदर्शिका, <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L27" target="_blank" rel="noopener"><code>docs/getting-started.md</code> पङ्क्तिः 27</a>, तदेव मूल्यं ददाति।</li><li><b>तव यन्त्रे।</b> <code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code> सञ्चिकानाम <code>OK</code> च मुद्रयेत्। Mac-सङ्गणके <code>shasum -a 256 -c -</code> प्रयुङ्क्ष्व (<a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L42" target="_blank" rel="noopener">README पङ्क्तिः 42</a>)। README-लेखस्य पञ्च स्थापनपङ्क्तयः <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L40-L44" target="_blank" rel="noopener">README पङ्क्तयः 40 तः 44</a> इत्यत्र सन्ति।</li></ul></aside>
 <h3>अग्रिमम्</h3>
-<p>पाठः 3 सेवके पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालयति।</p>
+<p>सोपानम् 3 सेवके पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालयति।</p>
 </section>
 <section id="step-3" class="block step" aria-labelledby="step-3-h">
 <p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 3 (5 मध्ये)</p>
-<h2 id="step-3-h">पाठः 3. पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय</h2>
+<h2 id="step-3-h">सोपानम् 3. पाठ्यक्रमः 4 इत्यस्मात् एकं क्रमलेखं निर्माय चालय</h2>
 <h3>लक्ष्यम्</h3>
-<p>अस्य पाठस्य अनन्तरं त्वं सेवके <code>.t1</code> क्रमलेखं निर्मातुं, चालयितुं, तस्य निर्गमाङ्कं पठितुं च शक्नोषि।</p>
+<p>अस्य सोपानस्य अनन्तरं त्वं सेवके <code>.t1</code> क्रमलेखं निर्मातुं, चालयितुं, तस्य निर्गमाङ्कं पठितुं च शक्नोषि।</p>
 <h3>आदेशान् PATH इत्यस्मिन् योजय</h3>
 <p>द्वौ आदेशौ सङ्कुलस्य <code>bin/</code> निर्देशिकायां स्तः। तां निर्देशिकां PATH इत्यस्मिन् योजय, येन कस्याम् अपि निर्देशिकायां आदेशनामानि टङ्कयितुं शक्नुयाः:</p>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>export PATH="$PKG/bin:$PATH"</code></pre>
 <p>अत्र <code>$PKG</code> सङ्कुलनिर्देशिकायाः पूर्णमार्गं सूचयति: <code>$HOME/</code> ततः निर्देशिकानाम। मार्गं पूर्णतया लिख, अथवा प्रथमं <code>PKG</code> तस्मिन् मार्गे नियोजय।</p>
 <p>प्रत्येकस्मिन् नूतने प्रवेशे इदं रक्षितुं, ताम् एव पङ्क्तिं <code>~/.bashrc</code> सञ्चिकायां योजय।</p>
 <h3>क्रमलेखः</h3>
-<p>क्रमलेखः पाठ्यक्रमः 4, पाठः 1 इत्यस्मात् <code>p1-01-first.t1</code> अस्ति। सः <span class="deva" lang="sa">नमः</span> इति पदं पाठ्यरूपेण रक्षति, आवर्तने एकैकम् अष्टकं मुद्रयति, नूतनपङ्क्तिं मुद्रयति, 0 च ददाति। कार्याय एकां निर्देशिकां रचय, सञ्चिकां च तस्यां <code>first.t1</code> इति नाम्ना प्रतिलिख।</p>
+<p>क्रमलेखः पाठ्यक्रमः 4, सोपानम् 1 इत्यस्मात् <code>p1-01-first.t1</code> अस्ति। सः <span class="deva" lang="sa">नमः</span> इति पदं पाठ्यरूपेण रक्षति, आवर्तने एकैकम् अष्टकं मुद्रयति, नूतनपङ्क्तिं मुद्रयति, 0 च ददाति। कार्याय एकां निर्देशिकां रचय, सञ्चिकां च तस्यां <code>first.t1</code> इति नाम्ना प्रतिलिख।</p>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code><span class="deva" lang="sa">मण्डलम् प्रथमम् ॥</span>
 <span class="deva" lang="sa">आयातः अष्टक ।</span>
 
@@ -211,15 +211,15 @@ exit code: 1</code></pre>
 <div class="check"><h3>परीक्षाप्रश्नः</h3>
 <p>एकं चालनं <code>status: Some(3)</code> मुद्रयति। <code>sassembly-run</code> कं निर्गमाङ्कं ददाति?</p>
 <details><summary>उत्तरं दर्शय</summary><p>1. 0 इत्यस्मात् अन्या प्रत्येका स्थितिः निर्गमाङ्कं 1 ददाति।</p></details></div>
-<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 3"><h3>स्वयं परीक्षस्व</h3><p>निर्गमाङ्कनियमं स्वयं परीक्षस्व।</p><ul><li><b>नियमः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L68" target="_blank" rel="noopener">Getting started, पङ्क्तिः 68</a>: <code>bin/sassembly-run</code> halt-स्थितिः 0 चेत् 0 इत्यनेन निर्गच्छति, अन्यथा 1 इत्यनेन। "सा सूचना, न तु उपकरणस्य विफलता।"</li><li><b>चालय।</b> <a href="/learn/sa/capsule-4/">पाठ्यक्रमः 4</a> इत्यस्मात् <code>p1-02-status.t1</code> निर्माय <code>sassembly-run status.elf; echo "exit code: $?"</code> चालय। halt-पङ्क्तिः <code>Some(7)</code> दर्शयति, अन्तिमा पङ्क्तिः च <code>exit code: 1</code>।</li><li><b>प्रतिबिम्बस्य परिमाणम्।</b> <code>ls -l first.elf</code> <code>first.t1</code> कृते 585 अष्टकान् दर्शयति।</li></ul></aside>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: सोपानम् 3"><h3>स्वयं परीक्षस्व</h3><p>निर्गमाङ्कनियमं स्वयं परीक्षस्व।</p><ul><li><b>नियमः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/getting-started.md#L68" target="_blank" rel="noopener">Getting started, पङ्क्तिः 68</a>: <code>bin/sassembly-run</code> halt-स्थितिः 0 चेत् 0 इत्यनेन निर्गच्छति, अन्यथा 1 इत्यनेन। "सा सूचना, न तु उपकरणस्य विफलता।"</li><li><b>चालय।</b> <a href="/learn/sa/capsule-4/">पाठ्यक्रमः 4</a> इत्यस्मात् <code>p1-02-status.t1</code> निर्माय <code>sassembly-run status.elf; echo "exit code: $?"</code> चालय। halt-पङ्क्तिः <code>Some(7)</code> दर्शयति, अन्तिमा पङ्क्तिः च <code>exit code: 1</code>।</li><li><b>प्रतिबिम्बस्य परिमाणम्।</b> <code>ls -l first.elf</code> <code>first.t1</code> कृते 585 अष्टकान् दर्शयति।</li></ul></aside>
 <h3>अग्रिमम्</h3>
-<p>पाठः 4 क्रमलेखं नियतकाले चालयति, सङ्केतं च git इत्यस्मिन् रक्षति।</p>
+<p>सोपानम् 4 क्रमलेखं नियतकाले चालयति, सङ्केतं च git इत्यस्मिन् रक्षति।</p>
 </section>
 <section id="step-4" class="block step" aria-labelledby="step-4-h">
 <p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 4 (5 मध्ये)</p>
-<h2 id="step-4-h">पाठः 4. cron इत्यनेन नियतकाले चालय, वृत्तलेखान् रक्ष, सङ्केतं git इत्यस्मिन् रक्ष</h2>
+<h2 id="step-4-h">सोपानम् 4. cron इत्यनेन नियतकाले चालय, वृत्तलेखान् रक्ष, सङ्केतं git इत्यस्मिन् रक्ष</h2>
 <h3>लक्ष्यम्</h3>
-<p>अस्य पाठस्य अनन्तरं त्वं cron इत्यनेन निश्चितकालेषु क्रमलेखं चालयितुं, प्रत्येकस्य चालनस्य वृत्तलेखं रक्षितुं, स्रोतसङ्केतं git-सङ्ग्रहे (repository) रक्षितुं च शक्नोषि।</p>
+<p>अस्य सोपानस्य अनन्तरं त्वं cron इत्यनेन निश्चितकालेषु क्रमलेखं चालयितुं, प्रत्येकस्य चालनस्य वृत्तलेखं रक्षितुं, स्रोतसङ्केतं git-सङ्ग्रहे (repository) रक्षितुं च शक्नोषि।</p>
 <h3>एकस्मै चालनाय लघुः लिपिः (script)</h3>
 <p>cron आदेशपटलं विना आदेशान् चालयति, तव प्रवेशविन्यासान् (यथा <code>~/.bashrc</code>) च न पठति। तस्य PATH सङ्कुलस्य <code>bin/</code> निर्देशिकां न अन्तर्भावयति। धारके cron-कार्यं केवलं प्रणालीनिर्देशिकाः अपश्यत्: <code>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin</code>। अतः कार्यं लघुलिपिरूपेण लिखितम्, या पूर्णमार्गान् प्रयुङ्क्ते, सर्वं च वृत्तलेखसञ्चिकायां लिखति। तां <code>~/namaste-job/run-job.sh</code> इति रक्ष:</p>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>#!/bin/sh
@@ -275,15 +275,15 @@ $ git status --short --ignored
 <div class="check"><h3>परीक्षाप्रश्नः</h3>
 <p><code>run-job.sh</code> <code>sassembly-run</code> किमर्थं पूर्णमार्गेण आह्वयति?</p>
 <details><summary>उत्तरं दर्शय</summary><p>cron कार्याय यं PATH ददाति, सः सङ्कुलस्य <code>bin/</code> निर्देशिकां न अन्तर्भावयति।</p></details></div>
-<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 4"><h3>स्वयं परीक्षस्व</h3><p>कालनियोजनं सङ्ग्रहं च स्वयं परीक्षस्व।</p><ul><li><b>crontab-क्षेत्राणि।</b> <a href="https://manpages.ubuntu.com/manpages/noble/man5/crontab.5.html" target="_blank" rel="noopener">Ubuntu 24.04 कृते crontab(5) manual-पृष्ठम्</a> पञ्च कालक्षेत्राणि <code>*/N</code> इति सोपानरूपं च सूचयति।</li><li><b>तव वृत्तलेखः।</b> पङ्क्तियोजनात् द्वयोः निमेषयोः अनन्तरं <code>cat logs/run.log</code> प्रतिनिमेषम् एकां प्रविष्टिं दर्शयति — प्रत्येकां निमेषारम्भात् एकं क्षणम् अनन्तरम्, प्रत्येकां <code>exit code: 0</code> इत्यनेन समाप्ताम्।</li><li><b>तव सङ्ग्रहः।</b> <code>git status --short --ignored</code> <code>first.elf</code>, <code>status.elf</code>, <code>logs/</code> च <code>!!</code> इत्यनेन चिह्नयति।</li></ul></aside>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: सोपानम् 4"><h3>स्वयं परीक्षस्व</h3><p>कालनियोजनं सङ्ग्रहं च स्वयं परीक्षस्व।</p><ul><li><b>crontab-क्षेत्राणि।</b> <a href="https://manpages.ubuntu.com/manpages/noble/man5/crontab.5.html" target="_blank" rel="noopener">Ubuntu 24.04 कृते crontab(5) manual-पृष्ठम्</a> पञ्च कालक्षेत्राणि <code>*/N</code> इति सोपानरूपं च सूचयति।</li><li><b>तव वृत्तलेखः।</b> पङ्क्तियोजनात् द्वयोः निमेषयोः अनन्तरं <code>cat logs/run.log</code> प्रतिनिमेषम् एकां प्रविष्टिं दर्शयति — प्रत्येकां निमेषारम्भात् एकं क्षणम् अनन्तरम्, प्रत्येकां <code>exit code: 0</code> इत्यनेन समाप्ताम्।</li><li><b>तव सङ्ग्रहः।</b> <code>git status --short --ignored</code> <code>first.elf</code>, <code>status.elf</code>, <code>logs/</code> च <code>!!</code> इत्यनेन चिह्नयति।</li></ul></aside>
 <h3>अग्रिमम्</h3>
-<p>पाठः 5 संकलके एव चालयितुं शक्याम् एकां परीक्षां दर्शयति।</p>
+<p>सोपानम् 5 संकलके एव चालयितुं शक्याम् एकां परीक्षां दर्शयति।</p>
 </section>
 <section id="step-5" class="block step" aria-labelledby="step-5-h">
 <p class="eyebrow">पाठ्यक्रमः 5 · सोपानम् 5 (5 मध्ये)</p>
-<h2 id="step-5-h">पाठः 5. निर्माणे किमर्थं विश्वसितुं शक्नोषि</h2>
+<h2 id="step-5-h">सोपानम् 5. निर्माणे किमर्थं विश्वसितुं शक्नोषि</h2>
 <h3>लक्ष्यम्</h3>
-<p>अस्य पाठस्य अनन्तरं त्वं संकलकस्य स्वपुनर्निर्माणपरीक्षा किं दर्शयति इति वक्तुं, तां स्वसेवके चालयितुं च शक्नोषि।</p>
+<p>अस्य सोपानस्य अनन्तरं त्वं संकलकस्य स्वपुनर्निर्माणपरीक्षा किं दर्शयति इति वक्तुं, तां स्वसेवके चालयितुं च शक्नोषि।</p>
 <h3>संकलकः स्वयं पुनर्निर्माति</h3>
 <p>Sassembly-संकलकः Sassembly-भाषायां लिखितः। यः संकलकः स्वभाषायां लिखितः, सः स्वस्य स्रोतसङ्केतं संकलयितुं शक्नोति। तथा कृते सः पुनः स्वयम् एव उत्पादयेत्: न तु समानरीत्या कार्यं कुर्वन्तं क्रमलेखम्, अपि तु तान् एव अष्टकान्। README इदं fixpoint इति वदति (README पङ्क्तयः 85 तः 91)।</p>
 <ul><li>Stage 1 इति संकलकस्य स्वस्रोतांसि, संकलितानि।</li><li>Stage 2 इति Stage 1 तानि एव स्रोतांसि पुनः संकलयत्।</li><li>Stage 2 Stage 1 इत्यनेन अष्टकशः समानं भवेत्।</li></ul>
@@ -291,7 +291,7 @@ $ git status --short --ignored
 <h3>तव कृते किमर्थं महत्त्वपूर्णम्</h3>
 <p>यदि तव सङ्कुलस्य संकलकः प्रकाशितस्रोतसङ्केतात् प्रकाशितं संकलकप्रतिबिम्बम् अष्टकशः पुनर्निर्माति, तर्हि त्वं यं संकलकं चालयसि सः स्वस्रोतेन सह सङ्गच्छते। वर्णने विश्वासः न आवश्यकः। त्वं परीक्षां स्वयं चालयितुं शक्नोषि।</p>
 <h3>साधितम् उदाहरणम्: सेवके परीक्षा</h3>
-<p>आदेशाः परियोजनायाः <code>docs/safety-and-verification.md</code> मार्गदर्शिकायाः विधिम् (पङ्क्तयः 76 तः 87) अनुसरन्ति, v1.2.1 सञ्चिकानामभिः सह। पाठः 2 इत्यस्य अनन्तरं तान् स्वगृहनिर्देशिकायां (home folder) चालय।</p>
+<p>आदेशाः परियोजनायाः <code>docs/safety-and-verification.md</code> मार्गदर्शिकायाः विधिम् (पङ्क्तयः 76 तः 87) अनुसरन्ति, v1.2.1 सञ्चिकानामभिः सह। सोपानम् 2 इत्यस्य अनन्तरं तान् स्वगृहनिर्देशिकायां (home folder) चालय।</p>
 <pre style="background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:15px;line-height:1.7;padding:10px 14px;border-radius:var(--r);margin:0 0 12px;overflow-x:auto"><code>curl -fsSLO https://github.com/paramtatv/sassembly/releases/download/v1.2.1-1/sassembly-v1.2.1-stage1.elf
 grep " sassembly-v1.2.1-stage1.elf\$" SHA256SUMS-v1.2.1 | sha256sum -c -
 git clone -q https://github.com/paramtatv/sassembly &amp;&amp; cd sassembly &amp;&amp; git checkout -q 099426e
@@ -327,7 +327,7 @@ FIXPOINT HOLDS</code></pre>
 <div class="check"><h3>आत्मपरीक्षणम्</h3>
 <ol><li>यस्मिन् सेवके Linux-सङ्कुलं चलितुं शक्नोति, तस्मिन् <code>uname -m</code> किं मुद्रयति?</li><li>कः आदेशः अवतारितं सङ्कुलं प्रकाशितपरीक्षणाङ्केन सह परीक्षते?</li><li>कश्चित् क्रमलेखः स्थितिं 0 ददाति। <code>sassembly-run</code> इत्यस्य निर्गमाङ्कः कः?</li><li>crontab इत्यस्मिन् <code>*/5 * * * *</code> इत्यस्य कः अर्थः?</li><li><code>*.elf</code> <code>logs/</code> च <code>.gitignore</code> इत्यस्मिन् किमर्थं स्तः?</li><li>परीक्षया पुनर्निर्मितस्य v1.2.1 संकलकप्रतिबिम्बस्य परिमाणं कति अष्टकाः?</li></ol>
 <details><summary>उत्तराणि दर्शय</summary><ol><li><code>x86_64</code>.</li><li><code>grep " $T\$" SHA256SUMS-$V | sha256sum -c -</code>.</li><li>0.</li><li>प्रति पञ्च निमेषान्।</li><li>ते स्रोतात् चालनेभ्यः च निर्मीयन्ते। केवलं स्रोतः रक्ष्यते।</li><li>1,161,026.</li></ol></details></div>
-<aside class="verify" aria-label="स्वयं परीक्षस्व: पाठः 5"><h3>स्वयं परीक्षस्व</h3><p>स्वपुनर्निर्माणं स्वयं परीक्षस्व।</p><ul><li><b>प्रकाशितं प्रतिबिम्बम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशने</a> <code>sassembly-v1.2.1-stage1.elf</code> अस्ति। <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् तस्य पङ्क्तिः <code>269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1</code>, यत् मूल्यं पुनर्निर्मितस्य <code>s2.elf</code> आसीत्।</li><li><b>fixpoint इति।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L85-L91" target="_blank" rel="noopener">README पङ्क्तयः 85 तः 91</a> Stage 1, Stage 2, अष्टकतुलनां च व्याख्यान्ति। ताः v1.2 प्रतिबिम्बाय 1,146,370 अष्टकान् ददति; v1.2.1 प्रतिबिम्बं तु 1,161,026 अष्टकपरिमितम्।</li><li><b>विधिः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/safety-and-verification.md#L76-L87" target="_blank" rel="noopener"><code>docs/safety-and-verification.md</code> पङ्क्तयः 76 तः 87</a> (v1.1.0 कृते लिखिताः, <code>YANTRA_STEPS</code> विना), <a href="https://github.com/paramtatv/sassembly/blob/099426e/tools/fixpoint.sh#L173" target="_blank" rel="noopener"><code>tools/fixpoint.sh</code> पङ्क्तिः 173</a> च, या <code>YANTRA_STEPS</code> 4000000000000 इति नियोजयति।</li></ul></aside>
+<aside class="verify" aria-label="स्वयं परीक्षस्व: सोपानम् 5"><h3>स्वयं परीक्षस्व</h3><p>स्वपुनर्निर्माणं स्वयं परीक्षस्व।</p><ul><li><b>प्रकाशितं प्रतिबिम्बम्।</b> <a href="https://github.com/paramtatv/sassembly/releases/tag/v1.2.1-1" target="_blank" rel="noopener">v1.2.1-1 प्रकाशने</a> <code>sassembly-v1.2.1-stage1.elf</code> अस्ति। <code>SHA256SUMS-v1.2.1</code> इत्यस्मिन् तस्य पङ्क्तिः <code>269ac263027aea8e173ca04b235eda85efeadbf90d06757c5afc208ddbca24e1</code>, यत् मूल्यं पुनर्निर्मितस्य <code>s2.elf</code> आसीत्।</li><li><b>fixpoint इति।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/README.md#L85-L91" target="_blank" rel="noopener">README पङ्क्तयः 85 तः 91</a> Stage 1, Stage 2, अष्टकतुलनां च व्याख्यान्ति। ताः v1.2 प्रतिबिम्बाय 1,146,370 अष्टकान् ददति; v1.2.1 प्रतिबिम्बं तु 1,161,026 अष्टकपरिमितम्।</li><li><b>विधिः।</b> <a href="https://github.com/paramtatv/sassembly/blob/099426e/docs/safety-and-verification.md#L76-L87" target="_blank" rel="noopener"><code>docs/safety-and-verification.md</code> पङ्क्तयः 76 तः 87</a> (v1.1.0 कृते लिखिताः, <code>YANTRA_STEPS</code> विना), <a href="https://github.com/paramtatv/sassembly/blob/099426e/tools/fixpoint.sh#L173" target="_blank" rel="noopener"><code>tools/fixpoint.sh</code> पङ्क्तिः 173</a> च, या <code>YANTRA_STEPS</code> 4000000000000 इति नियोजयति।</li></ul></aside>
 </section>
 
 <section id="next" class="block" aria-labelledby="next-h">
@@ -359,7 +359,7 @@ FIXPOINT HOLDS</code></pre>
 <p class="q__fb" aria-live="polite" hidden></p>
 <details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>x86_64.</b> x86_64 इति x86-64 संसाधकस्य (processor) कृते Linux-दत्तं नाम। v1.2.1 प्रकाशने ARM-संसाधकानां कृते Linux-सङ्कुलं नास्ति।</p></details>
 </li>
-<li class="q" id="q3" data-answer="1" data-why="gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। पाठः ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।">
+<li class="q" id="q3" data-answer="1" data-why="gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। सोपानम् ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।">
 <fieldset><legend>README-लेखस्य gh release download पङ्क्तिः नूतने सेवके किमर्थं न अचलत्?</legend>
 <label><input type="radio" name="q3" value="0"> <span>परीक्षणाङ्कसञ्चिका न आसीत्</span></label>
 <label><input type="radio" name="q3" value="1"> <span>gh GitHub-प्रवेशं याचते, प्रकाशनं च v1.2.1-1 इति चिह्नेन प्रकाशितम्, न तु v1.2.1 इति</span></label>
@@ -367,7 +367,7 @@ FIXPOINT HOLDS</code></pre>
 <label><input type="radio" name="q3" value="3"> <span>सङ्कुलम् अवतारणाय अतिमहत्</span></label>
 </fieldset>
 <p class="q__fb" aria-live="polite" hidden></p>
-<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>gh GitHub-प्रवेशं याचते, प्रकाशनं च v1.2.1-1 इति चिह्नेन प्रकाशितम्, न तु v1.2.1 इति।</b> gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। पाठः ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।</p></details>
+<details class="q__key"><summary>उत्तरं दर्शय</summary><p><b>gh GitHub-प्रवेशं याचते, प्रकाशनं च v1.2.1-1 इति चिह्नेन प्रकाशितम्, न तु v1.2.1 इति।</b> gh स्थगित्वा gh auth login इति अयाचत, GitHub इत्यत्र च v1.2.1 इति चिह्नेन (tag) युक्तं प्रकाशनं नास्ति। सोपानम् ते एव द्वे सञ्चिके curl इत्यनेन v1.2.1-1 प्रकाशनात् अवतारयति।</p></details>
 </li>
 <li class="q" id="q4" data-answer="3" data-why="स्थितिः (status) 0 चेत् sassembly-run 0 इति निर्गमाङ्कं ददाति, अन्यस्यां कस्याम् अपि स्थितौ 1 इति। सा स्थितेः विषये सूचना, न तु उपकरणस्य विफलता।">
 <fieldset><legend>कश्चित् क्रमलेखः स्थितिं 7 ददाति। sassembly-run कं निर्गमाङ्कं ददाति?</legend>
