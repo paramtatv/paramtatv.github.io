@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-s
 sup{font-size:.75em}
 .sr-only{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://paramtatva.org/ganita/wing/#video","name":"An airplane wing, computed with asakṛt-karma and Mādhava's series","description":"A NACA 2412 wing section placed by Mādhava's cosine series; the lifting-line equations solved by asakṛt-karma (repeat until nothing changes) in 11 sweeps; span efficiency e = 0.954 for a rectangular wing of aspect ratio 6. Modern physics, classical method. For learning, not an engineering design tool.","thumbnailUrl":["https://i.ytimg.com/vi/zHjezWz4E4c/hqdefault.jpg"],"uploadDate":"2026-12-18T16:09:00+05:30","duration":"PT58S","contentUrl":"https://www.youtube.com/shorts/zHjezWz4E4c","embedUrl":"https://www.youtube-nocookie.com/embed/zHjezWz4E4c","inLanguage":"en"}</script>
 </head>
 <body>
 <main>
@@ -118,9 +119,25 @@ sup{font-size:.75em}
 <p class="community" style="margin:.6rem 0 1rem;font-size:.95em">💬 Questions, ideas, your own explorer? <a href="https://discord.gg/XvYvXR8HAh">Join the Paramtatva community on Discord</a>.</p>
 
 
-<!-- VIDEO SLOT (placeholder for later): a click-to-load YouTube player, as on the nozzle page.
-     Add a button that creates an iframe from https://www.youtube-nocookie.com/embed/VIDEO_ID only when clicked.
-     The Content-Security-Policy above already allows that one frame source and nothing else. -->
+<section aria-labelledby="h-video" style="margin:1.2rem 0 1.6rem">
+<h2 id="h-video">Brief explainer (58 s)</h2>
+<p>The NACA 2412 section placed by Mādhava's cosine series, the plain sweeps that blow up, asakṛt-karma settling in 11 sweeps, and the lift along the span next to the ideal ellipse. The video loads from YouTube only if you choose to play it.</p>
+<div id="vidBox" style="max-width:340px;aspect-ratio:9/16;border:1px solid currentColor;border-radius:10px;display:flex;align-items:center;justify-content:center;opacity:.95">
+<button type="button" id="vidBtn" style="padding:.7rem 1.1rem;font:inherit;cursor:pointer;border-radius:8px">▶ Play the video<br><small>loads from YouTube</small></button>
+</div>
+<p style="font-size:.9em">Or watch on YouTube: <a href="https://youtube.com/shorts/zHjezWz4E4c">youtube.com/shorts/zHjezWz4E4c</a></p>
+<script>
+document.getElementById('vidBtn').addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/zHjezWz4E4c?autoplay=1';
+  f.title="An airplane wing, computed with asakṛt-karma and Mādhava’s series";
+  f.allow='autoplay; encrypted-media; picture-in-picture';
+  f.allowFullscreen=true;
+  f.style.cssText='width:100%;height:100%;border:0;border-radius:10px';
+  var b=document.getElementById('vidBox'); b.innerHTML=''; b.appendChild(f);
+});
+</script>
+</section>
 
 <details id="terms">
 <summary id="h-terms">Sanskrit names used on this page</summary>
