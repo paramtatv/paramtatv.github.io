@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src https://www.youtube-nocookie.com">
+<title>नलिकायन्त्रम् — a rocket nozzle designed with asakṛt-karma and Mādhava's series</title>
+<link rel="canonical" href="https://paramtatva.org/ganita/nozzle/">
+<meta name="description" content="A rocket nozzle computed in your browser with asakṛt-karma (repeat the rule until the value is fixed) and Mādhava's series: exit Mach number, area ratio, thrust coefficient and the wall shape by the method of characteristics. Every iteration shown; every result checked. For learning, not engineering design.">
+<meta property="og:title" content="नलिकायन्त्रम् — a rocket nozzle with asakṛt-karma and Mādhava's series">
+<meta property="og:description" content="Watch each iteration converge and the nozzle wall take shape. Modern physics, classical numerical method. Runs offline in the browser.">
+<meta property="og:url" content="https://paramtatva.org/ganita/nozzle/">
+<meta property="og:type" content="article">
+<meta name="description" content="A planar rocket nozzle computed in your browser: exit Mach number, area ratio, thrust coefficient and a method-of-characteristics wall contour. Every repeated (asakṛt) loop and every sine series is shown term by term, with an independent check. Textbook-level ideal-gas aerodynamics for learning.">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1b18; --muted:#55504a; --line:#d9d3ca; --card:#ffffff;
+  --accent:#8a2f12; --accent-bg:#f6e9e2; --ok:#1f6b2e; --bad:#9b1c1c; --code:#f3f0ea;
+  --cminus:#2a5d9f; --cplus:#8a6d12; --wall:#8a2f12;
+  --deva:"Kohinoor Devanagari","Devanagari Sangam MN","Devanagari MT","Noto Sans Devanagari","Noto Serif Devanagari","Nirmala UI","Mangal","Lohit Devanagari","Sanskrit Text",sans-serif;
+  --latin:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171615; --fg:#ece8e1; --muted:#b5aea4; --line:#3a3632; --card:#211f1d;
+    --accent:#f0a27f; --accent-bg:#3a2a22; --ok:#7fd18f; --bad:#ff9a9a; --code:#2a2825;
+    --cminus:#86b4f0; --cplus:#e0c060; --wall:#f0a27f;}
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--latin),var(--deva);line-height:1.55}
+[lang="sa"],.sa{font-family:var(--deva),var(--latin);line-height:1.8}
+main{max-width:1180px;margin:0 auto;padding:1rem 1rem 3rem}
+header{border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+h1{font-size:1.6rem;line-height:1.35;margin:.4rem 0}
+h1 .sa{font-size:1.9rem}
+h2{font-size:1.25rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.25rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+p{margin:.4rem 0 .7rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lead{color:var(--muted);max-width:60rem}
+.scope{background:var(--accent-bg);border-radius:6px;padding:.5rem .8rem;max-width:60rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 1rem}
+caption{text-align:left;font-weight:600;padding:.2rem 0}
+th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--code)}
+td.n{font-family:var(--mono);font-size:.9rem;text-align:right;white-space:nowrap}
+.terms td:first-child{font-family:var(--deva);font-size:1.1rem;white-space:nowrap}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.7rem 1.2rem;margin:.4rem 0 .8rem}
+.fields label{display:block;font-weight:600;margin-bottom:.15rem}
+.fields input[type=text]{font-size:1.1rem;width:100%;padding:.35rem .5rem;border:1px solid var(--muted);border-radius:5px;background:var(--bg);color:var(--fg);font-family:var(--deva),var(--latin)}
+.fields .note{display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;padding:0;margin-bottom:.15rem}
+.radio{display:flex;gap:1rem;flex-wrap:wrap;font-weight:normal}
+.radio label{font-weight:normal;display:inline-flex;gap:.3rem;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end}
+button{font:inherit;cursor:pointer;border:1px solid var(--muted);background:var(--bg);color:var(--fg);border-radius:5px;padding:.3rem .65rem;min-height:2.2rem}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){button.primary{color:#1a1110}}
+.toggle{display:inline-flex;border:1px solid var(--muted);border-radius:5px;overflow:hidden}
+.toggle button{border:0;border-radius:0;min-width:6.5rem}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.toggle button[aria-pressed="true"]{color:#1a1110}}
+.msg{color:var(--bad);font-weight:600;min-height:1.2rem;margin:.4rem 0}
+.cols{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media (min-width:980px){.cols{grid-template-columns:1fr 1fr}}
+.col{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0}
+.card h3{margin:.1rem 0 .4rem}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .8rem;margin:.2rem 0 .4rem}
+.kv dt{font-weight:600}
+.kv dt .sa{font-family:var(--deva)}
+.kv dd{margin:0;font-family:var(--mono);font-size:.95rem;overflow-wrap:anywhere}
+.kv dd .u{font-family:var(--latin);color:var(--muted);font-size:.85rem}
+.calc{font-family:var(--mono);font-size:.88rem;background:var(--code);border-radius:4px;padding:.35rem .5rem;margin:.3rem 0;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.why{color:var(--muted);font-size:.93rem}
+.result{background:var(--accent-bg);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.scroll{overflow-x:auto}
+.tall{max-height:24rem;overflow:auto}
+blockquote{margin:.5rem 0;padding:.4rem .8rem;border-left:3px solid var(--line);background:var(--card)}
+blockquote .line{display:block}
+.iast{font-style:italic}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600}
+pre{font-family:var(--deva),var(--mono);background:var(--code);padding:.6rem .8rem;border-radius:4px;overflow-x:auto;line-height:1.7;font-size:.9rem}
+.note{font-size:.9rem;color:var(--muted)}
+ol.src li{margin:.3rem 0;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+svg text{fill:var(--fg);font-family:var(--latin),var(--deva)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem;margin:.3rem 0}
+.sw{display:inline-block;width:1.6rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.92rem;color:var(--muted)}
+sup{font-size:.75em}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span class="sa" lang="sa">नलिकायन्त्रम्</span> — a rocket nozzle designed with asakṛt-karma and Mādhava's series</h1>
+  <p class="lead">This page computes a rocket nozzle in your browser. It finds the exit Mach number, the area ratio, the thrust coefficient and the shape of the wall. The unknowns that appear on both sides of their own equation are found by <i>asakṛt-karma</i>, "the operation done not once": a rule is applied again and again until the value is fixed. Sines, cosines and arctangents come from the series that later Kerala texts attribute to Mādhava. Every round of every loop and every term of one series is shown below. Each converged value is then checked by an independent formula.</p>
+  <p class="scope">This is textbook-level ideal-gas nozzle aerodynamics, for learning. It is not an engineering design tool. It has no propellant chemistry.</p>
+  <p class="note">The numbers are the same, to the last bit, as those of the Sassembly v1.2.1 program <code>nozzle-engine-v1.t1</code> (see the run panel below). The physics is modern; only the numerical methods are classical.</p>
+</header>
+
+<!-- VIDEO SLOT (placeholder for later): a click-to-load YouTube player, as on the cakravāla page.
+     Add a button that creates an iframe from https://www.youtube-nocookie.com/embed/VIDEO_ID only when clicked.
+     The Content-Security-Policy above already allows that one frame source and nothing else. -->
+
+<details id="terms">
+<summary id="h-terms">Sanskrit names used on this page</summary>
+<p>The names below are the routine and label names of the Sassembly program, as listed in its README. The page uses no other Sanskrit labels.</p>
+<div class="scroll">
+<table class="terms">
+  <thead><tr><th scope="col">Name</th><th scope="col">Transliteration</th><th scope="col">Meaning here</th></tr></thead>
+  <tbody>
+    <tr><td lang="sa">असकृत्कर्म</td><td>asakṛt-karma</td><td>"the operation done not once": the loop x ← g(x)</td></tr>
+    <tr><td lang="sa">आवृत्तयः</td><td>āvṛttayaḥ</td><td>rounds used by an asakṛt loop</td></tr>
+    <tr><td lang="sa">ज्या</td><td>jyā</td><td>sine, by Mādhava's series</td></tr>
+    <tr><td lang="sa">कोटिज्या</td><td>koṭijyā</td><td>cosine ("sine of the complement"), by Mādhava's series</td></tr>
+    <tr><td lang="sa">पदानि</td><td>padāni</td><td>terms used by a sine or cosine series</td></tr>
+    <tr><td lang="sa">स्पर्शज्या</td><td>sparśajyā</td><td>tangent = jyā / koṭijyā</td></tr>
+    <tr><td lang="sa">स्पर्शचापम्</td><td>sparśa-cāpa</td><td>arctangent, by the Mādhava–Gregory series</td></tr>
+    <tr><td lang="sa">वर्गमूलम्</td><td>varga-mūla</td><td>square root, by the asakṛt loop with the Heron rule</td></tr>
+    <tr><td lang="sa">दाबानुपातः</td><td>dāba-anupāta</td><td>pressure ratio p0/p</td></tr>
+    <tr><td lang="sa">क्षेत्रानुपातः</td><td>kṣetra-anupāta</td><td>area ratio A/A*</td></tr>
+    <tr><td lang="sa">तापानुपातः</td><td>tāpa-anupāta</td><td>temperature ratio T0/T</td></tr>
+    <tr><td lang="sa">प्रान्ड्टलकोणः</td><td>Prandtl-koṇa</td><td>Prandtl–Meyer angle ν(M)</td></tr>
+    <tr><td lang="sa">विलोमकोणः</td><td>viloma-koṇa</td><td>the angle inverted: β = √(M²−1) from ν</td></tr>
+    <tr><td lang="sa">दाबात्माकः</td><td>—</td><td>Mach number from the pressure ratio</td></tr>
+    <tr><td lang="sa">क्षेत्रात्माकः</td><td>—</td><td>supersonic Mach number from the area ratio</td></tr>
+    <tr><td lang="sa">अभिलक्षणविधिः</td><td>abhilakṣaṇa-vidhi</td><td>method of characteristics</td></tr>
+    <tr><td lang="sa">निर्गममाकः</td><td>—</td><td>exit Mach number Me</td></tr>
+    <tr><td lang="sa">प्रणोदगुणाङ्कः</td><td>—</td><td>thrust coefficient C_F</td></tr>
+    <tr><td lang="sa">लक्षणवेगः</td><td>—</td><td>characteristic velocity c*</td></tr>
+    <tr><td lang="sa">निर्गमवेगः</td><td>—</td><td>exit velocity v_e</td></tr>
+    <tr><td lang="sa">विशिष्टप्रणोदः</td><td>—</td><td>specific impulse Isp (s)</td></tr>
+    <tr><td lang="sa">भित्तिः</td><td>—</td><td>wall point</td></tr>
+    <tr><td lang="sa">निर्गमोच्चता</td><td>—</td><td>exit half-height y_e</td></tr>
+    <tr><td lang="sa">विधिसापेक्षान्तरम्</td><td>—</td><td>(y_e − A/A*)/(A/A*)</td></tr>
+    <tr><td lang="sa">परीक्षा</td><td>parīkṣā</td><td>a check</td></tr>
+    <tr><td lang="sa">सफलम्</td><td>—</td><td>passed</td></tr>
+    <tr><td lang="sa">विफलम्</td><td>—</td><td>failed</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<section aria-labelledby="h-tool">
+<h2 id="h-tool">Inputs</h2>
+<form class="controls" id="form" novalidate>
+  <div class="row" role="group" aria-label="Presets">
+    <div><span class="note" style="display:block">Presets</span>
+      <button type="button" id="pRocket">Rocket case (γ 1.2, 7 MPa)</button>
+      <button type="button" id="pAir">Textbook air case (γ 1.4, Me 2)</button>
+    </div>
+    <div>
+      <span class="note" id="numLbl" style="display:block">Numerals</span>
+      <div class="toggle" role="group" aria-labelledby="numLbl">
+        <button type="button" id="dDeva" aria-pressed="true"><span lang="sa">०१२</span> Devanagari</button>
+        <button type="button" id="dWest" aria-pressed="false">012 Western</button>
+      </div>
+    </div>
+  </div>
+  <div class="fields">
+    <div><label for="iG">γ, ratio of specific heats</label><input type="text" id="iG" inputmode="decimal" autocomplete="off" aria-describedby="hG"><span class="note" id="hG">1.1 to 1.67</span></div>
+    <div><label for="iP0">Chamber pressure p0 (Pa)</label><input type="text" id="iP0" inputmode="decimal" autocomplete="off"></div>
+    <div>
+      <fieldset>
+        <legend>Exit condition</legend>
+        <div class="radio">
+          <label><input type="radio" name="mode" id="mP" value="p" checked> exit pressure pe</label>
+          <label><input type="radio" name="mode" id="mM" value="m"> exit Mach Me</label>
+        </div>
+      </fieldset>
+      <label for="iPE" id="lPE" class="sr-only" style="position:absolute;left:-9999px">Exit pressure pe (Pa)</label>
+      <input type="text" id="iPE" inputmode="decimal" autocomplete="off" aria-describedby="hPE"><span class="note" id="hPE">pe in Pa (equal to ambient)</span>
+    </div>
+    <div><label for="iH">Throat half-height h (m)</label><input type="text" id="iH" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="iT0">Chamber temperature T0 (K)</label><input type="text" id="iT0" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="iMM">Molar mass (kg/mol)</label><input type="text" id="iMM" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="iN">N, characteristic lines</label><input type="text" id="iN" inputmode="numeric" autocomplete="off" aria-describedby="hN"><span class="note" id="hN">whole number, 7 to 120</span></div>
+  </div>
+  <button type="submit" class="primary" id="go">Compute</button>
+  <span class="note">Devanagari (१.२) or Western (1.2) digits. At most 15 digits per value, as in the Sassembly program.</span>
+</form>
+<div class="msg" id="msg" role="alert" aria-live="assertive"></div>
+
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-wall">
+<h2 id="h-wall">The wall contour (<span lang="sa" class="sa">अभिलक्षणविधिः</span>, method of characteristics)</h2>
+<p>The nozzle is planar, with unit depth. Lengths are in throat half-heights: the throat is at x = 0 and its half-height is 1. The flow turns round a sharp corner at (0, 1). N expansion waves leave the corner. Each wave reflects from the axis and is cancelled at the wall. The wall is built point by point so that no wave is reflected back. Only the upper half is drawn; the lower half is its mirror image.</p>
+<div class="legend" aria-hidden="true">
+  <span><span class="sw" style="border-color:var(--wall)"></span>wall (<span lang="sa">भित्तिः</span>)</span>
+  <span><span class="sw" style="border-color:var(--cminus);border-top-width:1px"></span>C− lines from the corner</span>
+  <span><span class="sw" style="border-color:var(--cplus);border-top-width:1px"></span>C+ lines from the axis to the wall</span>
+  <span><span class="sw" style="border-color:var(--muted);border-top-style:dashed;border-top-width:1px"></span>axis, throat and exit</span>
+</div>
+<div id="wallSvg"></div>
+<p class="why" id="wallCap"></p>
+<details>
+  <summary>Table of wall points</summary>
+  <div class="scroll tall" id="wallTable"></div>
+</details>
+</section>
+
+<section aria-labelledby="h-conv">
+<h2 id="h-conv">Exit height compared with A/A*, and how the error shrinks with N</h2>
+<p>For a planar nozzle, the exit half-height y_e of a correct wall equals the area ratio A/A*(Me). The area ratio comes from a separate one-dimensional formula. So y_e − A/A* is an independent check of the whole contour. The method replaces the smooth corner fan by N separate waves, so some error is expected. It should shrink as N grows.</p>
+<div class="cols">
+  <div class="col" id="convSvg"></div>
+  <div class="col scroll" id="convTable"></div>
+</div>
+<p class="why" id="convCap"></p>
+</section>
+
+<section aria-labelledby="h-asakrt">
+<h2 id="h-asakrt"><span lang="sa" class="sa">असकृत्कर्म</span>: the loops, round by round</h2>
+<p>Each loop repeats x ← g(x). The rule g is a Newton step for the equation being solved. The loop stops when the change |Δx| is below 10<sup>−12</sup>·max(1, |x|), or after 200 rounds. This is the text's own stopping rule in modern form: repeat <i>yāvat sthiraṃ bhavati</i>, "until it becomes fixed", here fixed within a stated tolerance.</p>
+<p>A value that has stopped changing has met the stopping rule. It has not yet been shown to be correct. Krishnachandran (2024) describes a Kerala arc iteration that settles on a value that is not the true arc. So every loop below is followed by an independent check, computed with the browser's own Math library and the closed-form formula.</p>
+<div id="loopP"></div>
+<div id="loopA"></div>
+<div id="loopN"></div>
+</section>
+
+<section aria-labelledby="h-series">
+<h2 id="h-series"><span lang="sa" class="sa">ज्या</span> and <span lang="sa" class="sa">कोटिज्या</span>: Mādhava's series, term by term</h2>
+<p>The slope of each wall segment is the tangent of an angle: <span lang="sa">स्पर्शज्या</span> = <span lang="sa">ज्या</span> / <span lang="sa">कोटिज्या</span>. The program evaluates them by the series r − r³/3! + r⁵/5! − … and 1 − r²/2! + r⁴/4! − …. Each term is built from the one before: t ← −t·r²/((2n)(2n+1)) for the sine and t ← −t·r²/((2n−1)(2n)) for the cosine. The sum stops when the term just added is below 10<sup>−15</sup> in size. Below is the first wall segment of the current design.</p>
+<div id="seriesBox"></div>
+<p class="note">The arctangents inside the Prandtl–Meyer angle use the Mādhava–Gregory series a − a³/3 + a⁵/5 − …. Before the series, the program takes 1/x for |x| &gt; 1 and makes two half-angle steps, so that |a| &lt; 0.2. That reduction is ours, not Mādhava's.</p>
+</section>
+
+<details id="runPanel">
+  <summary>Sassembly v1.2.1 run (rocket case, N = 30), shown exactly as the program printed it</summary>
+  <p class="note">This is the unmodified standard output of the Sassembly program <code>nozzle-engine-v1.t1</code>, run on 2026-12-18 with the arguments <code>1.2 7000000 101325 0.05 3500 0.022 30</code> (file <code>runs/rocket-N30-v1.stdout</code>). Each value line is a label, the value with 9 decimals, and the 16 hex digits of the IEEE double. Its numerals are left as printed. <span id="runCmp"></span></p>
+<pre id="sas-run" lang="sa">गामा 1.200000000 3ff3333333333333
+आवृत्तयः 7
+दाबानुपातः 69.084628670 4051456a8e5e9e49
+निर्गममाकः 3.202570992 40099edd8a4223c1
+क्षेत्रानुपातः 8.973071080 4021f2365f64d247
+प्रणोदगुणाङ्कः 1.598595027 3ff993d861085f48
+तापानुपातः 2.025646096 40003485f0b0f535
+लक्षणवेगः 1773.409046844 409bb5a2dd2d0587
+निर्गमवेगः 2834.962883126 40a625ecff045daa
+वेगभेदः -0.000000000 bd60000000000000
+विशिष्टप्रणोदः 289.085761511 4072115f47766b22
+निर्गमतापः 1727.843776612 409aff6006f9e29a
+कण्ठक्षेत्रम् 0.100000000 3fb999999999999a
+प्रणोदः 1119016.518901634 4131132884d6bccb
+द्रव्यप्रवाहः 394.719989303 4078ab851380d9fe
+प्रान्ड्टलकोणः 69.254621478 4051504bb7e20430
+विधिः रेखाः 30
+अन्त्यकोणः 34.627310739 4041504bb7e20430
+भित्तिः 1 1.849071286 2.249572348 4001ff1fc97de538
+भित्तिः 2 2.271466598 2.522789729 40042eac61a19088
+भित्तिः 3 2.662230525 2.764523521 40061dbe820e608a
+भित्तिः 4 3.053010339 2.995514613 4007f6d05d81ed48
+भित्तिः 5 3.456821088 3.223358787 4009c97054f1523c
+भित्तिः 6 3.881370267 3.451754006 400b9d313444a08a
+भित्तिः 7 4.332341683 3.682773380 400d7651e3ce4e15
+भित्तिः 8 4.814572037 3.917665389 400f5760f3987059
+भित्तिः 9 5.332574776 4.157194445 4010a0f7949972bd
+भित्तिः 10 5.890813803 4.401802742 40119b722d980737
+भित्तिः 11 6.493867553 4.651691380 40129b54fc33d57e
+भित्तिः 12 7.146540772 4.906860474 4013a0a008363e4c
+भित्तिः 13 7.853950306 5.167126195 4014ab232114a3d0
+भित्तिः 14 8.621598129 5.432123425 4015ba7e902208d4
+भित्तिः 15 9.455438919 5.701298445 4016ce212df93769
+भित्तिः 16 10.361946511 5.973893920 4017e54472a1a4ef
+भित्तिः 17 11.348182074 6.248927255 4018fee6c949a724
+भित्तिः 18 12.421866060 6.525162731 401a19c44245913f
+भित्तिः 19 13.591455549 6.801077372 401b344da06e9c03
+भित्तिः 20 14.866228417 7.074820191 401c4c9daa02b2ed
+भित्तिः 21 16.256375666 7.344164201 401d606c94875e06
+भित्तिः 22 17.773103291 7.606450387 401e6d0154855bfd
+भित्तिः 23 19.428745064 7.858522590 401f6f208bbff515
+भित्तिः 24 21.236887810 8.096652058 4020317c60eb9297
+भित्तिः 25 23.212510800 8.316450169 4020a205c1a9555a
+भित्तिः 26 25.372141158 8.512767572 4021068978a3df76
+भित्तिः 27 27.734027342 8.679577702 40215bf19bc79b5e
+भित्तिः 28 30.318333037 8.809842232 40219ea3a41ef70a
+भित्तिः 29 33.147354098 8.895355703 4021ca6c10103923
+भित्तिः 30 36.245761526 8.926566014 4021da66dc514f70
+अधिकतमावृत्तयः 5
+निर्गमदैर्घ्यम् 36.245761526 40421f751d1b6438
+निर्गमोच्चता 8.926566014 4021da66dc514f70
+विधिसापेक्षान्तरम् -5.18273684e-3 bf753a7e539cf4e4
+निर्गमोच्चतामीटर 0.446328301 3fdc90a493b54be7
+निर्गमदैर्घ्यमीटर 1.812288076 3ffcff21c82bd38d
+स्थितिः 0
+</pre>
+</details>
+
+<details id="yourRun">
+  <summary>The same lines for your current inputs</summary>
+  <p class="note">The page prints the lines that the Sassembly program prints, in the same format, for the inputs above. Command: <code id="yourCmd"></code></p>
+  <pre id="yourText" lang="sa"></pre>
+</details>
+
+<section aria-labelledby="h-words">
+<h2 id="h-words">The words of the sources</h2>
+<p class="note">Texts and translations are quoted from the Paramtatva research note "Asakṛt-karma and Mādhava's Series v1" (2026-12-18). Only passages that the note confirmed in an opened source are shown. The translations from Sanskrit are the note author's own.</p>
+
+<h3>Repeat until it becomes fixed</h3>
+<p>Commentary on the <i>Āryabhaṭīya</i>, Golapāda, verse 34, on the half-duration of an eclipse (<i>sthityardha</i>) corrected for parallax. Text from K. S. Shukla's edition (INSA, 1976), GRETIL e-text [S2]. The e-text contains two commentaries, by Bhāskara I and by Someśvara, and it does not show which of them wrote this passage. So no author is named here.</p>
+<blockquote class="iast" lang="sa-Latn">tat punar madhyakālāt viśodhya <b>asakṛt</b> sthityardham utpādayet <b>yāvat sthiram bhavati</b> |</blockquote>
+<p>"Subtract that again from the time of mid-eclipse, and produce the half-duration repeatedly, until it becomes fixed."</p>
+<blockquote class="iast" lang="sa-Latn">… tat eva karma punar kriyate yāvat sthiram bhavati |</blockquote>
+<p>"… that same operation is done again until it becomes fixed."</p>
+<p>Sarma, Pai, Joshi and Ramasubramanian, writing on the manda hypotenuse in Bhāskara I's model (c. 629): "Bhāskara prescribes an iterative procedure called asakṛt-karma" [S1]. There the unknown hypotenuse appears on both sides of its own equation. The same is true here of the Mach number in A/A*(M) = t.</p>
+
+<h3>A rule turned into a loop, and its warning</h3>
+<p><i>Tantrasaṅgraha</i> 2.17 of Nīlakaṇṭha Somayājī, as quoted by Krishnachandran (2024) [S4]:</p>
+<blockquote class="iast" lang="sa-Latn">
+  <span class="line">śiṣṭacāpaghanaṣaṣṭhabhāgato vistarārdhakṛtibhaktavarjitam |</span>
+  <span class="line">śiṣṭacāpam iha śiñjinī bhavet spaṣṭatā bhavati cālpatāvaśāt ||</span>
+</blockquote>
+<p>"Take one sixth of the cube of the remaining arc, divide it by the square of the radius, and subtract it from the remaining arc. The result here is the chord (<i>śiñjinī</i>, the Rsine). It is accurate because the arc is small."</p>
+<p>In modern form, R sin(s/R) ≈ s − s³/(6R²). Krishnachandran reports that Śaṅkara Vāriyar (c. 1500–1560) turns this rule into an iteration for the arc: s₀ = m, sᵢ = m + sᵢ₋₁³/(6R²), repeated until two successive values are nearly equal. He also finds that this sequence does not converge to the true arc. It stops changing, but the fixed value carries the error of the two-term rule [S4]. This is why each loop on this page has an independent check.</p>
+
+<h3>Mādhava's sine and cosine series</h3>
+<p>Mādhava of Saṅgamagrāma lived c. 1340–1425 (sources give slightly different ranges). No work of Mādhava that states the series survives. They are known from later Kerala texts: Nīlakaṇṭha's <i>Tantrasaṅgraha</i> and his <i>Āryabhaṭīya-bhāṣya</i>, Śaṅkara Vāriyar's <i>Yuktidīpikā</i> (sine series vv. 2.440–2.441, cosine series vv. 2.442–2.443), the <i>Kriyākramakarī</i>, which attributes the arctangent series to Mādhava, and Jyeṣṭhadeva's <i>Yuktibhāṣā</i>, which gives the proofs [S6, S10]. In modern form, with arc s and radius R:</p>
+<p class="calc">R sin(s/R) = s − s³/(3!·R²) + s⁵/(5!·R⁴) − s⁷/(7!·R⁶) + …</p>
+<p>The verse builds each term from the one before: t<sub>k</sub> = t<sub>k−1</sub> · s² / (((2k)² + 2k) · R²), because 2² + 2 = 6 = 2·3 and 4² + 4 = 20 = 4·5 [S10, S11]. The program uses R = 1 and the same recurrence. The Sanskrit of the sine verse is not shown, because the note has only a damaged OCR copy of it.</p>
+</section>
+
+<section aria-labelledby="h-frame">
+<h2 id="h-frame">What is classical and what is modern</h2>
+<p>The physics on this page is modern. Compressible flow, the area–Mach relation, the Prandtl–Meyer expansion and the method of characteristics for nozzle contours belong to the late 19th and the 20th centuries. None of it appears in the Sanskrit sources above.</p>
+<p>Only the numerical methods are classical:</p>
+<ul>
+  <li><b>Asakṛt-karma</b> is used where the unknown appears on both sides of an equation: the Mach number from a pressure ratio or an area ratio, and the inversion of the Prandtl–Meyer angle. The square root is also an asakṛt loop (the Heron rule).</li>
+  <li><b>Mādhava's series</b> give the sine, the cosine and the arctangent. The reduction of the argument before the series, the floating-point arithmetic and the tolerances are ours.</li>
+</ul>
+<h3>What we do not claim</h3>
+<ol>
+  <li>That any Indian text describes rocket nozzles, supersonic flow, shock waves, lift or airfoils.</li>
+  <li>That Āryabhaṭa, Brahmagupta, Bhāskara I or II, Mādhava, Parameśvara or Nīlakaṇṭha invented the method of characteristics, the secant method in its modern general form, or calculus as a whole.</li>
+  <li>That Parameśvara's rule is identical to the modern secant method. MacTutor says "essentially the same"; the note author has not read his verse.</li>
+  <li>That every series named here is certainly Mādhava's own. Most are attributions in later texts.</li>
+  <li>That the Kerala results reached Europe and influenced Newton, Gregory or Leibniz. Roy finds no such connection.</li>
+  <li>That this engine uses the original algorithm unchanged. It adds tolerances, argument reduction and floating-point arithmetic.</li>
+  <li>Any Sanskrit verse that the research note could not confirm.</li>
+  <li>Exact single dates for Mādhava, Parameśvara or Jyeṣṭhadeva.</li>
+</ol>
+<h3>Model limits</h3>
+<p>The gas is calorically perfect. The flow is isentropic and quasi-one-dimensional, with ideal expansion (pe equal to ambient) for C_F. The contour is planar, not axisymmetric. It has a sharp throat corner and no boundary-layer correction. Thrust and mass flow are per metre of depth.</p>
+</section>
+
+<section aria-labelledby="h-src">
+<h2 id="h-src">Sources</h2>
+<p class="note">Citations as given in the research note, §5. Links open the source sites; this page itself fetches nothing.</p>
+<ol class="src">
+  <li>[S1] U. K. V. Sarma, V. Pai, D. M. Joshi, K. Ramasubramanian, "Madhyamānayanaprakāraḥ: a hitherto unknown manuscript ascribed to Mādhava", <i>Indian Journal of History of Science</i> 46.1 (supplement). <a href="https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol46_1_15_Supplement.pdf">insa.nic.in/…/Vol46_1_15_Supplement.pdf</a></li>
+  <li>[S2] <i>Āryabhaṭīya</i> with the commentary of Bhāskara I and Someśvara, ed. K. S. Shukla (INSA, 1976); GRETIL e-text by D. Feller. <a href="https://zenodo.org/records/6466333/files/sa_AryabhaTa-AryabhaTIya-comm.txt">zenodo.org/records/6466333</a></li>
+  <li>[S3] "Brahmagupta", <i>Biographical Encyclopedia of Astronomers</i>, Springer 2007 (MacTutor copy). <a href="https://mathshistory.st-andrews.ac.uk/BEA/brahmagupta_bea.pdf">mathshistory.st-andrews.ac.uk/BEA/brahmagupta_bea.pdf</a></li>
+  <li>[S4] V. N. Krishnachandran, "On the computation of the arcsin function in the Kerala school of astronomy and mathematics", arXiv:2411.08296 (2024). <a href="https://arxiv.org/html/2411.08296v1">arxiv.org/html/2411.08296v1</a></li>
+  <li>[S5] MacTutor, "Paramesvara". <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Paramesvara/">mathshistory.st-andrews.ac.uk/Biographies/Paramesvara/</a></li>
+  <li>[S6] R. Roy, <i>Sources in the Development of Mathematics</i>, Cambridge UP, ch. 1 "Power Series in Fifteenth-Century Kerala" (publisher's excerpt). <a href="https://assets.cambridge.org/97805211/14707/excerpt/9780521114707_excerpt.pdf">assets.cambridge.org/…/9780521114707_excerpt.pdf</a></li>
+  <li>[S7] K. Plofker, "An example of the secant method of iterative approximation in a fifteenth-century Sanskrit text", <i>Historia Mathematica</i> 23 (1996) 246–256 (citation only; full text not opened). <a href="https://www.sciencedirect.com/science/article/pii/S0315086096900269">sciencedirect.com/…/S0315086096900269</a></li>
+  <li>[S9] MacTutor, "Madhava of Sangamagramma". <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/">mathshistory.st-andrews.ac.uk/Biographies/Madhava/</a></li>
+  <li>[S10] V. N. Krishnachandran, R. C. Joy, K. B. Siji, "On Sangamagrāma Mādhava's (c.1350–c.1425 CE) algorithms for the computation of sine and cosine functions", <i>TechS Vidya e-Journal of Research</i> 1 (2012–13) 88–108. <a href="https://tsvjor.vidyaacademy.ac.in/files/Volume1-2012-13-Papers/TSVJoR-Volume-01-2012-13-09-Krishnachandran.pdf">tsvjor.vidyaacademy.ac.in/…/Krishnachandran.pdf</a></li>
+  <li>[S11] A. K. Bag, "Madhava's sine and cosine series", <i>Indian Journal of History of Science</i> 11.1 (1976); OCR text on archive.org. <a href="https://archive.org/stream/madhavas/madhavas_djvu.txt">archive.org/stream/madhavas</a></li>
+  <li>[S12] Wikipedia, "Madhava series" (pointer only). <a href="https://en.wikipedia.org/wiki/Madhava_series">en.wikipedia.org/wiki/Madhava_series</a></li>
+</ol>
+<p class="note">Physics formulas are the standard textbook relations for isentropic flow of a perfect gas and the planar minimum-length nozzle, as written out in the README of the Sassembly program.</p>
+</section>
+
+<footer>
+  <p>Prepared by Paramtatva. The computation is a JavaScript port of <code>reference-v1.py</code>, the Python reference of the Sassembly v1.2.1 program <code>nozzle-engine-v1.t1</code>. It uses the same double operations in the same order. The page runs offline.</p>
+  <p>Textbook-level ideal-gas nozzle aerodynamics, for learning. Not an engineering design tool. No propellant chemistry.</p>
+</footer>
+</main>
+
+<script>
+// BEGIN ENGINE
+// Port of reference-v1.py (Python reference of the Sassembly v1.2.1 program
+// nozzle-engine-v1.t1). Same algorithms, same IEEE double operations, same
+// order, same printed lines. No Math library call is used in this block.
+// The trace hooks (ST.tr, ST.sr) only record values; they change no arithmetic.
+var Nalika = (function () {
+  "use strict";
+  var DV = new DataView(new ArrayBuffer(8));
+  function fbits(i) { DV.setBigUint64(0, BigInt.asUintN(64, BigInt(i))); return DV.getFloat64(0); }
+  function bitsof(x) { DV.setFloat64(0, x); return DV.getBigUint64(0); }
+  function fl(n) { return Number(n); }
+  // double -> integer, round to nearest even (fcvt.l.d, RNE; Python round)
+  function toint(x) {
+    var t = x - (x % 1);              // truncation (exact)
+    var f = (t > x) ? t - 1 : t;      // floor
+    var d = x - f;
+    var r;
+    if (d > 0.5) r = f + 1;
+    else if (d < 0.5) r = f;
+    else r = (f % 2 === 0) ? f : f + 1;
+    return r + 0;
+  }
+  var P10 = [1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17];
+
+  var PI = fbits(0x400921FB54442D18n);
+  var LN2 = fbits(0x3FE62E42FEFA39EFn);
+  var SQRT2 = fbits(0x3FF6A09E667F3BCDn);
+  var TWO = fl(2);
+  var TOL15 = fl(1) / P10[15];
+  var TOL17 = fl(1) / P10[17];
+  var TOL12 = fl(1) / P10[12];
+  var MAXROUNDS = 200;
+
+  var ST = null;
+  function reset() { ST = { rounds: 0, terms: 0, fail: 0, nonconv: 0, wx: 0, out: [], tr: null, sr: null }; }
+  reset();
+
+  function fabs(x) { if (x < fl(0)) return fl(0) - x; return x; }
+
+  // ---- printing
+  function emit(s) { ST.out.push(s); }
+  function hex16(x) { return bitsof(x).toString(16).padStart(16, "0"); }
+  function fixed9(x) {
+    var s = "";
+    if (x < fl(0)) s = "-";
+    var v = BigInt(toint(fabs(x) * P10[9]));
+    return s + String(v / 1000000000n) + "." + String(v % 1000000000n).padStart(9, "0");
+  }
+  function sci(x) {
+    if (x === fl(0)) return "0.00000000e+0";
+    var s = "";
+    if (x < fl(0)) s = "-";
+    var a = fabs(x);
+    var e = 0;
+    while (a >= fl(10)) { a = a / fl(10); e += 1; }
+    while (a < fl(1)) { a = a * fl(10); e -= 1; }
+    var m = toint(a * P10[8]);
+    if (m >= 1000000000) { m = 100000000; e += 1; }
+    var es = "+";
+    if (e < 0) es = "-";
+    var hi = (m - (m % 100000000)) / 100000000;
+    return s + String(hi) + "." + String(m % 100000000).padStart(8, "0") + "e" + es + String(e < 0 ? -e : e);
+  }
+  function pval(label, x) { emit(label + " " + fixed9(x) + " " + hex16(x)); }
+  function psci(label, x) { emit(label + " " + sci(x) + " " + hex16(x)); }
+  function pint(label, n) { emit(label + " " + String(n)); }
+
+  // ---- asakrt-karma: x <- g(x) until |dx| < 1e-12 * max(1, |x|) or 200 rounds
+  function asakrt(kind, x0, p1, p2, p3) {
+    var rec = (ST.tr && !ST.tr.done && ST.tr.kind === kind) ? ST.tr : null;
+    if (rec) rec.x0 = x0;
+    var x = x0;
+    var r = 0;
+    var going = 1;
+    while (going === 1) {
+      var xn = gfun(kind, x, p1, p2, p3);
+      r += 1;
+      var d = fabs(xn - x);
+      x = xn;
+      var sc = fabs(x);
+      if (sc < fl(1)) sc = fl(1);
+      if (d < TOL12 * sc) going = 0;
+      if (rec) rec.rows.push({ r: r, x: x, d: d, lim: TOL12 * sc, stop: going === 0 });
+      if (r >= MAXROUNDS) {
+        if (going === 1) ST.nonconv = 1;
+        going = 0;
+      }
+    }
+    if (rec) rec.done = true;
+    ST.rounds = r;
+    return x;
+  }
+  function gfun(kind, x, p1, p2, p3) {
+    if (kind === 1) return (x + p1 / x) / TWO;
+    if (kind === 2) return g_area(x, p1, p2);
+    if (kind === 3) return g_pm(x, p1, p2, p3);
+    return g_press(x, p1, p2);
+  }
+  function vargamula(a) {
+    if (a === fl(0)) { ST.rounds = 0; return fl(0); }
+    return asakrt(1, (a + fl(1)) / TWO, a, fl(0), fl(0));
+  }
+
+  // ---- jya / kotijya (Madhava's series)
+  function reduce_angle(x) {
+    var tp = PI * TWO;
+    var k = toint(x / tp);
+    return x - fl(k) * tp;
+  }
+  function jya(x) {
+    var r = reduce_angle(x);
+    var hp = PI / TWO;
+    if (r > hp) r = PI - r;
+    if (r < fl(0) - hp) r = (fl(0) - PI) - r;
+    var rec = (ST.sr && !ST.sr.sin) ? (ST.sr.sin = { x: x, r: r, rows: [] }) : null;
+    var r2 = r * r;
+    var term = r;
+    var total = r;
+    if (rec) rec.rows.push({ k: 0, term: term, total: total });
+    var n = 1;
+    var going = 1;
+    while (going === 1) {
+      term = fl(0) - (term * r2) / fl((2 * n) * (2 * n + 1));
+      total = total + term;
+      if (rec) rec.rows.push({ k: n, term: term, total: total });
+      n += 1;
+      if (fabs(term) < TOL15) going = 0;
+    }
+    if (rec) { rec.next = fl(0) - (term * r2) / fl((2 * n) * (2 * n + 1)); rec.terms = n; rec.value = total; }
+    ST.terms = n;
+    return total;
+  }
+  function kojya(x) {
+    var r = fabs(reduce_angle(x));
+    var hp = PI / TWO;
+    var sign = 0;
+    if (r > hp) { r = PI - r; sign = 1; }
+    var rec = (ST.sr && !ST.sr.cos) ? (ST.sr.cos = { x: x, r: r, sign: sign, rows: [] }) : null;
+    var r2 = r * r;
+    var term = fl(1);
+    var total = fl(1);
+    if (rec) rec.rows.push({ k: 0, term: term, total: total });
+    var n = 1;
+    var going = 1;
+    while (going === 1) {
+      term = fl(0) - (term * r2) / fl((2 * n - 1) * (2 * n));
+      total = total + term;
+      if (rec) rec.rows.push({ k: n, term: term, total: total });
+      n += 1;
+      if (fabs(term) < TOL15) going = 0;
+    }
+    if (rec) { rec.next = fl(0) - (term * r2) / fl((2 * n - 1) * (2 * n)); rec.terms = n; rec.value = sign === 1 ? fl(0) - total : total; }
+    ST.terms = n;
+    if (sign === 1) return fl(0) - total;
+    return total;
+  }
+  function sparsajya(x) { return jya(x) / kojya(x); }
+  function sparsacapa(x) {
+    var neg = 0;
+    var a = x;
+    if (a < fl(0)) { neg = 1; a = fl(0) - a; }
+    var inv = 0;
+    if (a > fl(1)) { inv = 1; a = fl(1) / a; }
+    a = a / (fl(1) + vargamula(fl(1) + a * a));
+    a = a / (fl(1) + vargamula(fl(1) + a * a));
+    var a2 = a * a;
+    var p = a;
+    var total = a;
+    var k = 1;
+    var going = 1;
+    while (going === 1) {
+      p = fl(0) - p * a2;
+      var t = p / fl(2 * k + 1);
+      total = total + t;
+      k += 1;
+      if (fabs(t) < TOL17) going = 0;
+    }
+    var res = total * fl(4);
+    if (inv === 1) res = PI / TWO - res;
+    if (neg === 1) res = fl(0) - res;
+    return res;
+  }
+
+  // ---- log / exp
+  function laghuganaka(x) {
+    var b = bitsof(x);
+    var e = Number((b >> 52n) & 2047n) - 1023;
+    var m = fbits((b & ((1n << 52n) - 1n)) | (1023n << 52n));
+    if (m > SQRT2) { m = m / TWO; e += 1; }
+    var s = (m - fl(1)) / (m + fl(1));
+    var s2 = s * s;
+    var p = s;
+    var total = s;
+    var k = 1;
+    var going = 1;
+    while (going === 1) {
+      p = p * s2;
+      var t = p / fl(2 * k + 1);
+      total = total + t;
+      k += 1;
+      if (fabs(t) < TOL17) going = 0;
+    }
+    return fl(e) * LN2 + total * TWO;
+  }
+  function ghataphala(x) {
+    var k = toint(x / LN2);
+    var r = x - fl(k) * LN2;
+    var term = fl(1);
+    var total = fl(1);
+    var n = 1;
+    var going = 1;
+    while (going === 1) {
+      term = (term * r) / fl(n);
+      total = total + term;
+      n += 1;
+      if (fabs(term) < TOL17) going = 0;
+    }
+    return total * fbits(BigInt(k + 1023) << 52n);
+  }
+  function ghata(a, b) { return ghataphala(b * laghuganaka(a)); }
+
+  // ---- gas dynamics
+  function psi(M, g) { return fl(1) + ((g - fl(1)) / TWO) * (M * M); }
+  function ksetranupata(M, g) {
+    var base = (TWO / (g + fl(1))) * psi(M, g);
+    var e = (g + fl(1)) / (TWO * (g - fl(1)));
+    return ghata(base, e) / M;
+  }
+  function dabanupata(M, g) { return ghata(psi(M, g), g / (g - fl(1))); }
+  function g_area(M, g, t) {
+    var A = ksetranupata(M, g);
+    var ps = psi(M, g);
+    var dA = (A * (M * M - fl(1))) / (M * ps);
+    return M - (A - t) / dA;
+  }
+  function g_press(M, g, R) {
+    var P = dabanupata(M, g);
+    var ps = psi(M, g);
+    var dP = ((g * M) * P) / ps;
+    return M - (P - R) / dP;
+  }
+  function nu_beta(b, k, sk) { return sk * sparsacapa(b / sk) - sparsacapa(b); }
+  function g_pm(b, k, sk, t) {
+    var f = nu_beta(b, k, sk) - t;
+    var b2 = b * b;
+    var num = b2 * (fl(1) - fl(1) / k);
+    var den = (fl(1) + b2 / k) * (fl(1) + b2);
+    var bn = b - f / (num / den);
+    if (bn <= fl(0)) bn = b / TWO;
+    return bn;
+  }
+  function kfac(g) { return (g + fl(1)) / (g - fl(1)); }
+  function prandtl_meyer(M, g) {
+    var k = kfac(g);
+    var sk = vargamula(k);
+    var b = vargamula(M * M - fl(1));
+    return nu_beta(b, k, sk);
+  }
+  function pm_inverse(nu, g) {
+    var k = kfac(g);
+    var sk = vargamula(k);
+    var c = (fl(1) - fl(1) / k) / fl(3);
+    var b0 = ghata(nu / c, fl(1) / fl(3));
+    return asakrt(3, b0, k, sk, nu);
+  }
+  function mach_from_area(t, g) {
+    var rec = (ST.tr && !ST.tr.done && ST.tr.kind === 2) ? ST.tr : null;
+    var M = TWO, v;
+    while ((v = ksetranupata(M, g)) < t) { if (rec) rec.bracket.push({ M: M, v: v }); M = M * TWO; }
+    if (rec) rec.bracket.push({ M: M, v: v, start: true });
+    return asakrt(2, M, g, t, fl(0));
+  }
+  function mach_from_pressure(R, g) {
+    var rec = (ST.tr && !ST.tr.done && ST.tr.kind === 4) ? ST.tr : null;
+    var M = TWO, v;
+    while ((v = dabanupata(M, g)) < R) { if (rec) rec.bracket.push({ M: M, v: v }); M = M * TWO; }
+    if (rec) rec.bracket.push({ M: M, v: v, start: true });
+    return asakrt(4, M, g, R, fl(0));
+  }
+  function degrees(r) { return (r * fl(180)) / PI; }
+
+  // ---- checks
+  function check(label, diff, tol) {
+    psci(label + " अन्तरम्", diff);
+    if (fabs(diff) > tol) { ST.fail = 1; emit(label + " विफलम्"); }
+    else emit(label + " सफलम्");
+  }
+  function dec(n, k) { return fl(n) / P10[k]; }
+
+  // ---- method of characteristics (planar, minimum length)
+  function moc(g, Me, N) {
+    var nue = prandtl_meyer(Me, g);
+    var thmax = nue / TWO;
+    var dth = thmax / fl(N);
+    emit("विधिः रेखाः " + String(N));
+    pval("अन्त्यकोणः", degrees(thmax));
+    var thc = new Float64Array(N + 1), muc = new Float64Array(N + 1);
+    var i, j, b, p, q;
+    for (i = 1; i <= N; i++) {
+      thc[i] = fl(i) * dth;
+      b = pm_inverse(thc[i], g);
+      muc[i] = sparsacapa(fl(1) / b);
+    }
+    var W = N + 1;
+    var X = new Float64Array(W * W), Y = new Float64Array(W * W);
+    var TH = new Float64Array(W * W), MU = new Float64Array(W * W);
+    var maxr = 0;
+    var wx = fl(0), wy = fl(1), wth = thmax;
+    var wall = [[wx, wy]];
+    for (j = 1; j <= N; j++) {
+      for (i = j; i <= N; i++) {
+        p = i * W + j;
+        var th, nu;
+        if (i === j) { th = fl(0); nu = thc[i] + thc[i]; }
+        else { th = thc[i] - thc[j]; nu = thc[i] + thc[j]; }
+        b = pm_inverse(nu, g);
+        if (ST.rounds > maxr) maxr = ST.rounds;
+        var mu = sparsacapa(fl(1) / b);
+        TH[p] = th;
+        MU[p] = mu;
+        var bx, by, bth, bmu;
+        if (j === 1) { bx = fl(0); by = fl(1); bth = thc[i]; bmu = muc[i]; }
+        else { q = i * W + (j - 1); bx = X[q]; by = Y[q]; bth = TH[q]; bmu = MU[q]; }
+        var mm = sparsajya(((bth - bmu) + (th - mu)) / TWO);
+        if (i === j) {
+          X[p] = bx - by / mm;
+          Y[p] = fl(0);
+        } else {
+          q = (i - 1) * W + j;
+          var ax = X[q], ay = Y[q];
+          var mp0 = sparsajya(((TH[q] + MU[q]) + (th + mu)) / TWO);
+          var xx0 = ((by - ay) + (mp0 * ax - mm * bx)) / (mp0 - mm);
+          X[p] = xx0;
+          Y[p] = ay + mp0 * (xx0 - ax);
+        }
+      }
+      q = N * W + j;
+      var nth = TH[q];
+      var mw = sparsajya((wth + nth) / TWO);
+      var mp = sparsajya(TH[q] + MU[q]);
+      var xx = ((Y[q] - wy) + (mw * wx - mp * X[q])) / (mw - mp);
+      wy = wy + mw * (xx - wx);
+      wx = xx;
+      wth = nth;
+      wall.push([wx, wy]);
+      emit("भित्तिः " + String(j) + " " + fixed9(wx) + " " + fixed9(wy) + " " + hex16(wy));
+    }
+    pint("अधिकतमावृत्तयः", maxr);
+    ST.wx = wx;
+    pval("निर्गमदैर्घ्यम्", wx);
+    pval("निर्गमोच्चता", wy);
+    return { ye: wy, xe: wx, maxr: maxr, wall: wall, X: X, Y: Y, W: W, N: N, thmax: thmax, nue: nue };
+  }
+
+  // ---- design case
+  function design(g, p0, pe, mach_given, Me_in, h, T0, MM, N) {
+    var o = {};
+    pval("गामा", g);
+    var Me, R;
+    if (mach_given === 1) {
+      Me = Me_in;
+      R = dabanupata(Me, g);
+      emit("निर्गममाकः दत्तः");
+    } else {
+      R = p0 / pe;
+      Me = mach_from_pressure(R, g);
+      pint("आवृत्तयः", ST.rounds);
+      o.meRounds = ST.rounds;
+    }
+    pval("दाबानुपातः", R);
+    pval("निर्गममाकः", Me);
+    var AR = ksetranupata(Me, g);
+    pval("क्षेत्रानुपातः", AR);
+    var pr = fl(1) / R;
+    var ex = (g - fl(1)) / g;
+    var gp = ghata(TWO / (g + fl(1)), (g + fl(1)) / (g - fl(1)));
+    var cf = vargamula((((TWO * g) * g) / (g - fl(1))) * gp * (fl(1) - ghata(pr, ex)));
+    pval("प्रणोदगुणाङ्कः", cf);
+    var ps = psi(Me, g);
+    pval("तापानुपातः", ps);
+    var Rg = dec(8314462618, 9) / MM;
+    var cstar = vargamula(Rg * T0) / (vargamula(g) * vargamula(gp));
+    pval("लक्षणवेगः", cstar);
+    var ve = vargamula(((TWO * g) / (g - fl(1))) * (Rg * T0) * (fl(1) - ghata(pr, ex)));
+    pval("निर्गमवेगः", ve);
+    var dv = ve - cf * cstar;
+    pval("वेगभेदः", dv);
+    var isp = ve / dec(980665, 5);
+    pval("विशिष्टप्रणोदः", isp);
+    var Te = T0 / psi(Me, g);
+    pval("निर्गमतापः", Te);
+    var At = TWO * h;
+    pval("कण्ठक्षेत्रम्", At);
+    var F = cf * (p0 * At);
+    pval("प्रणोदः", F);
+    var mdot = (p0 * At) / cstar;
+    pval("द्रव्यप्रवाहः", mdot);
+    var nue = prandtl_meyer(Me, g);
+    pval("प्रान्ड्टलकोणः", degrees(nue));
+    var mo = moc(g, Me, N);
+    var ye = mo.ye;
+    var rel = (ye - AR) / AR;
+    psci("विधिसापेक्षान्तरम्", rel);
+    pval("निर्गमोच्चतामीटर", ye * h);
+    pval("निर्गमदैर्घ्यमीटर", ST.wx * h);
+    o.g = g; o.p0 = p0; o.pe = pe; o.machGiven = mach_given; o.h = h; o.T0 = T0; o.MM = MM; o.N = N;
+    o.R = R; o.Me = Me; o.AR = AR; o.cf = cf; o.psi = ps; o.Rg = Rg; o.cstar = cstar; o.ve = ve; o.dv = dv;
+    o.isp = isp; o.Te = Te; o.At = At; o.F = F; o.mdot = mdot; o.nue = nue; o.nuDeg = degrees(nue);
+    o.moc = mo; o.rel = rel; o.yeM = ye * h; o.xeM = ST.wx * h;
+    return o;
+  }
+
+  // ---- verification suite
+  function suite() {
+    emit("परीक्षाक्रमः");
+    var x = PI / fl(6);
+    var s = jya(x);
+    pval("ज्या षष्ठांशः", s); pint("पदानि", ST.terms);
+    check("ज्या षष्ठांशः", s - dec(5, 1), TOL15 * fl(10));
+    x = PI / fl(3);
+    var c = kojya(x);
+    pval("कोटिज्या तृतीयांशः", c); pint("पदानि", ST.terms);
+    check("कोटिज्या तृतीयांशः", c - dec(5, 1), TOL15 * fl(10));
+    s = jya(fl(1)); pval("ज्या एकम्", s); pint("पदानि", ST.terms);
+    c = kojya(fl(1)); pval("कोटिज्या एकम्", c); pint("पदानि", ST.terms);
+    check("त्रिज्या एकम्", (s * s + c * c) - fl(1), TOL15 * fl(10));
+    s = jya(fl(10)); pval("ज्या दश", s); pint("पदानि", ST.terms);
+    c = kojya(fl(10)); pval("कोटिज्या दश", c); pint("पदानि", ST.terms);
+    check("त्रिज्या दश", (s * s + c * c) - fl(1), TOL15 * fl(10));
+    var r = vargamula(TWO);
+    pval("वर्गमूलम् द्वे", r); pint("आवृत्तयः", ST.rounds);
+    check("वर्गमूलम् द्वे", r * r - TWO, TOL15 * fl(10));
+    var a = sparsacapa(fl(1));
+    pval("स्पर्शचापम् एकम्", a);
+    check("स्पर्शचापम् एकम्", a * fl(4) - PI, TOL15 * fl(10));
+    a = sparsacapa(vargamula(fl(3)));
+    check("स्पर्शचापम् त्रिमूलम्", a * fl(3) - PI, TOL15 * fl(10));
+    var lg = laghuganaka(fl(10));
+    check("लघुगणकः घातफलम्", ghataphala(lg) - fl(10), TOL15 * fl(100));
+    var g = dec(14, 1);
+    pval("गामा", g);
+    var A2 = ksetranupata(TWO, g);
+    pval("क्षेत्रानुपातः माक द्वे", A2);
+    check("क्षेत्रानुपातः माक द्वे", A2 - dec(16875, 4), TOL15 * fl(10));
+    var P2 = dabanupata(TWO, g);
+    pval("दाबानुपातः माक द्वे", P2);
+    check("दाबानुपातः सूत्रम्", P2 - dec(5832, 3) * vargamula(dec(18, 1)), TOL15 * fl(100));
+    check("दाबानुपातः ग्रन्थः", P2 - dec(78244, 4), dec(5, 5));
+    var n2 = degrees(prandtl_meyer(TWO, g));
+    pval("प्रान्ड्टलकोणः माक द्वे", n2);
+    check("प्रान्ड्टलकोणः माक द्वे", n2 - dec(263798, 4), dec(5, 5));
+    var n3 = degrees(prandtl_meyer(fl(3), g));
+    pval("प्रान्ड्टलकोणः माक त्रीणि", n3);
+    check("प्रान्ड्टलकोणः माक त्रीणि", n3 - dec(497573, 4), dec(5, 5));
+    var M3 = mach_from_area(dec(42346, 4), g);
+    pval("माकः क्षेत्रात् ग्रन्थः", M3); pint("आवृत्तयः", ST.rounds);
+    check("क्षेत्रावशेषः", ksetranupata(M3, g) - dec(42346, 4), TOL12);
+    check("माकः क्षेत्रात् ग्रन्थः", M3 - fl(3), dec(2, 5));
+    var M3e = mach_from_area(fl(343) / fl(81), g);
+    pval("माकः क्षेत्रात् सूत्रम्", M3e); pint("आवृत्तयः", ST.rounds);
+    check("माकः क्षेत्रात् सूत्रम्", M3e - fl(3), TOL12);
+    var bb = pm_inverse(prandtl_meyer(fl(3), g), g);
+    pint("आवृत्तयः", ST.rounds);
+    check("माकः कोणात्", vargamula(fl(1) + bb * bb) - fl(3), TOL12);
+    var Mp = mach_from_pressure(P2, g);
+    pint("आवृत्तयः", ST.rounds);
+    check("माकः दाबात्", Mp - TWO, TOL12);
+    emit("रॉकेटः");
+    g = dec(12, 1);
+    var R = fl(7000000) / fl(101325);
+    var Me = mach_from_pressure(R, g);
+    pval("निर्गममाकः", Me); pint("आवृत्तयः", ST.rounds);
+    var ex = (g - fl(1)) / g;
+    var Mc = vargamula((TWO / (g - fl(1))) * (ghata(R, ex) - fl(1)));
+    check("निर्गममाकः सूत्रम्", Me - Mc, TOL12);
+    var AR = ksetranupata(Me, g);
+    pval("क्षेत्रानुपातः", AR);
+    var gp = ghata(TWO / (g + fl(1)), (g + fl(1)) / (g - fl(1)));
+    var cf = vargamula((((TWO * g) * g) / (g - fl(1))) * gp * (fl(1) - ghata(fl(1) / R, ex)));
+    pval("प्रणोदगुणाङ्कः", cf);
+    g = dec(14, 1);
+    A2 = ksetranupata(TWO, g);
+    [7, 30].forEach(function (N) {
+      var ye = moc(g, TWO, N).ye;
+      psci("विधिसापेक्षान्तरम्", (ye - A2) / A2);
+    });
+    g = dec(12, 1);
+    var ye30 = moc(g, Me, 30).ye;
+    psci("विधिसापेक्षान्तरम्", (ye30 - AR) / AR);
+  }
+
+  // ---- argument parsing, as in the program: optional M, digits, optional '.' digits
+  function parse_args(argv) {
+    var vals = [], flags = [];
+    for (var ai = 0; ai < argv.length; ai++) {
+      var b = String(argv[ai]);
+      var pos = 0, flag = 0;
+      if (b.length > 0 && b.charCodeAt(0) === 77) { flag = 1; pos = 1; }
+      var n = 0, k = 0, seen_dot = 0, nd = 0;
+      while (pos < b.length) {
+        var c = b.charCodeAt(pos);
+        if (c === 46 && seen_dot === 0) seen_dot = 1;
+        else if (c >= 48 && c <= 57) { n = n * 10 + (c - 48); nd += 1; if (seen_dot === 1) k += 1; }
+        else return null;
+        pos += 1;
+      }
+      if (nd === 0 || nd > 15) return null;
+      vals.push(fl(n) / P10[k]);
+      flags.push(flag);
+    }
+    return { v: vals, f: flags };
+  }
+
+  // Run as the program does: no arguments = suite; seven = one design case.
+  function run(args) {
+    reset();
+    var status = 0, res = null;
+    if (args.length === 0) suite();
+    else {
+      var p = parse_args(args);
+      if (p === null || args.length !== 7) { emit("प्राचलाः अशुद्धाः"); status = 2; }
+      else {
+        var N = toint(p.v[6]);
+        if (N < 2 || N > 200) { emit("प्राचलाः अशुद्धाः"); status = 2; }
+        else res = design(p.v[0], p.v[1], p.v[2], p.f[2], p.v[2], p.v[3], p.v[4], p.v[5], N);
+      }
+    }
+    if (status === 0) {
+      if (ST.fail === 1) status = 6;
+      if (ST.nonconv === 1) status = 7;
+    }
+    pint("स्थितिः", status);
+    return { text: ST.out.join("\n") + "\n", status: status, result: res };
+  }
+
+  // Traced loops and series for the explanation panels (display only).
+  function traced(kind, fn) {
+    reset();
+    ST.tr = { kind: kind, x0: null, rows: [], bracket: [], done: false };
+    var v = fn();
+    var t = ST.tr;
+    t.value = v; t.rounds = ST.rounds; t.nonconv = ST.nonconv;
+    ST.tr = null;
+    return t;
+  }
+  function explain(o) {
+    var g = o.g, out = {};
+    out.press = o.machGiven === 1 ? null : traced(4, function () { return mach_from_pressure(o.R, g); });
+    out.area = traced(2, function () { return mach_from_area(o.AR, g); });
+    out.pm = traced(3, function () { return pm_inverse(o.nue, g); });
+    reset();
+    out.pmM = vargamula(fl(1) + out.pm.value * out.pm.value);
+    // first wall segment: slope = tan of the mean of theta_max and theta at point (N, 1)
+    var N = o.N, thmax = o.nue / TWO, dth = thmax / fl(N);
+    var nth = fl(N) * dth - fl(1) * dth;
+    var ang = (thmax + nth) / TWO;
+    reset();
+    ST.sr = { sin: null, cos: null };
+    var s = jya(ang), c = kojya(ang);
+    out.series = { angle: ang, sin: ST.sr.sin, cos: ST.sr.cos, tan: s / c, deg: degrees(ang) };
+    ST.sr = null;
+    return out;
+  }
+  function mocOnly(g, Me, N) { reset(); var m = moc(g, Me, N); m.nonconv = ST.nonconv; return m; }
+
+  return { run: run, explain: explain, mocOnly: mocOnly, parse_args: parse_args, toint: toint,
+           fixed9: fixed9, sci: sci, hex16: hex16, bitsof: bitsof, fbits: fbits,
+           jya: jya, kojya: kojya, sparsacapa: sparsacapa, vargamula: vargamula, laghuganaka: laghuganaka,
+           ghataphala: ghataphala, ksetranupata: ksetranupata, dabanupata: dabanupata,
+           prandtl_meyer: prandtl_meyer, pm_inverse: pm_inverse, mach_from_area: mach_from_area,
+           mach_from_pressure: mach_from_pressure, degrees: degrees, PI: PI,
+           resetState: reset, state: function () { return ST; } };
+})();
+if (typeof module !== "undefined" && module) module.exports = Nalika;
+// END ENGINE
+</script>
+
+<script>
+// BEGIN CHECKS
+// Independent checks with the JavaScript Math library and closed forms.
+// They share no code with the series and loops above.
+var Indep = {
+  meFromR: function (g, R) { return Math.sqrt((2 / (g - 1)) * (Math.pow(R, (g - 1) / g) - 1)); },
+  area: function (M, g) { return Math.pow((2 / (g + 1)) * (1 + (g - 1) / 2 * M * M), (g + 1) / (2 * (g - 1))) / M; },
+  press: function (M, g) { return Math.pow(1 + (g - 1) / 2 * M * M, g / (g - 1)); },
+  nu: function (M, g) { var k = (g + 1) / (g - 1), b = Math.sqrt(M * M - 1); return Math.sqrt(k) * Math.atan(b / Math.sqrt(k)) - Math.atan(b); },
+  cf: function (g, R) { return Math.sqrt(2 * g * g / (g - 1) * Math.pow(2 / (g + 1), (g + 1) / (g - 1)) * (1 - Math.pow(1 / R, (g - 1) / g))); },
+  cstar: function (g, Rg, T0) { return Math.sqrt(g * Rg * T0) / (g * Math.sqrt(Math.pow(2 / (g + 1), (g + 1) / (g - 1)))); },
+  ve: function (g, Rg, T0, R) { return Math.sqrt(2 * g / (g - 1) * Rg * T0 * (1 - Math.pow(1 / R, (g - 1) / g))); },
+  rel: function (a, b) { return b === 0 ? Math.abs(a) : Math.abs(a - b) / Math.abs(b); }
+};
+if (typeof module !== "undefined" && module) module.exports = Indep;
+// END CHECKS
+</script>
+
+<script>
+(function () {
+  var DEVA = "०१२३४५६७८९";
+  var ROCKET = { g: "1.2", p0: "7000000", mode: "p", pe: "101325", h: "0.05", T0: "3500", MM: "0.022", N: "30" };
+  var AIR = { g: "1.4", p0: "1000000", mode: "m", pe: "2", h: "0.01", T0: "300", MM: "0.02897", N: "30" };
+  var ROCKET_ARGS = ["1.2", "7000000", "101325", "0.05", "3500", "0.022", "30"];
+  var state = { deva: true, o: null, ex: null, cache: {} };
+  var $ = function (id) { return document.getElementById(id); };
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function digits(s) { s = String(s); return state.deva ? s.replace(/[0-9]/g, function (c) { return DEVA[+c]; }) : s; }
+  function toAscii(s) { return String(s).replace(/[०-९]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }).replace(/[\s_,]/g, ""); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function minus(s) { return s.charAt(0) === "-" ? "−" + s.slice(1) : s; }
+  function fx(x, p) { return digits(minus(x.toFixed(p))); }
+  function full(x) { var t = String(x); return /e/.test(t) ? sc(x, 15) : digits(minus(t)); }
+  function sc(x, p) {
+    if (x === 0) return digits("0");
+    var s = x.toExponential(p === undefined ? 3 : p), i = s.indexOf("e");
+    var m = s.slice(0, i), e = parseInt(s.slice(i + 1), 10);
+    return digits(minus(m)) + " × 10<sup>" + digits(minus(String(e))) + "</sup>";
+  }
+  function sa(t) { return '<span class="sa" lang="sa">' + t + "</span>"; }
+  function kv(rows) {
+    return '<dl class="kv">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + (r[2] ? ' <span class="u">' + r[2] + "</span>" : "") + "</dd>"; }).join("") + "</dl>";
+  }
+  function okSpan(ok, yes, no) { return '<span class="' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ " + yes : "✗ " + no) + "</span>"; }
+
+  // ---------------------------------------------------------------- inputs
+  function setInputs(p) {
+    $("iG").value = digits(p.g); $("iP0").value = digits(p.p0); $("iPE").value = digits(p.pe);
+    $("iH").value = digits(p.h); $("iT0").value = digits(p.T0); $("iMM").value = digits(p.MM); $("iN").value = digits(p.N);
+    $(p.mode === "m" ? "mM" : "mP").checked = true; modeLabel();
+  }
+  function modeLabel() {
+    var m = $("mM").checked;
+    $("hPE").textContent = m ? "Me, exit Mach number (above 1)" : "pe in Pa (equal to ambient)";
+    $("lPE").textContent = m ? "Exit Mach number Me" : "Exit pressure pe (Pa)";
+  }
+  function readArgs() {
+    var vals = [["iG", "γ"], ["iP0", "p0"], ["iPE", $("mM").checked ? "Me" : "pe"], ["iH", "h"], ["iT0", "T0"], ["iMM", "molar mass"], ["iN", "N"]];
+    var args = [];
+    for (var i = 0; i < vals.length; i++) {
+      var t = toAscii($(vals[i][0]).value);
+      if (!/^(\d+\.?\d*|\.\d+)$/.test(t)) return { err: "Please enter " + vals[i][1] + " as a plain decimal number, for example 1.2 or १.२." };
+      if (t.replace(".", "").length > 15) return { err: vals[i][1] + " has more than 15 digits. The Sassembly program reads at most 15." };
+      args.push(t);
+    }
+    if ($("mM").checked) args[2] = "M" + args[2];
+    var p = Nalika.parse_args(args);
+    if (!p) return { err: "These inputs cannot be read." };
+    var v = p.v, g = v[0];
+    if (!(g >= 1.1 && g <= 1.67)) return { err: "Please choose γ between 1.1 and 1.67." };
+    if (!(v[1] > 0)) return { err: "p0 must be above zero." };
+    if (!/^\d+$/.test(args[6]) || v[6] < 7 || v[6] > 120) return { err: "Please choose N as a whole number from 7 to 120." };
+    if (!(v[3] > 0) || !(v[4] > 0) || !(v[5] > 0)) return { err: "h, T0 and the molar mass must be above zero." };
+    if (p.f[2] === 1) {
+      if (!(v[2] >= 1.05 && v[2] <= 6)) return { err: "Please choose the exit Mach number between 1.05 and 6." };
+    } else {
+      if (!(v[2] > 0)) return { err: "pe must be above zero." };
+      var R = v[1] / v[2];
+      var Rmin = Indep.press(1.05, g), Rmax = Indep.press(6, g);
+      if (!(R >= Rmin)) return { err: "p0/pe is too small for supersonic flow at the exit. With this γ it must be at least " + Rmin.toFixed(2) + " (exit Mach 1.05)." };
+      if (!(R <= Rmax)) return { err: "p0/pe is too large for this page. With this γ it must be at most " + Rmax.toPrecision(4) + " (exit Mach 6)." };
+    }
+    return { args: args };
+  }
+
+  // ---------------------------------------------------------------- compute
+  function compute() {
+    $("msg").textContent = "";
+    var a = readArgs();
+    if (a.err) { $("msg").textContent = a.err; return; }
+    var r = Nalika.run(a.args);
+    if (r.status !== 0 || !r.result) { $("msg").textContent = "The computation did not finish cleanly (status " + r.status + ")."; return; }
+    state.args = a.args; state.text = r.text; state.o = r.result;
+    state.ex = Nalika.explain(r.result);
+    state.conv = convergence(r.result);
+    render();
+  }
+  function convergence(o) {
+    var Ns = [7, 15, 30, 60, 120];
+    if (Ns.indexOf(o.N) < 0) { Ns.push(o.N); Ns.sort(function (a, b) { return a - b; }); }
+    return Ns.map(function (N) {
+      var key = o.g + "|" + o.Me + "|" + N;
+      var ye = state.cache[key];
+      if (ye === undefined) { ye = N === o.N ? o.moc.ye : Nalika.mocOnly(o.g, o.Me, N).ye; state.cache[key] = ye; }
+      return { N: N, ye: ye, rel: (ye - o.AR) / o.AR };
+    });
+  }
+
+  // ---------------------------------------------------------------- render
+  function render() {
+    var o = state.o; if (!o) return;
+    renderResult(o); renderWall(o); renderConv(o); renderLoops(o, state.ex); renderSeries(state.ex.series);
+    $("yourCmd").textContent = "sassembly-run nozzle-engine.elf " + state.args.join(" ");
+    $("yourText").textContent = state.text;
+    var rk = Nalika.run(ROCKET_ARGS).text;
+    var same = rk === $("sas-run").textContent;
+    $("runCmp").innerHTML = same
+      ? '<span class="ok">Live check: the engine on this page, run with these arguments, prints these same lines character for character, including every IEEE bit pattern.</span>'
+      : '<span class="bad">Live check: the engine on this page does not reproduce this run exactly.</span>';
+  }
+
+  function renderResult(o) {
+    var I = Indep, Rg = o.Rg;
+    var h = '<h2 style="margin-top:0">Results</h2>';
+    h += '<div class="cols"><div class="col">';
+    h += kv([
+      [sa("निर्गममाकः") + " Me", fx(o.Me, 9), o.machGiven ? "given" : ""],
+      [sa("दाबानुपातः") + " p0/pe", fx(o.R, 6)],
+      [sa("क्षेत्रानुपातः") + " A/A*", fx(o.AR, 9)],
+      [sa("प्रणोदगुणाङ्कः") + " C_F", fx(o.cf, 9), "ideal, pe = ambient"],
+      [sa("लक्षणवेगः") + " c*", fx(o.cstar, 3), "m/s"],
+      [sa("निर्गमवेगः") + " v_e", fx(o.ve, 3), "m/s"],
+      [sa("विशिष्टप्रणोदः") + " Isp", fx(o.isp, 2), "s"],
+      ["v_e − C_F·c*", sc(o.dv, 2), "m/s (should be 0)"]
+    ]);
+    h += "</div><div class=\"col\">";
+    h += kv([
+      [sa("तापानुपातः") + " T0/Te", fx(o.psi, 6)],
+      [sa("निर्गमतापः") + " Te", fx(o.Te, 2), "K"],
+      [sa("कण्ठक्षेत्रम्") + " A* = 2h", fx(o.At, 4), "m² per metre of depth"],
+      [sa("प्रणोदः") + " thrust", fx(o.F / 1000, 3), "kN per metre of depth"],
+      [sa("द्रव्यप्रवाहः") + " mass flow", fx(o.mdot, 3), "kg/s per metre of depth"],
+      [sa("प्रान्ड्टलकोणः") + " ν(Me)", fx(o.nuDeg, 6), "degrees"],
+      [sa("अन्त्यकोणः") + " θmax = ν/2", fx(o.moc.thmax * 180 / Nalika.PI, 6), "degrees"],
+      [sa("निर्गमोच्चता") + " y_e", fx(o.moc.ye, 6) + " h = " + fx(o.yeM, 4) + " m"],
+      ["Nozzle length", fx(o.moc.xe, 4) + " h = " + fx(o.xeM, 4) + " m"]
+    ]);
+    h += "</div></div>";
+    var rows = [
+      ["C_F", o.cf, I.cf(o.g, o.R)],
+      ["c*", o.cstar, I.cstar(o.g, Rg, o.T0)],
+      ["v_e", o.ve, I.ve(o.g, Rg, o.T0, o.R)],
+      ["A/A*", o.AR, I.area(o.Me, o.g)],
+      ["ν(Me)", o.nue, I.nu(o.Me, o.g)]
+    ];
+    h += '<div class="scroll"><table><caption>Independent check of the results (JavaScript Math library, closed forms)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Series and loops</th><th scope="col">Math library</th><th scope="col">Relative difference</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var d = I.rel(r[1], r[2]);
+      h += "<tr><td>" + r[0] + '</td><td class="n">' + full(r[1]) + '</td><td class="n">' + full(r[2]) + '</td><td class="n">' + sc(d, 1) + " " + okSpan(d < 1e-12, "", "") + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    $("result").innerHTML = h;
+  }
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function renderWall(o) {
+    var m = o.moc, N = m.N, W = m.W, X = m.X, Y = m.Y, wall = m.wall;
+    var xmax = m.xe, ymax = Math.max(m.ye, o.AR);
+    var cw = ($("wallSvg").clientWidth || 1000);
+    var fs = Math.max(22, Math.round(13 * 1000 / cw));
+    var VW = 1000, L = 20 + fs, Rm = 30, T = fs + 20, B = fs + 30;
+    var s = (VW - L - Rm) / xmax;
+    var VH = Math.round(ymax * s + T + B);
+    var minH = 200 + 3 * fs;
+    if (VH < minH) { s = (minH - T - B) / ymax; VH = minH; }
+    var px = function (x) { return (L + x * s).toFixed(2); }, py = function (y) { return (VH - B - y * s).toFixed(2); };
+    var svg = el("svg", { viewBox: "0 0 " + VW + " " + VH, role: "img", "aria-labelledby": "wT wD" });
+    svg.appendChild(el("title", { id: "wT" }, "Nozzle wall contour by the method of characteristics"));
+    svg.appendChild(el("desc", { id: "wD" }, "Upper half of a planar nozzle, from the throat at x = 0 to the exit at x = " + m.xe.toFixed(3) + " throat half-heights. Exit half-height " + m.ye.toFixed(4) + ", area ratio " + o.AR.toFixed(4) + ". " + N + " C− lines leave the corner at (0, 1); C+ lines run from the axis to the wall."));
+    var dm = "", dp = "";
+    for (var i = 1; i <= N; i++) {
+      dm += "M" + px(0) + " " + py(1);
+      for (var j = 1; j <= i; j++) dm += "L" + px(X[i * W + j]) + " " + py(Y[i * W + j]);
+    }
+    for (j = 1; j <= N; j++) {
+      dp += "M" + px(X[j * W + j]) + " " + py(Y[j * W + j]);
+      for (i = j + 1; i <= N; i++) dp += "L" + px(X[i * W + j]) + " " + py(Y[i * W + j]);
+      dp += "L" + px(wall[j][0]) + " " + py(wall[j][1]);
+    }
+    var lw = N > 60 ? 0.5 : N > 25 ? 0.8 : 1.2, op = N > 60 ? 0.55 : 0.8;
+    svg.appendChild(el("path", { d: dm, fill: "none", stroke: "var(--cminus)", "stroke-width": lw, "stroke-opacity": op }));
+    svg.appendChild(el("path", { d: dp, fill: "none", stroke: "var(--cplus)", "stroke-width": lw, "stroke-opacity": op }));
+    // axis, throat, exit
+    svg.appendChild(el("line", { x1: px(0), y1: py(0), x2: px(xmax), y2: py(0), stroke: "var(--muted)", "stroke-dasharray": "8 6", "stroke-width": 1.2 }));
+    svg.appendChild(el("line", { x1: px(0), y1: py(0), x2: px(0), y2: py(1), stroke: "var(--muted)", "stroke-dasharray": "4 4", "stroke-width": 1.2 }));
+    svg.appendChild(el("line", { x1: px(m.xe), y1: py(0), x2: px(m.xe), y2: py(m.ye), stroke: "var(--muted)", "stroke-dasharray": "4 4", "stroke-width": 1.2 }));
+    var dw = "M" + px(0) + " " + py(1);
+    wall.forEach(function (w) { dw += "L" + px(w[0]) + " " + py(w[1]); });
+    svg.appendChild(el("path", { d: dw, fill: "none", stroke: "var(--wall)", "stroke-width": 3.5, "stroke-linejoin": "round" }));
+    // A/A* mark on the exit line
+    svg.appendChild(el("line", { x1: (parseFloat(px(m.xe)) - 14).toFixed(2), y1: py(o.AR), x2: (parseFloat(px(m.xe)) + 14).toFixed(2), y2: py(o.AR), stroke: "var(--fg)", "stroke-width": 2 }));
+    svg.appendChild(el("text", { x: px(0), y: (VH - B + fs + 6).toFixed(0), "font-size": fs, "text-anchor": "start" }, digits("throat, x = 0")));
+    svg.appendChild(el("text", { x: px(m.xe), y: (VH - B + fs + 6).toFixed(0), "font-size": fs, "text-anchor": "end" }, digits("exit, x = " + m.xe.toFixed(2))));
+    svg.appendChild(el("text", { x: (parseFloat(px(m.xe)) - 20).toFixed(2), y: (parseFloat(py(o.AR)) - 10).toFixed(2), "font-size": fs, "text-anchor": "end" }, digits("A/A* = " + o.AR.toFixed(3) + ", y_e = " + m.ye.toFixed(3))));
+    svg.appendChild(el("text", { x: (L - 8), y: py(1), "font-size": fs, "text-anchor": "end", "dominant-baseline": "middle" }, digits("1")));
+    svg.appendChild(el("text", { x: (L - 8), y: py(0), "font-size": fs, "text-anchor": "end", "dominant-baseline": "middle" }, digits("0")));
+    var box = $("wallSvg"); box.innerHTML = ""; box.appendChild(svg);
+    $("wallCap").innerHTML = "Equal scales on both axes. " + digits(N) + " characteristic lines; θmax = " + fx(m.thmax * 180 / Nalika.PI, 3) +
+      "°. The short bar across the exit line marks A/A*. The wall ends at y_e = " + fx(m.ye, 6) + ", " + fx(Math.abs(o.rel) * 100, 3) + " % " + (o.rel < 0 ? "below" : "above") + " it. Most rounds used by any Prandtl–Meyer inversion in the contour (" + sa("अधिकतमावृत्तयः") + "): " + digits(m.maxr) + ".";
+    var t = '<table><caption>Wall points (' + sa("भित्तिः") + '), in throat half-heights and in metres (h = ' + fx(o.h, 4) + ' m)</caption><thead><tr><th scope="col">j</th><th scope="col">x</th><th scope="col">y</th><th scope="col">x (m)</th><th scope="col">y (m)</th></tr></thead><tbody>';
+    wall.forEach(function (w, j) {
+      t += '<tr><td class="n">' + digits(j) + (j === 0 ? " (corner)" : "") + '</td><td class="n">' + fx(w[0], 9) + '</td><td class="n">' + fx(w[1], 9) + '</td><td class="n">' + fx(w[0] * o.h, 6) + '</td><td class="n">' + fx(w[1] * o.h, 6) + "</td></tr>";
+    });
+    $("wallTable").innerHTML = t + "</tbody></table>";
+  }
+
+  function renderConv(o) {
+    var C = state.conv;
+    var t = '<table><caption>Exit half-height y_e against A/A* = ' + fx(o.AR, 9) + '</caption><thead><tr><th scope="col">N</th><th scope="col">y_e</th><th scope="col">' + sa("विधिसापेक्षान्तरम्") + '<br>(y_e − A/A*)/(A/A*)</th><th scope="col">error ratio to the previous row</th></tr></thead><tbody>';
+    C.forEach(function (c, i) {
+      var cur = c.N === o.N;
+      t += "<tr" + (cur ? ' style="font-weight:700"' : "") + '><td class="n">' + digits(c.N) + (cur ? " (current)" : "") + '</td><td class="n">' + fx(c.ye, 9) + '</td><td class="n">' + sc(c.rel, 3) + '</td><td class="n">' +
+        (i > 0 ? digits((C[i - 1].rel / c.rel).toFixed(2)) + " for N ×" + digits((c.N / C[i - 1].N).toFixed(2)) : "—") + "</td></tr>";
+    });
+    $("convTable").innerHTML = t + "</tbody></table>";
+    // log-log plot
+    var fz = Math.max(15, Math.round(9 * 560 / ($("convSvg").clientWidth || 560)));
+    var VW = 560, VH = 300 + 2 * fz, L = 40 + 2 * fz, R = 20, T = 10 + fz, B = 20 + 2 * fz;
+    var lx = function (N) { return Math.log10(N); };
+    var errs = C.map(function (c) { return Math.abs(c.rel); });
+    var ylo = Math.floor(Math.log10(Math.min.apply(null, errs))), yhi = Math.ceil(Math.log10(Math.max.apply(null, errs)));
+    if (yhi === ylo) yhi = ylo + 1;
+    var xlo = lx(5), xhi = lx(150);
+    var px = function (N) { return L + (lx(N) - xlo) / (xhi - xlo) * (VW - L - R); };
+    var py = function (e) { return T + (yhi - Math.log10(e)) / (yhi - ylo) * (VH - T - B); };
+    var svg = el("svg", { viewBox: "0 0 " + VW + " " + VH, role: "img", "aria-labelledby": "cT cD" });
+    svg.appendChild(el("title", { id: "cT" }, "Relative error of the exit height against N, log-log"));
+    svg.appendChild(el("desc", { id: "cD" }, C.map(function (c) { return "N " + c.N + ": " + Math.abs(c.rel).toExponential(2); }).join("; ")));
+    for (var e = ylo; e <= yhi; e++) {
+      svg.appendChild(el("line", { x1: L, x2: VW - R, y1: py(Math.pow(10, e)), y2: py(Math.pow(10, e)), stroke: "var(--line)" }));
+      var tx = el("text", { x: L - 8, y: py(Math.pow(10, e)), "font-size": fz, "text-anchor": "end", "dominant-baseline": "middle" });
+      tx.textContent = digits("10"); var sp = el("tspan", { dy: -Math.round(fz / 2), "font-size": Math.round(fz * 0.7) }); sp.textContent = digits(minus(String(e))); tx.appendChild(sp);
+      svg.appendChild(tx);
+    }
+    [7, 15, 30, 60, 120].forEach(function (N) {
+      svg.appendChild(el("line", { x1: px(N), x2: px(N), y1: T, y2: VH - B, stroke: "var(--line)" }));
+      svg.appendChild(el("text", { x: px(N), y: VH - B + fz + 8, "font-size": fz, "text-anchor": "middle" }, digits(N)));
+    });
+    svg.appendChild(el("text", { x: (L + VW - R) / 2, y: VH - 8, "font-size": fz, "text-anchor": "middle" }, "N, number of characteristic lines"));
+    var d = C.map(function (c, i) { return (i ? "L" : "M") + px(c.N).toFixed(1) + " " + py(Math.abs(c.rel)).toFixed(1); }).join("");
+    svg.appendChild(el("path", { d: d, fill: "none", stroke: "var(--wall)", "stroke-width": 2.5 }));
+    C.forEach(function (c) {
+      svg.appendChild(el("circle", { cx: px(c.N).toFixed(1), cy: py(Math.abs(c.rel)).toFixed(1), r: c.N === o.N ? 7 : 4.5, fill: c.N === o.N ? "var(--fg)" : "var(--wall)" }));
+    });
+    svg.appendChild(el("text", { x: VW - R - 4, y: T + fz, "font-size": fz, "text-anchor": "end" }, "|y_e − A/A*| / (A/A*)"));
+    var box = $("convSvg"); box.innerHTML = ""; box.appendChild(svg);
+    var i30 = C.findIndex(function (c) { return c.N === 30; }), i60 = C.findIndex(function (c) { return c.N === 60; }), i120 = C.findIndex(function (c) { return c.N === 120; });
+    var r1 = C[i30].rel / C[i60].rel, r2 = C[i60].rel / C[i120].rel;
+    $("convCap").innerHTML = "The wall comes out " + (C.every(function (c) { return c.rel < 0; }) ? "slightly short of" : "close to") + " A/A* for every N. Doubling N from 30 to 60 divides the error by " + digits(r1.toFixed(2)) + ", and from 60 to 120 by " + digits(r2.toFixed(2)) +
+      ". That is roughly order N<sup>" + digits(minus((-Math.log2(r2)).toFixed(2))) + "</sup>. The method approximates the corner fan by N separate waves and uses mean slopes on each segment, so it converges at about first order.";
+  }
+
+  function loopTable(t, label, xname) {
+    var h = '<div class="scroll"><table><caption>' + label + '</caption><thead><tr><th scope="col">round</th><th scope="col">' + xname + '</th><th scope="col">|Δx|</th><th scope="col">limit 10<sup>−12</sup>·max(1,|x|)</th><th scope="col">fixed?</th></tr></thead><tbody>';
+    h += '<tr><td class="n">' + digits(0) + ' (start)</td><td class="n">' + full(t.x0) + '</td><td class="n">—</td><td class="n">—</td><td>—</td></tr>';
+    t.rows.forEach(function (r) {
+      h += '<tr><td class="n">' + digits(r.r) + '</td><td class="n">' + full(r.x) + '</td><td class="n">' + sc(r.d, 2) + '</td><td class="n">' + sc(r.lim, 1) + "</td><td>" + (r.stop ? '<span class="ok">yes, stop</span>' : "no") + "</td></tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+  function bracketLine(t, fname) {
+    if (!t.bracket.length) return "";
+    return '<div class="calc">Start: M = ' + t.bracket.map(function (b) { return digits(b.M) + " gives " + fname + " = " + full(b.v) + (b.start ? " ≥ target, so the loop starts here" : " < target, double M"); }).join("; ") + ".</div>";
+  }
+  function stopLine(t) {
+    var last = t.rows[t.rows.length - 1];
+    return '<p>' + sa("आवृत्तयः") + ": " + digits(t.rounds) + ". The loop stopped because |Δx| = " + sc(last.d, 2) + " is below the limit " + sc(last.lim, 1) + ". " +
+      (t.nonconv ? '<span class="bad">It reached 200 rounds without meeting the test.</span>' : "") + "</p>";
+  }
+  function renderLoops(o, ex) {
+    var I = Indep, g = o.g, h;
+    // 1. Me from p0/pe
+    if (ex.press) {
+      var t = ex.press, mc = I.meFromR(g, o.R), d = I.rel(t.value, mc);
+      h = '<article class="card"><h3>1. ' + sa("दाबात्माकः") + ": exit Mach number from p0/pe = " + fx(o.R, 6) + "</h3>";
+      h += '<p class="why">Solve ψ(M)<sup>γ/(γ−1)</sup> = p0/pe for M, with ψ = 1 + (γ−1)/2·M². Rule: g(M) = M − (P(M) − R)/P′(M), with P′ = γ·M·P/ψ.</p>';
+      h += bracketLine(t, "p0/p") + loopTable(t, "Rounds of the loop", "M") + stopLine(t);
+      h += '<div class="calc">' + sa("परीक्षा") + " (independent): closed form √((2/(γ−1))·((p0/pe)<sup>(γ−1)/γ</sup> − 1)) with Math.pow and Math.sqrt = " + full(mc) + ". Relative difference " + sc(d, 2) + ". " + okSpan(d < 1e-12, sa("सफलम्"), sa("विफलम्")) + "</div>";
+      $("loopP").innerHTML = h + "</article>";
+    } else {
+      $("loopP").innerHTML = '<article class="card"><h3>1. ' + sa("दाबात्माकः") + ": exit Mach number from p0/pe</h3><p>Not needed: the exit Mach number Me = " + fx(o.Me, 6) + " was given. The page computes p0/pe = " + fx(o.R, 6) + " from it directly. Choose the rocket preset to see this loop.</p></article>";
+    }
+    // 2. A/A* inversion
+    var a = ex.area, Aback = I.area(a.value, g), da = I.rel(Aback, o.AR), dm = I.rel(a.value, o.Me);
+    h = '<article class="card"><h3>2. ' + sa("क्षेत्रात्माकः") + ": supersonic Mach number from A/A* = " + fx(o.AR, 9) + "</h3>";
+    h += '<p class="why">The page inverts the area ratio of the design. The answer should be Me again. Rule: g(M) = M − (A(M) − t)/A′(M), with A′ = A·(M² − 1)/(M·ψ). Both functions rise and curve upward for M &gt; 1, so the steps approach the root from the right.</p>';
+    h += bracketLine(a, "A/A*") + loopTable(a, "Rounds of the loop", "M") + stopLine(a);
+    h += '<div class="calc">' + sa("परीक्षा") + " (independent): A/A* at the converged M, by Math.pow = " + full(Aback) + "; relative difference from the target " + sc(da, 2) + ". " + okSpan(da < 1e-12, sa("सफलम्"), sa("विफलम्")) + "<br>Converged M − Me, relative: " + sc(dm, 2) + ".</div>";
+    $("loopA").innerHTML = h + "</article>";
+    // 3. Prandtl-Meyer inversion
+    var p = ex.pm, Mb = Math.sqrt(1 + p.value * p.value), nuB = I.nu(Mb, g), dn = I.rel(nuB, o.nue);
+    h = '<article class="card"><h3>3. ' + sa("विलोमकोणः") + ": β = √(M² − 1) from ν = " + fx(o.nuDeg, 6) + "° (" + sa("प्रान्ड्टलकोणः") + " at the exit)</h3>";
+    h += '<p class="why">ν(β) = √k·atan(β/√k) − atan(β), with k = (γ+1)/(γ−1). Rule: g(β) = β − (ν(β) − t)/ν′(β), with ν′ = β²(1 − 1/k)/((1 + β²/k)(1 + β²)). The start comes from the small-angle form ν ≈ (1 − 1/k)·β³/3. The same loop runs at every point of the contour: ' + digits(o.N * (o.N + 1) / 2 + o.N) + " times for N = " + digits(o.N) + ".</p>";
+    h += loopTable(p, "Rounds of the loop", "β") + stopLine(p);
+    h += '<div class="calc">M = √(1 + β²) = ' + full(ex.pmM) + " (" + sa("वर्गमूलम्") + "); Me = " + full(o.Me) + ".<br>" + sa("परीक्षा") + " (independent): ν(M) by Math.atan = " + full(nuB) + " rad; relative difference from the target " + sc(dn, 2) + ". " + okSpan(dn < 1e-12, sa("सफलम्"), sa("विफलम्")) + "</div>";
+    $("loopN").innerHTML = h + "</article>";
+  }
+
+  function seriesTable(rec, name, fac) {
+    var h = '<div class="scroll"><table><caption>' + name + ", reduced argument r = " + full(rec.r) + '</caption><thead><tr><th scope="col">term</th><th scope="col">multiplier</th><th scope="col">term value</th><th scope="col">sum so far</th></tr></thead><tbody>';
+    rec.rows.forEach(function (r) {
+      h += '<tr><td class="n">' + digits(r.k) + '</td><td class="n">' + (r.k === 0 ? "—" : "−r²/" + digits(fac(r.k))) + '</td><td class="n">' + sc(r.term, 6) + '</td><td class="n">' + full(r.total) + "</td></tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+  function renderSeries(S) {
+    var ms = Math.sin(S.angle), mc = Math.cos(S.angle), mt = Math.tan(S.angle);
+    var ds = I0(S.sin.value, ms), dc = I0(S.cos.value, mc), dt = I0(S.tan, mt);
+    var h = '<p>Angle of the first wall segment: the mean of θmax and θ at the last crossing on C+ line 1, ' + fx(S.deg, 9) + "° = " + full(S.angle) + " rad.</p>";
+    h += '<div class="cols"><div class="col">';
+    h += '<article class="card"><h3>' + sa("ज्या") + " (sine)</h3>" + seriesTable(S.sin, "Sine terms", function (k) { return String((2 * k) * (2 * k + 1)); });
+    h += "<p>" + sa("पदानि") + ": " + digits(S.sin.terms) + ". The last term added is below 10<sup>−15</sup>. The next term, not added, would be " + sc(S.sin.next, 2) + ": this is the size of the error left by stopping.</p>";
+    h += '<div class="calc">' + sa("परीक्षा") + " (independent): Math.sin = " + full(ms) + "; relative difference " + sc(ds, 2) + ". " + okSpan(ds < 1e-14, sa("सफलम्"), sa("विफलम्")) + "</div></article>";
+    h += '</div><div class="col">';
+    h += '<article class="card"><h3>' + sa("कोटिज्या") + " (cosine)</h3>" + seriesTable(S.cos, "Cosine terms", function (k) { return String((2 * k - 1) * (2 * k)); });
+    h += "<p>" + sa("पदानि") + ": " + digits(S.cos.terms) + ". The next term, not added, would be " + sc(S.cos.next, 2) + ".</p>";
+    h += '<div class="calc">' + sa("परीक्षा") + " (independent): Math.cos = " + full(mc) + "; relative difference " + sc(dc, 2) + ". " + okSpan(dc < 1e-14, sa("सफलम्"), sa("विफलम्")) + "</div></article>";
+    h += "</div></div>";
+    h += '<div class="calc">' + sa("स्पर्शज्या") + " = " + sa("ज्या") + " / " + sa("कोटिज्या") + " = " + full(S.tan) + ", the slope of the first wall segment. Math.tan = " + full(mt) + "; relative difference " + sc(dt, 2) + ".</div>";
+    $("seriesBox").innerHTML = h;
+  }
+  function I0(a, b) { return Indep.rel(a, b); }
+
+  // ---------------------------------------------------------------- wiring
+  function setDeva(on) {
+    // keep the typed inputs; only the display numerals change
+    state.deva = on;
+    $("dDeva").setAttribute("aria-pressed", on ? "true" : "false");
+    $("dWest").setAttribute("aria-pressed", on ? "false" : "true");
+    ["iG", "iP0", "iPE", "iH", "iT0", "iMM", "iN"].forEach(function (id) {
+      var v = toAscii($(id).value); if (/^[0-9.]*$/.test(v)) $(id).value = digits(v);
+    });
+    render();
+  }
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); compute(); });
+  $("pRocket").addEventListener("click", function () { setInputs(ROCKET); compute(); });
+  $("pAir").addEventListener("click", function () { setInputs(AIR); compute(); });
+  $("mP").addEventListener("change", modeLabel);
+  $("mM").addEventListener("change", modeLabel);
+  $("dDeva").addEventListener("click", function () { setDeva(true); });
+  $("dWest").addEventListener("click", function () { setDeva(false); });
+  var q = location.search + location.hash;
+  if (/[?&#]digits=western/.test(q)) state.deva = false;
+  setInputs(/[?&#]preset=air/.test(q) ? AIR : ROCKET);
+  var nq = /[?&#]N=(\d+)/.exec(q); if (nq) $("iN").value = digits(nq[1]);
+  if (/[?&#]run=open/.test(q)) $("runPanel").open = true;
+  $("dDeva").setAttribute("aria-pressed", state.deva ? "true" : "false");
+  $("dWest").setAttribute("aria-pressed", state.deva ? "false" : "true");
+  compute();
+})();
+</script>
+</body>
+</html>
