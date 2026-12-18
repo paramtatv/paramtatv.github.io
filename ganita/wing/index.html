@@ -106,14 +106,14 @@ footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-s
 sup{font-size:.75em}
 .sr-only{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://paramtatva.org/ganita/wing/#video","name":"An airplane wing, computed with asakṛt-karma and Mādhava's series","description":"A NACA 2412 wing section placed by Mādhava's cosine series; the lifting-line equations solved by asakṛt-karma (repeat until nothing changes) in 11 sweeps; span efficiency e = 0.954 for a rectangular wing of aspect ratio 6. Modern physics, classical method. For learning, not an engineering design tool.","thumbnailUrl":["https://i.ytimg.com/vi/zHjezWz4E4c/hqdefault.jpg"],"uploadDate":"2026-12-18T16:09:00+05:30","duration":"PT58S","contentUrl":"https://www.youtube.com/shorts/zHjezWz4E4c","embedUrl":"https://www.youtube-nocookie.com/embed/zHjezWz4E4c","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://paramtatva.org/ganita/wing/#video","name":"An airplane wing, computed with asakṛt-karma and Mādhava's series","description":"A NACA 2412 wing section placed by Mādhava's cosine series; the lifting-line equations solved by asakṛt-karma (repeat until nothing changes) in 11 sweeps; span efficiency e = 0.954 for a rectangular wing of aspect ratio 6. Modern physics, classical method. Every engineering tool starts like this.","thumbnailUrl":["https://i.ytimg.com/vi/zHjezWz4E4c/hqdefault.jpg"],"uploadDate":"2026-12-18T16:09:00+05:30","duration":"PT58S","contentUrl":"https://www.youtube.com/shorts/zHjezWz4E4c","embedUrl":"https://www.youtube-nocookie.com/embed/zHjezWz4E4c","inLanguage":"en"}</script>
 </head>
 <body>
 <main>
 <header>
   <h1><span class="sa" lang="sa">पक्षयन्त्रम्</span> — an airplane wing computed with asakṛt-karma and Mādhava's series</h1>
   <p class="lead">This page computes an airplane wing in your browser. It draws a NACA 4-digit wing section, finds the section's lift and pitching moment by thin-airfoil theory, and then solves the whole wing by Prandtl's lifting line. The lifting-line equations are solved by <i>asakṛt-karma</i>, "the operation done not once": one sweep through the equations is repeated until the numbers stop changing. Every sine and cosine comes from the series that later Kerala texts attribute to Mādhava. Every sweep is shown below, and each result is checked by an independent method.</p>
-  <p class="scope">Textbook-level, incompressible, inviscid wing aerodynamics, for learning. Not an engineering design tool. No structural or viscous effects.</p>
+  <p class="scope">Today: incompressible, inviscid wing aerodynamics, each result checked by an independent method. Not yet modelled: viscous and structural effects, the next steps toward an engineering tool.</p>
   <p class="note">The numbers are the same, to the last bit, as those of the Sassembly v1.2.1 program <code>wing-engine-v1.t1</code> (see the run panel below). The physics is modern (Glauert, Prandtl); only the numerical methods are classical.</p>
 </header>
 <p class="community" style="margin:.6rem 0 1rem;font-size:.95em">💬 Questions, ideas, your own explorer? <a href="https://discord.gg/XvYvXR8HAh">Join the Paramtatva community on Discord</a>.</p>
@@ -438,7 +438,7 @@ document.getElementById('vidBtn').addEventListener('click',function(){
 
 <footer>
   <p>Prepared by Paramtatva. The computation is a JavaScript port of <code>reference-v1.py</code>, the Python reference of the Sassembly v1.2.1 program <code>wing-engine-v1.t1</code>. It uses the same double operations in the same order. The page runs offline.</p>
-  <p>Textbook-level, incompressible, inviscid wing aerodynamics, for learning. Not an engineering design tool. No structural or viscous effects.</p>
+  <p>Today: incompressible, inviscid wing aerodynamics, the case every wing designer starts from, with each result checked by an independent method. Not yet modelled: viscous and structural effects, the next steps toward an engineering tool.</p>
 </footer>
 </main>
 

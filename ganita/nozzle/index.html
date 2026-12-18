@@ -104,14 +104,14 @@ svg text{fill:var(--fg);font-family:var(--latin),var(--deva)}
 footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.92rem;color:var(--muted)}
 sup{font-size:.75em}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://paramtatva.org/ganita/nozzle/#video","name":"A rocket nozzle, computed with asakṛt-karma and Mādhava's series","description":"Asakṛt-karma (repeat the rule until the value is fixed) finds a rocket nozzle's exit Mach number in 7 rounds; Mādhava's series gives the sines; the method of characteristics draws the wall. Modern physics, classical method. For learning, not an engineering design tool.","thumbnailUrl":["https://i.ytimg.com/vi/HHP1o-VXbn0/hqdefault.jpg"],"uploadDate":"2026-12-18T15:00:00+05:30","duration":"PT54S","contentUrl":"https://www.youtube.com/shorts/HHP1o-VXbn0","embedUrl":"https://www.youtube-nocookie.com/embed/HHP1o-VXbn0","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","@id":"https://paramtatva.org/ganita/nozzle/#video","name":"A rocket nozzle, computed with asakṛt-karma and Mādhava's series","description":"Asakṛt-karma (repeat the rule until the value is fixed) finds a rocket nozzle's exit Mach number in 7 rounds; Mādhava's series gives the sines; the method of characteristics draws the wall. Modern physics, classical method. Every engineering tool starts like this.","thumbnailUrl":["https://i.ytimg.com/vi/HHP1o-VXbn0/hqdefault.jpg"],"uploadDate":"2026-12-18T15:00:00+05:30","duration":"PT54S","contentUrl":"https://www.youtube.com/shorts/HHP1o-VXbn0","embedUrl":"https://www.youtube-nocookie.com/embed/HHP1o-VXbn0","inLanguage":"en"}</script>
 </head>
 <body>
 <main>
 <header>
   <h1><span class="sa" lang="sa">नलिकायन्त्रम्</span> — a rocket nozzle designed with asakṛt-karma and Mādhava's series</h1>
   <p class="lead">This page computes a rocket nozzle in your browser. It finds the exit Mach number, the area ratio, the thrust coefficient and the shape of the wall. The unknowns that appear on both sides of their own equation are found by <i>asakṛt-karma</i>, "the operation done not once": a rule is applied again and again until the value is fixed. Sines, cosines and arctangents come from the series that later Kerala texts attribute to Mādhava. Every round of every loop and every term of one series is shown below. Each converged value is then checked by an independent formula.</p>
-  <p class="scope">This is textbook-level ideal-gas nozzle aerodynamics, for learning. It is not an engineering design tool. It has no propellant chemistry.</p>
+  <p class="scope">Today: ideal-gas nozzle aerodynamics, the case every nozzle designer starts from, with each converged value checked by an independent formula. Not yet modelled: propellant chemistry and real-gas effects, the next steps toward an engineering tool.</p>
   <p class="note">The numbers are the same, to the last bit, as those of the Sassembly v1.2.1 program <code>nozzle-engine-v1.t1</code> (see the run panel below). The physics is modern; only the numerical methods are classical.</p>
 </header>
 <p class="community" style="margin:.6rem 0 1rem;font-size:.95em">💬 Questions, ideas, your own explorer? <a href="https://discord.gg/XvYvXR8HAh">Join the Paramtatva community on Discord</a>.</p>
@@ -400,7 +400,7 @@ document.getElementById('vidBtn').addEventListener('click',function(){
 
 <footer>
   <p>Prepared by Paramtatva. The computation is a JavaScript port of <code>reference-v1.py</code>, the Python reference of the Sassembly v1.2.1 program <code>nozzle-engine-v1.t1</code>. It uses the same double operations in the same order. The page runs offline.</p>
-  <p>Textbook-level ideal-gas nozzle aerodynamics, for learning. Not an engineering design tool. No propellant chemistry.</p>
+  <p>Today: ideal-gas nozzle aerodynamics, each value checked by an independent formula. Not yet modelled: propellant chemistry and real-gas effects, the next steps toward an engineering tool.</p>
 </footer>
 </main>
 
