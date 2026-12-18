@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src https://www.youtube-nocookie.com">
+<title>पक्षयन्त्रम् — an airplane wing computed with asakṛt-karma and Mādhava's series</title>
+<meta name="description" content="An airplane wing computed in your browser: a NACA 4-digit section, thin-airfoil lift and moment, and Prandtl's lifting line solved by asakṛt-karma (repeat the rule until the value is fixed), with sines and cosines from Mādhava's series. Every sweep shown; every result checked. Textbook-level wing aerodynamics for learning, not engineering design.">
+<link rel="canonical" href="https://paramtatva.org/ganita/wing/">
+<meta property="og:title" content="पक्षयन्त्रम् — an airplane wing computed with asakṛt-karma and Mādhava's series">
+<meta property="og:description" content="Draw a NACA wing section, find its lift, and solve the whole wing sweep by sweep until the numbers stop changing. Modern physics, classical numerical methods. Runs offline in the browser.">
+<meta property="og:url" content="https://paramtatva.org/ganita/wing/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://paramtatva.org/ganita/wing/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NACA 2412 wing section and the spanwise lift of a rectangular wing, drawn from the Sassembly run; span efficiency e = 0.954">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paramtatva.org/ganita/wing/og.jpg">
+<meta name="twitter:site" content="@sanskritAI">
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1d1b18; --muted:#55504a; --line:#d9d3ca; --card:#ffffff;
+  --accent:#8a2f12; --accent-bg:#f6e9e2; --ok:#1f6b2e; --bad:#9b1c1c; --code:#f3f0ea;
+  --upper:#8a2f12; --lower:#2a5d9f; --camber:#8a6d12; --ell:#2a5d9f; --load:#8a2f12;
+  --deva:"Kohinoor Devanagari","Devanagari Sangam MN","Devanagari MT","Noto Sans Devanagari","Noto Serif Devanagari","Nirmala UI","Mangal","Lohit Devanagari","Sanskrit Text",sans-serif;
+  --latin:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171615; --fg:#ece8e1; --muted:#b5aea4; --line:#3a3632; --card:#211f1d;
+    --accent:#f0a27f; --accent-bg:#3a2a22; --ok:#7fd18f; --bad:#ff9a9a; --code:#2a2825;
+    --upper:#f0a27f; --lower:#86b4f0; --camber:#e0c060; --ell:#86b4f0; --load:#f0a27f;}
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--latin),var(--deva);line-height:1.55}
+[lang="sa"],.sa{font-family:var(--deva),var(--latin);line-height:1.8}
+main{max-width:1180px;margin:0 auto;padding:1rem 1rem 3rem}
+header{border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+h1{font-size:1.6rem;line-height:1.35;margin:.4rem 0}
+h1 .sa{font-size:1.9rem}
+h2{font-size:1.25rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.25rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+p{margin:.4rem 0 .7rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lead{color:var(--muted);max-width:60rem}
+.scope{background:var(--accent-bg);border-radius:6px;padding:.5rem .8rem;max-width:60rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:.4rem 0 1rem}
+caption{text-align:left;font-weight:600;padding:.2rem 0}
+th,td{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--code)}
+td.n{font-family:var(--mono);font-size:.9rem;text-align:right;white-space:nowrap}
+.terms td:first-child{font-family:var(--deva);font-size:1.1rem;white-space:nowrap}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.7rem 1.2rem;margin:.4rem 0 .8rem}
+.fields label{display:block;font-weight:600;margin-bottom:.15rem}
+.fields input[type=text]{font-size:1.1rem;width:100%;padding:.35rem .5rem;border:1px solid var(--muted);border-radius:5px;background:var(--bg);color:var(--fg);font-family:var(--deva),var(--latin)}
+.fields .note{display:block}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;padding:0;margin-bottom:.15rem}
+.radio{display:flex;gap:1rem;flex-wrap:wrap;font-weight:normal}
+.radio label{font-weight:normal;display:inline-flex;gap:.3rem;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:flex-end}
+.presets{display:flex;flex-wrap:wrap;gap:.4rem}
+button,select{font:inherit;cursor:pointer;border:1px solid var(--muted);background:var(--bg);color:var(--fg);border-radius:5px;padding:.3rem .65rem;min-height:2.2rem}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){button.primary{color:#1a1110}}
+.toggle{display:inline-flex;border:1px solid var(--muted);border-radius:5px;overflow:hidden}
+.toggle button{border:0;border-radius:0;min-width:6.5rem}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.toggle button[aria-pressed="true"]{color:#1a1110}}
+.msg{color:var(--bad);font-weight:600;min-height:1.2rem;margin:.4rem 0}
+.cols{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media (min-width:980px){.cols{grid-template-columns:1fr 1fr}}
+.col{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:.6rem .8rem;margin:.6rem 0}
+.card h3{margin:.1rem 0 .4rem}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .8rem;margin:.2rem 0 .4rem}
+.kv dt{font-weight:600}
+.kv dt .sa{font-family:var(--deva)}
+.kv dd{margin:0;font-family:var(--mono);font-size:.95rem;overflow-wrap:anywhere}
+.kv dd .u{font-family:var(--latin);color:var(--muted);font-size:.85rem}
+@media (max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:.35rem}}
+.calc{font-family:var(--mono);font-size:.88rem;background:var(--code);border-radius:4px;padding:.35rem .5rem;margin:.3rem 0;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.why{color:var(--muted);font-size:.93rem}
+.result{background:var(--accent-bg);border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.scroll{overflow-x:auto}
+.tall{max-height:24rem;overflow:auto}
+blockquote{margin:.5rem 0;padding:.4rem .8rem;border-left:3px solid var(--line);background:var(--card)}
+blockquote .line{display:block}
+.iast{font-style:italic}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;margin:.8rem 0}
+summary{cursor:pointer;font-weight:600}
+pre{font-family:var(--deva),var(--mono);background:var(--code);padding:.6rem .8rem;border-radius:4px;overflow-x:auto;line-height:1.7;font-size:.9rem}
+.note{font-size:.9rem;color:var(--muted)}
+ol.src li{margin:.3rem 0;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+svg text{fill:var(--fg);font-family:var(--latin),var(--deva)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem;margin:.3rem 0}
+.sw{display:inline-block;width:1.6rem;height:0;border-top:3px solid;vertical-align:middle;margin-right:.3rem}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.92rem;color:var(--muted)}
+sup{font-size:.75em}
+.sr-only{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span class="sa" lang="sa">पक्षयन्त्रम्</span> — an airplane wing computed with asakṛt-karma and Mādhava's series</h1>
+  <p class="lead">This page computes an airplane wing in your browser. It draws a NACA 4-digit wing section, finds the section's lift and pitching moment by thin-airfoil theory, and then solves the whole wing by Prandtl's lifting line. The lifting-line equations are solved by <i>asakṛt-karma</i>, "the operation done not once": one sweep through the equations is repeated until the numbers stop changing. Every sine and cosine comes from the series that later Kerala texts attribute to Mādhava. Every sweep is shown below, and each result is checked by an independent method.</p>
+  <p class="scope">Textbook-level, incompressible, inviscid wing aerodynamics, for learning. Not an engineering design tool. No structural or viscous effects.</p>
+  <p class="note">The numbers are the same, to the last bit, as those of the Sassembly v1.2.1 program <code>wing-engine-v1.t1</code> (see the run panel below). The physics is modern (Glauert, Prandtl); only the numerical methods are classical.</p>
+</header>
+
+<!-- VIDEO SLOT (placeholder for later): a click-to-load YouTube player, as on the nozzle page.
+     Add a button that creates an iframe from https://www.youtube-nocookie.com/embed/VIDEO_ID only when clicked.
+     The Content-Security-Policy above already allows that one frame source and nothing else. -->
+
+<details id="terms">
+<summary id="h-terms">Sanskrit names used on this page</summary>
+<p>The names below are the module, routine and label names of the Sassembly program, as listed in its README. The page uses no other Sanskrit labels.</p>
+<div class="scroll">
+<table class="terms">
+  <thead><tr><th scope="col">Name</th><th scope="col">Transliteration</th><th scope="col">Meaning here</th></tr></thead>
+  <tbody>
+    <tr><td lang="sa">पक्षयन्त्रम्</td><td>—</td><td>the module name of the program (<i>pakṣa</i>, wing)</td></tr>
+    <tr><td lang="sa">असकृत्कर्म</td><td>asakṛt-karma</td><td>"the operation done not once": the loop x ← g(x), repeated until the change is below a tolerance</td></tr>
+    <tr><td lang="sa">असकृत्सूत्रम्</td><td>asakṛt-sūtra</td><td>the rule g of the loop</td></tr>
+    <tr><td lang="sa">आवृत्तयः</td><td>—</td><td>rounds (here: sweeps) used by an asakṛt loop</td></tr>
+    <tr><td lang="sa">ज्या</td><td>jyā</td><td>sine, by Mādhava's series</td></tr>
+    <tr><td lang="sa">कोटिज्या</td><td>koṭijyā</td><td>cosine ("sine of the complement"), by Mādhava's series</td></tr>
+    <tr><td lang="sa">परिधिशोधनम्</td><td>paridhi-śodhana</td><td>removing whole circles: x − 2π·k, k = round(x/2π)</td></tr>
+    <tr><td lang="sa">स्पर्शचापम्</td><td>sparśa-cāpa</td><td>the arc from the tangent (arctangent), by the Mādhava–Gregory series</td></tr>
+    <tr><td lang="sa">वर्गमूलम्</td><td>varga-mūla</td><td>square root, by the asakṛt loop with the Heron rule</td></tr>
+    <tr><td lang="sa">परीक्षा</td><td>parīkṣā</td><td>a check</td></tr>
+    <tr><td lang="sa">नाकाविभागः</td><td>nākā-vibhāga</td><td>splitting the NACA code into m, p, t</td></tr>
+    <tr><td lang="sa">मध्यरेखा</td><td>madhya-rekhā</td><td>middle line: the mean camber line y_c(x)</td></tr>
+    <tr><td lang="sa">मध्यरेखाप्रवणता</td><td>madhya-rekhā-pravaṇatā</td><td>slope of the middle line, dy_c/dx</td></tr>
+    <tr><td lang="sa">स्थौल्यरेखा</td><td>sthaulya-rekhā</td><td>thickness line: half thickness y_t(x)</td></tr>
+    <tr><td lang="sa">आकृतिः</td><td>ākṛti</td><td>shape: the 21 upper and lower surface points</td></tr>
+    <tr><td lang="sa">तनुपक्षसमाकलनम्</td><td>tanu-pakṣa-samākalana</td><td>thin-wing integration: S0, S1, S2 by the midpoint rule</td></tr>
+    <tr><td lang="sa">तनुपक्षबन्धः</td><td>bandha</td><td>the same integrals in closed form, for the check</td></tr>
+    <tr><td lang="sa">शून्योत्थापनम्</td><td>śūnya-utthāpana</td><td>zero lift: α_L0 = (S0 − S1)/π</td></tr>
+    <tr><td lang="sa">आघूर्णः</td><td>āghūrṇa</td><td>turning (moment): C_m,c/4 = (π/4)(A2 − A1)</td></tr>
+    <tr><td lang="sa">तनुपक्षः</td><td>tanu-pakṣa</td><td>thin wing: the thin-airfoil results</td></tr>
+    <tr><td lang="sa">परिक्रमः</td><td>parikrama</td><td>going round: one Gauss–Seidel sweep</td></tr>
+    <tr><td lang="sa">उत्थापनरेखा</td><td>utthāpana-rekhā</td><td>lifting line: builds the equations and solves them by the asakṛt loop</td></tr>
+    <tr><td lang="sa">प्रेरितगुणः</td><td>prerita-guṇa</td><td>induced factor δ = Σ n (A_n/A_1)², n ≥ 3</td></tr>
+    <tr><td lang="sa">भारवितरणम्</td><td>bhāra-vitaraṇa</td><td>distribution of load: Γ/(bV) along the span</td></tr>
+    <tr><td lang="sa">पक्षः</td><td>pakṣa</td><td>wing: the finite-wing results</td></tr>
+    <tr><td lang="sa">पृष्ठम्</td><td>—</td><td>surface point</td></tr>
+    <tr><td lang="sa">शून्योत्थापनकोणः</td><td>—</td><td>zero-lift angle α_L0 (degrees)</td></tr>
+    <tr><td lang="sa">ग्लाउर्टः</td><td>—</td><td>Glauert coefficients A0, A1, A2</td></tr>
+    <tr><td lang="sa">उत्थापनगुणाङ्कः</td><td>—</td><td>section lift coefficient C_l</td></tr>
+    <tr><td lang="sa">आघूर्णगुणाङ्कः</td><td>—</td><td>quarter-chord moment coefficient C_m,c/4</td></tr>
+    <tr><td lang="sa">खण्डाः</td><td>—</td><td>M, the number of midpoints</td></tr>
+    <tr><td lang="sa">पक्षानुपातः</td><td>—</td><td>aspect ratio AR</td></tr>
+    <tr><td lang="sa">आकारः आयतः / दीर्घवृत्तः</td><td>—</td><td>planform: rectangular / elliptic</td></tr>
+    <tr><td lang="sa">ज्यापदानि</td><td>—</td><td>K, the number of odd sine terms</td></tr>
+    <tr><td lang="sa">अन्तिमभेदः</td><td>—</td><td>max|ΔA| of the last sweep</td></tr>
+    <tr><td lang="sa">संस्थानावशेषः</td><td>—</td><td>largest residual of the original collocation equations</td></tr>
+    <tr><td lang="sa">गुणकः १ ३ ५</td><td>—</td><td>the coefficients A1, A3, A5 for α − α_L0 = 1 rad</td></tr>
+    <tr><td lang="sa">उत्थापनप्रवणता</td><td>—</td><td>wing lift slope C_Lα</td></tr>
+    <tr><td lang="sa">प्रेरितकर्षगुणः</td><td>—</td><td>induced-drag factor δ</td></tr>
+    <tr><td lang="sa">विस्तारदक्षता</td><td>—</td><td>span efficiency e</td></tr>
+    <tr><td lang="sa">पक्षोत्थापनम्</td><td>—</td><td>wing lift coefficient C_L</td></tr>
+    <tr><td lang="sa">प्रेरितकर्षः</td><td>—</td><td>induced drag coefficient C_Di</td></tr>
+    <tr><td lang="sa">कर्षभेदः</td><td>—</td><td>C_Di − C_L²/(π AR e), which should be 0</td></tr>
+    <tr><td lang="sa">भारः</td><td>—</td><td>loading point Γ/(bV)</td></tr>
+    <tr><td lang="sa">सफलम्</td><td>—</td><td>passed</td></tr>
+    <tr><td lang="sa">विफलम्</td><td>—</td><td>failed</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<section aria-labelledby="h-tool">
+<h2 id="h-tool">Inputs</h2>
+<form class="controls" id="form" novalidate>
+  <div class="row">
+    <div role="group" aria-labelledby="preLbl"><span class="note" id="preLbl" style="display:block">Presets</span>
+      <div class="presets">
+        <button type="button" id="p2412">NACA 2412, rectangular, AR 6, α 5°</button>
+        <button type="button" id="p0012">NACA 0012 (symmetric)</button>
+        <button type="button" id="p4415">NACA 4415</button>
+        <button type="button" id="pEll">Elliptic wing, AR 6</button>
+      </div>
+    </div>
+    <div>
+      <span class="note" id="numLbl" style="display:block">Numerals</span>
+      <div class="toggle" role="group" aria-labelledby="numLbl">
+        <button type="button" id="dDeva" aria-pressed="true"><span lang="sa">०१२</span> Devanagari</button>
+        <button type="button" id="dWest" aria-pressed="false">012 Western</button>
+      </div>
+    </div>
+  </div>
+  <div class="fields">
+    <div><label for="iNaca">NACA section, 4 digits</label><input type="text" id="iNaca" inputmode="numeric" autocomplete="off" aria-describedby="hNaca"><span class="note" id="hNaca">e.g. 2412: camber 2 %, at 40 % chord, 12 % thick</span></div>
+    <div><label for="iAR">Aspect ratio AR = b²/S</label><input type="text" id="iAR" inputmode="decimal" autocomplete="off" aria-describedby="hAR"><span class="note" id="hAR">1 to 20</span></div>
+    <div>
+      <fieldset>
+        <legend>Planform (no twist)</legend>
+        <div class="radio">
+          <label><input type="radio" name="plan" id="plRect" value="rect" checked> rectangular</label>
+          <label><input type="radio" name="plan" id="plEll" value="ellipt"> elliptic</label>
+        </div>
+      </fieldset>
+    </div>
+    <div><label for="iAlpha">Angle of attack α (degrees)</label><input type="text" id="iAlpha" inputmode="decimal" autocomplete="off" aria-describedby="hAlpha"><span class="note" id="hAlpha">−10 to 15; small angles, no stall in this model</span></div>
+    <div><label for="iK">K, odd sine terms (lifting line)</label><input type="text" id="iK" inputmode="numeric" autocomplete="off" aria-describedby="hK"><span class="note" id="hK">whole number, 1 to 60</span></div>
+    <div><label for="iM">M, midpoints (thin airfoil)</label><input type="text" id="iM" inputmode="numeric" autocomplete="off" aria-describedby="hM"><span class="note" id="hM">whole number, 1 to 1,000,000</span></div>
+  </div>
+  <button type="submit" class="primary" id="go">Compute</button>
+  <span class="note">Devanagari (२४१२) or Western (2412) digits. At most 15 digits per value, as in the Sassembly program.</span>
+</form>
+<div class="msg" id="msg" role="alert" aria-live="assertive"></div>
+
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-sec">
+<h2 id="h-sec">1. The wing section (<span lang="sa" class="sa">आकृतिः</span>)</h2>
+<p>A NACA 4-digit code gives three numbers. For 2412: maximum camber m = 2 % of the chord, at p = 40 % of the chord, and maximum thickness t = 12 %. The program builds the middle line (<span lang="sa">मध्यरेखा</span>), adds the half thickness (<span lang="sa">स्थौल्यरेखा</span>) at right angles to it, and prints 21 points on each surface. The points are closer together near the nose and the tail: x = (1 − cos θ)/2 with θ = iπ/20. The drawing below joins the program's 21 points by straight lines. The two axes have the same scale.</p>
+<div class="legend" aria-hidden="true">
+  <span><span class="sw" style="border-color:var(--upper)"></span>upper surface</span>
+  <span><span class="sw" style="border-color:var(--lower)"></span>lower surface</span>
+  <span><span class="sw" style="border-color:var(--camber);border-top-style:dashed;border-top-width:2px"></span>middle line (camber line)</span>
+  <span><span class="sw" style="border-color:var(--muted);border-top-style:dotted;border-top-width:2px"></span>chord and the station shown below</span>
+</div>
+<div id="secSvg"></div>
+<p class="why" id="secCap"></p>
+<details>
+  <summary>Table of surface points (<span lang="sa">पृष्ठम्</span>)</summary>
+  <div class="scroll tall" id="secTable"></div>
+</details>
+
+<h3 id="h-series"><span lang="sa" class="sa">कोटिज्या</span>: Mādhava's cosine series for one station, term by term</h3>
+<p>Each station needs cos θ. The program evaluates it by the series 1 − r²/2! + r⁴/4! − …. Each term is built from the one before: t ← −t·r²/((2n−1)(2n)). The sum stops when the term just added is below 10<sup>−15</sup> in size.</p>
+<p><label for="iSta">Station i (θ = iπ/20): </label><select id="iSta"></select></p>
+<div id="seriesBox"></div>
+</section>
+
+<section aria-labelledby="h-thin">
+<h2 id="h-thin">2. Thin-airfoil theory (<span lang="sa" class="sa">तनुपक्षः</span>)</h2>
+<p>Thin-airfoil theory replaces the section by its middle line. With x = (1 − cos θ)/2, three integrals of the middle-line slope dz/dx give everything: S0 = ∫ dz/dx dθ, S1 = ∫ dz/dx cos θ dθ and S2 = ∫ dz/dx cos 2θ dθ, each from 0 to π. Then A0 = α − S0/π, A1 = 2S1/π, A2 = 2S2/π (the Glauert coefficients), the zero-lift angle is α_L0 = (S0 − S1)/π, the section lift is C_l = π(2A0 + A1) = 2π(α − α_L0), and the moment about the quarter chord is C_m,c/4 = (π/4)(A2 − A1).</p>
+<p>The program evaluates the integrals by the midpoint rule with M midpoints (<span lang="sa">तनुपक्षसमाकलनम्</span>). Every cos θ is computed afresh by Mādhava's series. The same integrals also have a closed form (<span lang="sa">तनुपक्षबन्धः</span>), because the slope is a straight line in cos θ on each side of the station x = p. The closed form gives the check.</p>
+<div id="thinBox"></div>
+<div class="scroll" id="mTable"></div>
+<div id="mNote"></div>
+</section>
+
+<section aria-labelledby="h-ll">
+<h2 id="h-ll">3. The finite wing: Prandtl's lifting line (<span lang="sa" class="sa">उत्थापनरेखा</span>)</h2>
+<p>A wing of finite span sheds a vortex sheet from its trailing edge. The sheet induces a downwash that lowers the effective angle of attack and causes induced drag. Prandtl's lifting line writes the spanwise circulation as a sine series, Γ = 2bV(α − α_L0) Σ A_n sin nθ with y = −(b/2) cos θ, and asks the series to satisfy the monoplane equation at K points on the half span. The section lift slope is a0 = 2π. The loading is symmetric, so only the odd terms n = 1, 3, …, 2K − 1 appear. This gives K equations in K unknowns.</p>
+<h3>Why the equations are combined first</h3>
+<p id="whyPara">If you apply plain Gauss–Seidel sweeps to the K collocation equations as they stand, the numbers blow up. In equation i the term that multiplies the unknown being updated is sin(n_i θ_i)(…), and that sine can be close to zero. So the program first divides each equation by μ_i and adds the equations together with the weights of the discrete orthogonality of the odd sines. This is an invertible change, so the solution is exactly the same. The new matrix is symmetric and positive definite, and plain Gauss–Seidel always converges for such a matrix. No relaxation factor is used.</p>
+<div id="rawBox"></div>
+<h3><span lang="sa" class="sa">असकृत्कर्म</span>: the sweeps, round by round</h3>
+<p>One round of the loop is one Gauss–Seidel sweep (<span lang="sa">परिक्रमः</span>): each A_n in turn is recomputed from its own equation, using the newest values of the others. The loop carries one number, the running sum of the sweep changes. It stops when the change in one round, which is max|ΔA| of that sweep, is below 10<sup>−12</sup>, or after 10,000 sweeps. The A_n are solved once for α − α_L0 = 1 radian; the results at the chosen angle follow by scaling.</p>
+<p>A value that has stopped changing has met the stopping rule. It has not yet been shown to be correct. So after the loop the program puts the A_n back into the original equations and prints the largest residual. Below, the page also solves the original equations by direct Gauss elimination with the browser's Math library.</p>
+<div id="sweepBox"></div>
+<div id="wingBox"></div>
+<h3>Spanwise loading (<span lang="sa" class="sa">भारवितरणम्</span>)</h3>
+<div class="legend" aria-hidden="true">
+  <span><span class="sw" style="border-color:var(--load)"></span>this wing, Γ/(bV)</span>
+  <span><span class="sw" style="border-color:var(--ell);border-top-style:dashed;border-top-width:2px"></span>elliptic loading with the same total lift</span>
+  <span>● the 11 points printed by the program (<span lang="sa">भारः</span>)</span>
+</div>
+<div id="loadSvg"></div>
+<p class="why" id="loadCap"></p>
+<div class="scroll" id="kTable"></div>
+<div id="kNote"></div>
+</section>
+
+<details id="runPanel">
+  <summary>Sassembly v1.2.1 run (NACA 2412, AR 6, rectangular, α = 5°, K = 20, M = 2000), shown exactly as the program printed it</summary>
+  <p class="note">This is the unmodified standard output of the Sassembly program <code>wing-engine-v1.t1</code>, run on 2026-12-18 with the arguments <code>2412 6 rect 5 20 2000</code> (file <code>runs/default-2412-v1.stdout</code>). Each value line is a label, the value with 9 decimals, and the 16 hex digits of the IEEE double. Surface lines are <code>पृष्ठम् i x_u y_u x_l y_l</code> and the two bit patterns; loading lines are <code>भारः k η Γ/(bV)</code> and the bit pattern. Its numerals are left as printed. <span id="runCmp"></span></p>
+<pre id="sas-run" lang="sa">नाका 2412
+मध्यवक्रता 0.020000000 3f947ae147ae147b
+वक्रतास्थानम् 0.400000000 3fd999999999999a
+स्थौल्यम् 0.120000000 3fbeb851eb851eb8
+आकृतिबिन्दवः 20
+पृष्ठम् 0 0.000000000 0.000000000 0.000000000 0.000000000 0000000000000000 0000000000000000
+पृष्ठम् 1 0.004832672 0.014049232 0.007478987 -0.012827539 3f8cc5d7f5603290 bf8a45532ecf6f32
+पृष्ठम् 2 0.022051467 0.028152268 0.026892017 -0.023407636 3f9cd3f2bb79f271 bf97f82be141a319
+पृष्ठम् 3 0.051324173 0.041808221 0.057669303 -0.031651347 3fa567e31c9d1d93 bfa0349af98c1f63
+पृष्ठम् 4 0.091996044 0.054325398 0.098986962 -0.037506754 3fabd089dc924121 bfa33415d287d999
+पृष्ठम् 5 0.143088491 0.064940738 0.149804728 -0.041013069 3fb09ff4cb5f58d7 bfa4ffaa3a8bccf6
+पृष्ठम् 6 0.203313069 0.072947152 0.208901679 -0.042345739 3fb2acaa1f3498d2 bfa5ae573ba17993
+पृष्ठम् 7 0.271105600 0.077802012 0.274903900 -0.041833960 3fb3ead52818b2a9 bfa56b42c54f5888
+पृष्ठम् 8 0.344679746 0.079197789 0.346303260 -0.039940583 3fb4464e69d144bf bfa47317946693b4
+पृष्ठम् 9 0.421921083 0.077121582 0.421644452 -0.037174303 3fb3be3d6f5ebf7e bfa308829cf67972
+पृष्ठम् 10 0.500588189 0.072381429 0.499411811 -0.033492540 3fb28796ddaa7bb2 bfa125ef276bb8d0
+पृष्ठम् 11 0.579155323 0.065609183 0.577279142 -0.029138226 3fb0cbc371117fa6 bf9dd6693c64191d
+पृष्ठम् 12 0.655665127 0.057302469 0.653351868 -0.024499644 3fad56bfcc66bd07 bf99166f46b49782
+पृष्ठम् 13 0.728228385 0.047999671 0.725762115 -0.019880326 3fa89369b3ded4b8 bf945b82181e4808
+पृष्ठम् 14 0.795069027 0.038259913 0.792716225 -0.015498957 3fa396cda1ff87e6 bf8fbdeacda85e9a
+पृष्ठम् 15 0.854565409 0.028653417 0.852541372 -0.011510159 3f9d575240ac1bd4 bf8792a35e2478ed
+पृष्ठम् 16 0.905287263 0.019752021 0.903729732 -0.008033001 3f9439dfb0c8ccc0 bf80739b32b23d64
+पृष्ठम् 17 0.946027063 0.012110068 0.944979461 -0.005173825 3f88cd29cf727610 bf753125f289b52f
+पृष्ठम् 18 0.975824528 0.006231195 0.975231988 -0.003034836 3f7985e1902d9f20 bf68dc835e3f95e9
+पृष्ठम् 19 0.993983779 0.002524129 0.993704561 -0.001707562 3f64ad7b531fb30b bf5bfa08b32a63de
+पृष्ठम् 20 1.000083814 0.001257209 0.999916186 -0.001257209 3f54991e34ac0688 bf54991e34ac0688
+आक्रमणकोणः 5.000000000 4014000000000000
+खण्डाः 2000
+शून्योत्थापनकोणः -2.077240346 c0009e302fc8f6a4
+ग्लाउर्टः ० 0.082773575 3fb530a62559a70b
+ग्लाउर्टः १ 0.081495142 3fb4dcdd9a2508ea
+ग्लाउर्टः २ 0.013861274 3f8c634cb7f8b384
+उत्थापनगुणाङ्कः 0.776106250 3fe8d5dcc60fc4a2
+उत्थापनभेदः 0.00000000e+0 0000000000000000
+आघूर्णगुणाङ्कः -0.053119516 bfab327b2d7de250
+पक्षानुपातः 6.000000000 4018000000000000
+आकारः आयतः
+ज्यापदानि 20
+आवृत्तयः 11
+अन्तिमभेदः 7.36355421e-14 3d34ba0000000000
+संस्थानावशेषः 5.16253706e-15 3cf7400000000000
+गुणकः १ 0.240346275 3fcec3aab0151640
+गुणकः ३ 2.92570269e-2 3f9df58dd6fada6a
+गुणकः ५ 6.22240594e-3 3f797caa60314991
+उत्थापनप्रवणता 4.530420557 40121f2691050b9b
+उत्थापनप्रवणतांशः 0.079070755 3fb43dfb23bc4550
+प्रेरितकर्षगुणः 4.82871931e-2 3fa8b91956064ada
+विस्तारदक्षता 0.953937057 3fee86a701dd4e30
+कोणान्तरम् 7.077240346 401c4f1817e47b52
+पक्षोत्थापनम् 0.559602739 3fe1e84400de6460
+प्रेरितकर्षः 0.017415615 3f91d56626ad1f0e
+कर्षभेदः 3.46944695e-18 3c50000000000000
+भारः 0 1.000000000 0.000000000 0000000000000000
+भारः 1 0.987688341 0.014327994 3f8d57febf20fc0d
+भारः 2 0.951056516 0.026066093 3f9ab111ddcb0f2c
+भारः 3 0.891006524 0.034921477 3fa1e13a536f1ccc
+भारः 4 0.809016994 0.041321521 3fa528182b64460b
+भारः 5 0.707106781 0.045830887 3fa777255f207669
+भारः 6 0.587785252 0.048945822 3fa90f6d41eddbc0
+भारः 7 0.453990500 0.051041408 3faa2219723ee01f
+भारः 8 0.309016994 0.052377202 3faad12f40004a09
+भारः 9 0.156434465 0.053118478 3fab32585c927eb0
+भारः 10 0.000000000 0.053355963 3fab51790a4c3e4d
+स्थितिः 0
+</pre>
+</details>
+
+<details id="yourRun">
+  <summary>The same lines for your current inputs</summary>
+  <p class="note">The page prints the lines that the Sassembly program prints, in the same format, for the inputs above. Command: <code id="yourCmd"></code></p>
+  <pre id="yourText" lang="sa"></pre>
+</details>
+
+<section aria-labelledby="h-words">
+<h2 id="h-words">The words of the sources</h2>
+<p class="note">Texts and translations are quoted from the Paramtatva research note "Asakṛt-karma and Mādhava's Series v1" (2026-12-18). Only passages that the note confirmed in an opened source are shown. The translations from Sanskrit are the note author's own.</p>
+
+<h3>Repeat until it becomes fixed</h3>
+<p>Commentary on the <i>Āryabhaṭīya</i>, Golapāda, verse 34, on the half-duration of an eclipse (<i>sthityardha</i>) corrected for parallax. Text from K. S. Shukla's edition (INSA, 1976), GRETIL e-text [S2]. The e-text contains two commentaries, by Bhāskara I and by Someśvara, and it does not show which of them wrote this passage. So no author is named here.</p>
+<blockquote class="iast" lang="sa-Latn">tat punar madhyakālāt viśodhya <b>asakṛt</b> sthityardham utpādayet <b>yāvat sthiram bhavati</b> |</blockquote>
+<p>"Subtract that again from the time of mid-eclipse, and produce the half-duration repeatedly, until it becomes fixed."</p>
+<blockquote class="iast" lang="sa-Latn">… tat eva karma punar kriyate yāvat sthiram bhavati |</blockquote>
+<p>"… that same operation is done again until it becomes fixed."</p>
+<p>Sarma, Pai, Joshi and Ramasubramanian, writing on the manda hypotenuse in Bhāskara I's model (c. 629): "Bhāskara prescribes an iterative procedure called asakṛt-karma" [S1]. There the radius of the epicycle and the hypotenuse each depend on the other, so the quantity sought appears on both sides of its own equation. On this page the same is true of the coefficients A_n: each one is computed from the others.</p>
+
+<h3>A rule turned into a loop, and its warning</h3>
+<p><i>Tantrasaṅgraha</i> 2.17 of Nīlakaṇṭha Somayājī, as quoted by Krishnachandran (2024) [S4]:</p>
+<blockquote class="iast" lang="sa-Latn">
+  <span class="line">śiṣṭacāpaghanaṣaṣṭhabhāgato vistarārdhakṛtibhaktavarjitam |</span>
+  <span class="line">śiṣṭacāpam iha śiñjinī bhavet spaṣṭatā bhavati cālpatāvaśāt ||</span>
+</blockquote>
+<p>"Take one sixth of the cube of the remaining arc, divide it by the square of the radius, and subtract it from the remaining arc. The result here is the chord (<i>śiñjinī</i>, the Rsine). It is accurate because the arc is small."</p>
+<p>In modern form, R sin(s/R) ≈ s − s³/(6R²). Krishnachandran reports that Śaṅkara Vāriyar (c. 1500–1560) turns this rule into an iteration for the arc: s₀ = m, sᵢ = m + sᵢ₋₁³/(6R²), repeated until two successive values are nearly equal. He also finds that this sequence does not converge to the true arc. It stops changing, but the fixed value carries the error of the two-term rule [S4]. This is why the sweeps on this page are followed by the residual of the original equations and by an independent solution.</p>
+
+<h3>Mādhava's sine and cosine series</h3>
+<p>Mādhava of Saṅgamagrāma lived c. 1340–1425 (sources give slightly different ranges). No work of Mādhava that states the series survives. They are known from later Kerala texts: Nīlakaṇṭha's <i>Tantrasaṅgraha</i> and his <i>Āryabhaṭīya-bhāṣya</i>, Śaṅkara Vāriyar's <i>Yuktidīpikā</i> (sine series vv. 2.440–2.441, cosine series vv. 2.442–2.443), the <i>Kriyākramakarī</i>, which attributes the arctangent series to Mādhava, and Jyeṣṭhadeva's <i>Yuktibhāṣā</i>, which gives the proofs [S6, S10]. In modern form, with arc s and radius R:</p>
+<p class="calc">R sin(s/R) = s − s³/(3!·R²) + s⁵/(5!·R⁴) − s⁷/(7!·R⁶) + …</p>
+<p class="calc">R − R cos(s/R) = s²/(2!·R) − s⁴/(4!·R³) + s⁶/(6!·R⁵) − …</p>
+<p>The sine verse builds each term from the one before: t<sub>k</sub> = t<sub>k−1</sub> · s² / (((2k)² + 2k) · R²), because 2² + 2 = 6 = 2·3 and 4² + 4 = 20 = 4·5. In the cosine (versine) rule the divisors are (2k)² − 2k instead [S10, S11]. The program uses R = 1 and the same recurrences. The Sanskrit of the verses is not shown, because the note has only a damaged OCR copy of them.</p>
+</section>
+
+<section aria-labelledby="h-frame">
+<h2 id="h-frame">What is classical and what is modern</h2>
+<p>The physics on this page is modern. Airfoil lift theory (Kutta, Joukowski, Prandtl, Glauert), Prandtl's lifting line and the NACA 4-digit sections belong to the 20th century. None of it appears in the Sanskrit sources above.</p>
+<p>Only the numerical methods are classical:</p>
+<ul>
+  <li><b>Asakṛt-karma</b>, repeating a rule until the value is fixed, is the loop that solves the lifting-line equations. The rule applied in each round is a Gauss–Seidel sweep. That sweep, the combination of the equations before it, the tolerance and the floating-point arithmetic are modern. The square root is also an asakṛt loop (the Heron rule).</li>
+  <li><b>Mādhava's series</b> give the sine, the cosine and the arctangent. The reduction of the argument before the series is ours, not Mādhava's.</li>
+</ul>
+<h3>What we do not claim</h3>
+<ol>
+  <li>That any Indian text describes wings, lift, airfoils or flight aerodynamics.</li>
+  <li>That Āryabhaṭa, Bhāskara I, Mādhava or Nīlakaṇṭha invented the Gauss–Seidel method, the lifting line, or calculus as a whole.</li>
+  <li>That every series named here is certainly Mādhava's own. Most are attributions in later texts.</li>
+  <li>That the Kerala results reached Europe and influenced Newton, Gregory or Leibniz. Roy finds no such connection.</li>
+  <li>That this engine uses the original algorithm unchanged. It adds tolerances, argument reduction, the combination of the equations and floating-point arithmetic.</li>
+  <li>Any Sanskrit verse that the research note could not confirm.</li>
+  <li>Exact single dates for Mādhava or Jyeṣṭhadeva.</li>
+</ol>
+<h3>Model limits</h3>
+<p>Thin airfoil: small angles, thin sections, no viscosity. C_l does not depend on thickness, and there is no stall. Lifting line: the section lift slope is a0 = 2π for every section (not a measured value); untwisted wings only; a straight, unswept lifting line; small angles; no fuselage. The rectangular wing's chord is c = b/AR. The thickness formula is the standard one with an open trailing edge (coefficient −0.1015), so the trailing edge has a small thickness of 10t × 0.0021. K is limited to 60 and M to 1,000,000, as in the program.</p>
+</section>
+
+<section aria-labelledby="h-src">
+<h2 id="h-src">Sources</h2>
+<p class="note">Citations for the historical material as given in the research note, §5. Links open the source sites; this page itself fetches nothing.</p>
+<ol class="src">
+  <li>[S1] U. K. V. Sarma, V. Pai, D. M. Joshi, K. Ramasubramanian, "Madhyamānayanaprakāraḥ: a hitherto unknown manuscript ascribed to Mādhava", <i>Indian Journal of History of Science</i> 46.1 (supplement). <a href="https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol46_1_15_Supplement.pdf">insa.nic.in/…/Vol46_1_15_Supplement.pdf</a></li>
+  <li>[S2] <i>Āryabhaṭīya</i> with the commentary of Bhāskara I and Someśvara, ed. K. S. Shukla (INSA, 1976); GRETIL e-text by D. Feller. <a href="https://zenodo.org/records/6466333/files/sa_AryabhaTa-AryabhaTIya-comm.txt">zenodo.org/records/6466333</a></li>
+  <li>[S4] V. N. Krishnachandran, "On the computation of the arcsin function in the Kerala school of astronomy and mathematics", arXiv:2411.08296 (2024). <a href="https://arxiv.org/html/2411.08296v1">arxiv.org/html/2411.08296v1</a></li>
+  <li>[S6] R. Roy, <i>Sources in the Development of Mathematics</i>, Cambridge UP, ch. 1 "Power Series in Fifteenth-Century Kerala" (publisher's excerpt). <a href="https://assets.cambridge.org/97805211/14707/excerpt/9780521114707_excerpt.pdf">assets.cambridge.org/…/9780521114707_excerpt.pdf</a></li>
+  <li>[S9] MacTutor, "Madhava of Sangamagramma". <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Madhava/">mathshistory.st-andrews.ac.uk/Biographies/Madhava/</a></li>
+  <li>[S10] V. N. Krishnachandran, R. C. Joy, K. B. Siji, "On Sangamagrāma Mādhava's (c.1350–c.1425 CE) algorithms for the computation of sine and cosine functions", <i>TechS Vidya e-Journal of Research</i> 1 (2012–13) 88–108. <a href="https://tsvjor.vidyaacademy.ac.in/files/Volume1-2012-13-Papers/TSVJoR-Volume-01-2012-13-09-Krishnachandran.pdf">tsvjor.vidyaacademy.ac.in/…/Krishnachandran.pdf</a></li>
+  <li>[S11] A. K. Bag, "Madhava's sine and cosine series", <i>Indian Journal of History of Science</i> 11.1 (1976); OCR text on archive.org. <a href="https://archive.org/stream/madhavas/madhavas_djvu.txt">archive.org/stream/madhavas</a></li>
+</ol>
+<p class="note">Physics formulas are the standard textbook relations of thin-airfoil theory (Glauert), Prandtl's lifting line and the NACA 4-digit section, as written out in the README of the Sassembly program. Reference values used in the checks, computed independently by closed-form integration and a direct linear solve (not quoted from a book): NACA 2412 α_L0 = −2.0772°, C_m,c/4 = −0.05312; rectangular wing AR 6: δ = 0.0483, e = 0.9539, C_Lα = 4.5304 per radian; elliptic wing: C_Lα = a0/(1 + a0/(π AR)), δ = 0.</p>
+</section>
+
+<footer>
+  <p>Prepared by Paramtatva. The computation is a JavaScript port of <code>reference-v1.py</code>, the Python reference of the Sassembly v1.2.1 program <code>wing-engine-v1.t1</code>. It uses the same double operations in the same order. The page runs offline.</p>
+  <p>Textbook-level, incompressible, inviscid wing aerodynamics, for learning. Not an engineering design tool. No structural or viscous effects.</p>
+</footer>
+</main>
+
+<script>
+// BEGIN ENGINE
+// Port of reference-v1.py (Python reference of the Sassembly v1.2.1 program
+// wing-engine-v1.t1, module पक्षयन्त्रम्). Same algorithms, same IEEE double
+// operations, same order, same printed lines. No Math library call is used in
+// this block. The trace hooks (ST.tr, ST.sr) only record values; they change
+// no arithmetic.
+var Paksha = (function () {
+  "use strict";
+  var DV = new DataView(new ArrayBuffer(8));
+  function fbits(i) { DV.setBigUint64(0, BigInt.asUintN(64, BigInt(i))); return DV.getFloat64(0); }
+  function bitsof(x) { DV.setFloat64(0, x); return DV.getBigUint64(0); }
+  function fl(n) { return Number(n); }
+  // double -> integer, round to nearest even (fcvt.l.d, RNE; Python round)
+  function toint(x) {
+    var t = x - (x % 1);              // truncation (exact)
+    var f = (t > x) ? t - 1 : t;      // floor
+    var d = x - f;
+    var r;
+    if (d > 0.5) r = f + 1;
+    else if (d < 0.5) r = f;
+    else r = (f % 2 === 0) ? f : f + 1;
+    return r + 0;
+  }
+  var P10 = [1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17];
+
+  // ---- constants
+  var PI = fbits(0x400921FB54442D18n);
+  var ONE = fl(1);
+  var TWO = fl(2);
+  var TOL15 = fl(1) / P10[15];    // Madhava sine/cosine stop
+  var TOL17 = fl(1) / P10[17];    // arctangent series stop
+  var TOL12 = fl(1) / P10[12];    // asakrt stop
+  var GEOM = 20;                  // geometry stations: theta = i*pi/20
+  var LOADPTS = 10;               // loading points: theta = k*pi/20, k = 0..10
+
+  var ST = null;
+  // lifting-line arrays (globals in the .t1 as well)
+  var LL = { K: 0, TH: [], SN: [], MU: [], WQ: [], S: [], G: [], A: [] };
+  var AF = { m: 0, p: 0, t: 0 };
+  var TA = { s0: 0, s1: 0, s2: 0 };
+  function reset() { ST = { rounds: 0, terms: 0, fail: 0, nonconv: 0, lastd: 0, out: [], tr: null, sr: null }; }
+  reset();
+
+  function fabs(x) { if (x < fl(0)) return fl(0) - x; return x; }
+
+  // ---- printing
+  function emit(s) { ST.out.push(s); }
+  function hex16(x) { return bitsof(x).toString(16).padStart(16, "0"); }
+  function fixed9(x) {
+    var s = "";
+    if (x < fl(0)) s = "-";
+    var v = BigInt(toint(fabs(x) * P10[9]));
+    return s + String(v / 1000000000n) + "." + String(v % 1000000000n).padStart(9, "0");
+  }
+  function sci(x) {
+    if (x === fl(0)) return "0.00000000e+0";
+    var s = "";
+    if (x < fl(0)) s = "-";
+    var a = fabs(x);
+    var e = 0;
+    while (a >= fl(10)) { a = a / fl(10); e += 1; }
+    while (a < fl(1)) { a = a * fl(10); e -= 1; }
+    var m = toint(a * P10[8]);
+    if (m >= 1000000000) { m = 100000000; e += 1; }
+    var es = "+";
+    if (e < 0) es = "-";
+    var hi = (m - (m % 100000000)) / 100000000;
+    return s + String(hi) + "." + String(m % 100000000).padStart(8, "0") + "e" + es + String(e < 0 ? -e : e);
+  }
+  function pval(label, x) { emit(label + " " + fixed9(x) + " " + hex16(x)); }
+  function psci(label, x) { emit(label + " " + sci(x) + " " + hex16(x)); }
+  function pint(label, n) { emit(label + " " + String(n)); }
+  function dec(n, k) { return fl(n) / P10[k]; }   // n / 10^k, the same double as the decimal literal
+
+  // ---- asakrt-karma: x <- g(x) until |dx| < 1e-12 * scale, or the round limit.
+  //   kind 1  vargamula (square root), Heron: g(x) = (x + a/x)/2; scale max(1,|x|); 200 rounds
+  //   kind 2  one Gauss-Seidel sweep of the lifting-line equations:
+  //           g(x) = x + max|dA| of the sweep; scale 1 (absolute); 10000 rounds
+  function asakrt(kind, x0, p1) {
+    var rec = (ST.tr && !ST.tr.done && ST.tr.kind === kind) ? ST.tr : null;
+    if (rec) rec.x0 = x0;
+    var x = x0;
+    var r = 0;
+    var going = 1;
+    var limit = 200;
+    if (kind === 2) limit = 10000;
+    while (going === 1) {
+      var xn = gfun(kind, x, p1);
+      r += 1;
+      var d = fabs(xn - x);
+      x = xn;
+      var sc = fabs(x);
+      if (sc < fl(1)) sc = fl(1);
+      if (kind === 2) sc = fl(1);
+      if (d < TOL12 * sc) going = 0;
+      if (rec) rec.rows.push({ r: r, x: x, d: d, maxd: ST.lastd, a1: kind === 2 ? LL.A[0] : x, lim: TOL12 * sc, stop: going === 0 });
+      if (r >= limit) {
+        if (going === 1) ST.nonconv = 1;
+        going = 0;
+      }
+    }
+    if (rec) rec.done = true;
+    ST.rounds = r;
+    return x;
+  }
+  function gfun(kind, x, p1) {
+    if (kind === 1) return (x + p1 / x) / TWO;
+    return x + gs_sweep();
+  }
+  function vargamula(a) {
+    if (a === fl(0)) { ST.rounds = 0; return fl(0); }
+    return asakrt(1, (a + fl(1)) / TWO, a);
+  }
+
+  // ---- jya / kotijya (Madhava's series)
+  function reduce_angle(x) {
+    var tp = PI * TWO;
+    var k = toint(x / tp);
+    return x - fl(k) * tp;
+  }
+  function jya(x) {
+    var r = reduce_angle(x);
+    var hp = PI / TWO;
+    if (r > hp) r = PI - r;
+    if (r < fl(0) - hp) r = (fl(0) - PI) - r;
+    var rec = (ST.sr && ST.sr.want === "sin" && !ST.sr.sin) ? (ST.sr.sin = { x: x, r: r, rows: [] }) : null;
+    var r2 = r * r;
+    var term = r;
+    var total = r;
+    if (rec) rec.rows.push({ k: 0, term: term, total: total });
+    var n = 1;
+    var going = 1;
+    while (going === 1) {
+      term = fl(0) - (term * r2) / fl((2 * n) * (2 * n + 1));
+      total = total + term;
+      if (rec) rec.rows.push({ k: n, term: term, total: total });
+      n += 1;
+      if (fabs(term) < TOL15) going = 0;
+    }
+    if (rec) { rec.next = fl(0) - (term * r2) / fl((2 * n) * (2 * n + 1)); rec.terms = n; rec.value = total; }
+    ST.terms = n;
+    return total;
+  }
+  function kojya(x) {
+    var r = fabs(reduce_angle(x));
+    var hp = PI / TWO;
+    var sign = 0;
+    if (r > hp) { r = PI - r; sign = 1; }
+    var rec = (ST.sr && ST.sr.want === "cos" && !ST.sr.cos) ? (ST.sr.cos = { x: x, r: r, sign: sign, rows: [] }) : null;
+    var r2 = r * r;
+    var term = fl(1);
+    var total = fl(1);
+    if (rec) rec.rows.push({ k: 0, term: term, total: total });
+    var n = 1;
+    var going = 1;
+    while (going === 1) {
+      term = fl(0) - (term * r2) / fl((2 * n - 1) * (2 * n));
+      total = total + term;
+      if (rec) rec.rows.push({ k: n, term: term, total: total });
+      n += 1;
+      if (fabs(term) < TOL15) going = 0;
+    }
+    if (rec) { rec.next = fl(0) - (term * r2) / fl((2 * n - 1) * (2 * n)); rec.terms = n; rec.value = sign === 1 ? fl(0) - total : total; }
+    ST.terms = n;
+    if (sign === 1) return fl(0) - total;
+    return total;
+  }
+  function sparsacapa(x) {
+    var neg = 0;
+    var a = x;
+    if (a < fl(0)) { neg = 1; a = fl(0) - a; }
+    var inv = 0;
+    if (a > fl(1)) { inv = 1; a = fl(1) / a; }
+    a = a / (fl(1) + vargamula(fl(1) + a * a));
+    a = a / (fl(1) + vargamula(fl(1) + a * a));
+    var a2 = a * a;
+    var p = a;
+    var total = a;
+    var k = 1;
+    var going = 1;
+    while (going === 1) {
+      p = fl(0) - p * a2;
+      var t = p / fl(2 * k + 1);
+      total = total + t;
+      k += 1;
+      if (fabs(t) < TOL17) going = 0;
+    }
+    var res = total * fl(4);
+    if (inv === 1) res = PI / TWO - res;
+    if (neg === 1) res = fl(0) - res;
+    return res;
+  }
+  function degrees(r) { return (r * fl(180)) / PI; }
+  function radians(d) { return (d * PI) / fl(180); }
+
+  // ---- NACA 4-digit section (standard open trailing edge, coefficient 0.1015)
+  function camber(x) {
+    var m = AF.m, p = AF.p;
+    if (m === fl(0)) return fl(0);
+    if (x < p) return (m / (p * p)) * ((TWO * p) * x - x * x);
+    var q = ONE - p;
+    return (m / (q * q)) * (((ONE - TWO * p) + (TWO * p) * x) - x * x);
+  }
+  function camber_slope(x) {
+    var m = AF.m, p = AF.p;
+    if (m === fl(0)) return fl(0);
+    if (x < p) return ((TWO * m) / (p * p)) * (p - x);
+    var q = ONE - p;
+    return ((TWO * m) / (q * q)) * (p - x);
+  }
+  function thickness(x) {
+    var t = AF.t;
+    var c0 = dec(2969, 4), c1 = dec(126, 3), c2 = dec(3516, 4), c3 = dec(2843, 4), c4 = dec(1015, 4);
+    var xx = x * x;
+    var poly = (((c0 * vargamula(x) - c1 * x) - c2 * xx) + c3 * (xx * x)) - c4 * ((xx * x) * x);
+    return (fl(5) * t) * poly;
+  }
+  function set_section(code) {
+    AF.m = dec((code - code % 1000) / 1000, 2);
+    AF.p = dec(((code - code % 100) / 100) % 10, 1);
+    AF.t = dec(code % 100, 2);
+  }
+  // Upper and lower surface at cosine spacing x = (1 - cos th)/2, th = i*pi/20.
+  function geometry(geo) {
+    pint("आकृतिबिन्दवः", GEOM);
+    for (var i = 0; i <= GEOM; i++) {
+      var th = (fl(i) * PI) / fl(GEOM);
+      var x = (ONE - kojya(th)) / TWO;
+      var yt = thickness(x);
+      var yc = camber(x);
+      var ang = sparsacapa(camber_slope(x));
+      var sn = jya(ang);
+      var cs = kojya(ang);
+      var xu = x - yt * sn;
+      var yu = yc + yt * cs;
+      var xl = x + yt * sn;
+      var yl = yc - yt * cs;
+      if (geo) geo.push({ i: i, th: th, x: x, yt: yt, yc: yc, psi: ang, xu: xu, yu: yu, xl: xl, yl: yl });
+      emit("पृष्ठम् " + String(i) + " " + fixed9(xu) + " " + fixed9(yu) + " " + fixed9(xl) + " " + fixed9(yl) + " " + hex16(yu) + " " + hex16(yl));
+    }
+  }
+
+  // ---- thin-airfoil theory: midpoint rule with M midpoints th_j = (2j-1)pi/(2M)
+  function thin_integrals(M) {
+    var h = PI / fl(M);
+    var s0 = fl(0), s1 = fl(0), s2 = fl(0);
+    for (var j = 1; j <= M; j++) {
+      var th = (fl(2 * j - 1) * PI) / fl(2 * M);
+      var c = kojya(th);
+      var x = (ONE - c) / TWO;
+      var d = camber_slope(x);
+      s0 = s0 + d;
+      s1 = s1 + d * c;
+      s2 = s2 + d * ((TWO * c) * c - ONE);
+    }
+    TA.s0 = s0 * h;
+    TA.s1 = s1 * h;
+    TA.s2 = s2 * h;
+  }
+  // c * [I0, I1, I2] over [a, b] for dz/dx = c (q + cos th / 2)
+  function closed_part(a, b, q, c) {
+    var sa = jya(a);
+    var sb = jya(b);
+    var i0 = q * (b - a) + (sb - sa) / TWO;
+    var i1 = q * (sb - sa) + (((b / TWO + jya(TWO * b) / fl(4)) - (a / TWO + jya(TWO * a) / fl(4))) / TWO);
+    var i2 = (q * (jya(TWO * b) - jya(TWO * a))) / TWO + (((jya(fl(3) * b) / fl(3) + sb) - (jya(fl(3) * a) / fl(3) + sa)) / fl(4));
+    return [c * i0, c * i1, c * i2];
+  }
+  // the same three integrals in closed form, th_p = 2 atan(sqrt(p/(1-p)))
+  function thin_closed() {
+    var m = AF.m, p = AF.p;
+    if (m === fl(0)) { TA.s0 = fl(0); TA.s1 = fl(0); TA.s2 = fl(0); return; }
+    var q = p - ONE / TWO;
+    var tp = TWO * sparsacapa(vargamula(p / (ONE - p)));
+    var c1 = (TWO * m) / (p * p);
+    var r = ONE - p;
+    var c2 = (TWO * m) / (r * r);
+    var f = closed_part(fl(0), tp, q, c1);
+    var g = closed_part(tp, PI, q, c2);
+    TA.s0 = f[0] + g[0];
+    TA.s1 = f[1] + g[1];
+    TA.s2 = f[2] + g[2];
+  }
+  function alpha_l0() { return (TA.s0 - TA.s1) / PI; }
+  function moment_c4() {
+    var A1 = (TWO * TA.s1) / PI;
+    var A2 = (TWO * TA.s2) / PI;
+    return (PI / fl(4)) * (A2 - A1);
+  }
+  function thin_airfoil(M, alpha_deg, o) {
+    thin_integrals(M);
+    pint("खण्डाः", M);
+    var al0 = alpha_l0();
+    pval("शून्योत्थापनकोणः", degrees(al0));
+    var ar = radians(alpha_deg);
+    var A0 = ar - TA.s0 / PI;
+    var A1 = (TWO * TA.s1) / PI;
+    var A2 = (TWO * TA.s2) / PI;
+    pval("ग्लाउर्टः ०", A0);
+    pval("ग्लाउर्टः १", A1);
+    pval("ग्लाउर्टः २", A2);
+    var cl = PI * ((TWO * A0) + A1);
+    pval("उत्थापनगुणाङ्कः", cl);
+    var cl2 = (TWO * PI) * (ar - al0);
+    psci("उत्थापनभेदः", cl - cl2);
+    var cm = moment_c4();
+    pval("आघूर्णगुणाङ्कः", cm);
+    if (o) { o.al0 = al0; o.A0 = A0; o.A1 = A1; o.A2 = A2; o.cl = cl; o.cl2 = cl2; o.cm = cm; o.s0 = TA.s0; o.s1 = TA.s1; o.s2 = TA.s2; }
+    return al0;
+  }
+
+  // ---- lifting line. Monoplane equation at th_i = i pi/(2K), odd n = 2j+1:
+  //   sum_n A_n sin(n th_i)(mu_i n + sin th_i) = mu_i alpha sin th_i, alpha = 1 rad.
+  // Plain Gauss-Seidel on these rows diverges. The rows are divided by mu_i and
+  // combined with the discrete orthogonality of the odd sines; same solution,
+  //   G_mn = n delta_mn + (2/K) sum_i w_i (sin th_i / mu_i) sin(m th_i) sin(n th_i),
+  // symmetric positive definite, right side delta_m1. Plain Gauss-Seidel converges.
+  function gs_sweep() {
+    var K = LL.K, G = LL.G, A = LL.A;
+    var maxd = fl(0);
+    for (var a = 0; a < K; a++) {
+      var s = fl(0);
+      if (a === 0) s = ONE;
+      for (var b = 0; b < K; b++) {
+        if (b !== a) s = s - G[a * K + b] * A[b];
+      }
+      var nw = s / G[a * K + a];
+      var d = fabs(nw - A[a]);
+      if (d > maxd) maxd = d;
+      A[a] = nw;
+    }
+    ST.lastd = maxd;
+    return maxd;
+  }
+  function lifting_line(K, AR, plan) {
+    var a0 = TWO * PI;
+    LL.K = K;
+    var TH = [], SN = [], MU = [], WQ = [];
+    for (var i = 0; i < K; i++) {
+      var th = (fl(i + 1) * PI) / fl(2 * K);
+      TH[i] = th;
+      var sn = jya(th);
+      SN[i] = sn;
+      var mu;
+      if (plan === 0) mu = a0 / (fl(4) * AR);
+      else mu = (a0 * sn) / (PI * AR);
+      MU[i] = mu;
+      var wq = sn / mu;
+      if (i === K - 1) wq = wq / TWO;
+      WQ[i] = wq;
+    }
+    var S = new Array(K * K);
+    for (var j = 0; j < K; j++) {
+      for (i = 0; i < K; i++) S[j * K + i] = jya(fl(2 * j + 1) * TH[i]);
+    }
+    var G = new Array(K * K);
+    var tk = TWO / fl(K);
+    for (var a = 0; a < K; a++) {
+      for (var b = 0; b < K; b++) {
+        var s = fl(0);
+        for (i = 0; i < K; i++) s = s + (WQ[i] * S[a * K + i]) * S[b * K + i];
+        var g = s * tk;
+        if (a === b) g = g + fl(2 * a + 1);
+        G[a * K + b] = g;
+      }
+    }
+    LL.TH = TH; LL.SN = SN; LL.MU = MU; LL.WQ = WQ; LL.S = S; LL.G = G;
+    var A = [];
+    for (i = 0; i < K; i++) A[i] = fl(0);
+    LL.A = A;
+    asakrt(2, fl(0), fl(0));
+    // residual of the original collocation rows
+    var worst = fl(0);
+    for (i = 0; i < K; i++) {
+      var r = fl(0);
+      for (j = 0; j < K; j++) r = r + (A[j] * S[j * K + i]) * ((MU[i] * fl(2 * j + 1)) + SN[i]);
+      r = r - MU[i] * SN[i];
+      if (fabs(r) > worst) worst = fabs(r);
+    }
+    return worst;
+  }
+  function ll_delta() {
+    var K = LL.K, A = LL.A;
+    var d = fl(0);
+    for (var j = 1; j < K; j++) {
+      var rt = A[j] / A[0];
+      d = d + (fl(2 * j + 1) * rt) * rt;
+    }
+    return d;
+  }
+  // Gamma / (b V) = 2 (alpha - alpha_L0) sum A_n sin(n theta)
+  function ll_loading(theta, ar) {
+    var K = LL.K, A = LL.A;
+    var g = fl(0);
+    for (var j = 0; j < K; j++) g = g + A[j] * jya(fl(2 * j + 1) * theta);
+    return (TWO * ar) * g;
+  }
+  function wing(K, AR, plan, ar, o) {
+    pval("पक्षानुपातः", AR);
+    if (plan === 0) emit("आकारः आयतः");
+    else emit("आकारः दीर्घवृत्तः");
+    pint("ज्यापदानि", K);
+    var res = lifting_line(K, AR, plan);
+    pint("आवृत्तयः", ST.rounds);
+    psci("अन्तिमभेदः", ST.lastd);
+    psci("संस्थानावशेषः", res);
+    var A = LL.A;
+    pval("गुणकः १", A[0]);
+    if (K > 1) psci("गुणकः ३", A[1]);
+    if (K > 2) psci("गुणकः ५", A[2]);
+    var cla = (PI * AR) * A[0];
+    pval("उत्थापनप्रवणता", cla);
+    var clad = (cla * PI) / fl(180);
+    pval("उत्थापनप्रवणतांशः", clad);
+    var delta = ll_delta();
+    psci("प्रेरितकर्षगुणः", delta);
+    var e = ONE / (ONE + delta);
+    pval("विस्तारदक्षता", e);
+    pval("कोणान्तरम्", degrees(ar));
+    var CL = cla * ar;
+    pval("पक्षोत्थापनम्", CL);
+    var sd = fl(0);
+    for (var j = 0; j < K; j++) {
+      var an = A[j] * ar;
+      sd = sd + (fl(2 * j + 1) * an) * an;
+    }
+    var CDi = (PI * AR) * sd;
+    pval("प्रेरितकर्षः", CDi);
+    var cdd = CDi - (CL * CL) / ((PI * AR) * e);
+    psci("कर्षभेदः", cdd);
+    var load = [];
+    for (var k = 0; k <= LOADPTS; k++) {
+      var th = (fl(k) * PI) / fl(2 * LOADPTS);
+      var eta = kojya(th);
+      var gm = ll_loading(th, ar);
+      load.push({ k: k, th: th, eta: eta, g: gm });
+      emit("भारः " + String(k) + " " + fixed9(eta) + " " + fixed9(gm) + " " + hex16(gm));
+    }
+    if (o) {
+      o.K = K; o.AR = AR; o.plan = plan; o.ar = ar; o.res = res; o.lastd = ST.lastd; o.A = A.slice();
+      o.cla = cla; o.clad = clad; o.delta = delta; o.e = e; o.CL = CL; o.CDi = CDi; o.cdd = cdd; o.load = load;
+    }
+    return [cla, delta, e];
+  }
+
+  // ---- one design case
+  function design(code, AR, plan, alpha, K, M, o) {
+    emit("नाका " + String(code).padStart(4, "0"));
+    set_section(code);
+    pval("मध्यवक्रता", AF.m);
+    pval("वक्रतास्थानम्", AF.p);
+    pval("स्थौल्यम्", AF.t);
+    var geo = [];
+    geometry(geo);
+    pval("आक्रमणकोणः", alpha);
+    var al0 = thin_airfoil(M, alpha, o);
+    var sw = [];
+    ST.tr = { kind: 2, x0: null, rows: sw, done: false };
+    wing(K, AR, plan, radians(alpha) - al0, o);
+    var tr = ST.tr; ST.tr = null;
+    o.code = code; o.m = AF.m; o.p = AF.p; o.t = AF.t; o.geo = geo; o.alpha = alpha; o.M = M;
+    o.sweeps = tr.rows; o.rounds = tr.rows.length;
+  }
+
+  // ---- checks (the verification suite)
+  function check(label, diff, tol) {
+    psci(label + " अन्तरम्", diff);
+    if (fabs(diff) > tol) { ST.fail = 1; emit(label + " विफलम्"); }
+    else emit(label + " सफलम्");
+  }
+  function suite() {
+    emit("परीक्षाक्रमः");
+    var t14 = TOL15 * fl(10);
+    var s = jya(PI / fl(6));
+    pval("ज्या षष्ठांशः", s);
+    pint("पदानि", ST.terms);
+    check("ज्या षष्ठांशः", s - dec(5, 1), t14);
+    var c = kojya(PI / fl(3));
+    pval("कोटिज्या तृतीयांशः", c);
+    pint("पदानि", ST.terms);
+    check("कोटिज्या तृतीयांशः", c - dec(5, 1), t14);
+    s = jya(fl(1));
+    c = kojya(fl(1));
+    check("त्रिज्या एकम्", (s * s + c * c) - fl(1), t14);
+    var r = vargamula(TWO);
+    pval("वर्गमूलम् द्वे", r);
+    pint("आवृत्तयः", ST.rounds);
+    check("वर्गमूलम् द्वे", r * r - TWO, t14);
+    var a = sparsacapa(fl(1));
+    check("स्पर्शचापम् एकम्", a * fl(4) - PI, t14);
+    a = sparsacapa(vargamula(fl(3)));
+    check("स्पर्शचापम् त्रिमूलम्", a * fl(3) - PI, t14);
+    emit("नाका 0012");
+    set_section(12);
+    var te = TWO * thickness(ONE);
+    pval("पश्चस्थौल्यम्", te);
+    check("पश्चस्थौल्यम्", te - (fl(10) * AF.t) * dec(21, 4), t14);
+    var tm = TWO * thickness(dec(3, 1));
+    pval("महत्तमस्थौल्यम्", tm);
+    check("महत्तमस्थौल्यम्", tm - AF.t, dec(5, 5));
+    emit("नाका 2412");
+    set_section(2412);
+    var yc = camber(AF.p);
+    pval("महत्तमवक्रता", yc);
+    check("महत्तमवक्रता", yc - AF.m, t14);
+    emit("नाका 0012");
+    set_section(12);
+    thin_integrals(2000);
+    pint("खण्डाः", 2000);
+    var al0 = alpha_l0();
+    pval("शून्योत्थापनकोणः", degrees(al0));
+    check("शून्योत्थापनकोणः", al0, fl(0));
+    check("आघूर्णगुणाङ्कः", moment_c4(), fl(0));
+    emit("नाका 2412");
+    set_section(2412);
+    thin_closed();
+    var al0c = degrees(alpha_l0());
+    var cmc = moment_c4();
+    pval("बन्धसूत्रकोणः", al0c);
+    pval("बन्धसूत्राघूर्णः", cmc);
+    check("बन्धसूत्रकोणः ग्रन्थः", al0c - (fl(0) - dec(20772, 4)), dec(5, 5));
+    check("बन्धसूत्राघूर्णः ग्रन्थः", cmc - (fl(0) - dec(5312, 5)), dec(5, 6));
+    thin_integrals(2000);
+    pint("खण्डाः", 2000);
+    al0 = degrees(alpha_l0());
+    var cm = moment_c4();
+    pval("शून्योत्थापनकोणः", al0);
+    pval("आघूर्णगुणाङ्कः", cm);
+    check("शून्योत्थापनकोणः बन्धसूत्रम्", al0 - al0c, dec(1, 6));
+    check("आघूर्णगुणाङ्कः बन्धसूत्रम्", cm - cmc, dec(1, 7));
+    var ar = radians(fl(5));
+    var A0 = ar - TA.s0 / PI;
+    var A1 = (TWO * TA.s1) / PI;
+    var cl = PI * ((TWO * A0) + A1);
+    pval("उत्थापनगुणाङ्कः", cl);
+    check("उत्थापनगुणाङ्कः", cl - (TWO * PI) * (ar - alpha_l0()), t14);
+    var AR = fl(6);
+    var a0 = TWO * PI;
+    emit("आयतः");
+    var res = lifting_line(40, AR, 0);
+    pint("ज्यापदानि", 40);
+    pint("आवृत्तयः", ST.rounds);
+    check("संस्थानावशेषः", res, dec(1, 11));
+    var cla = (PI * AR) * LL.A[0];
+    var delta = ll_delta();
+    var e = ONE / (ONE + delta);
+    pval("उत्थापनप्रवणता", cla);
+    pval("प्रेरितकर्षगुणः", delta);
+    pval("विस्तारदक्षता", e);
+    check("उत्थापनप्रवणता ग्रन्थः", cla - dec(45304, 4), dec(5, 5));
+    check("प्रेरितकर्षगुणः ग्रन्थः", delta - dec(483, 4), dec(5, 5));
+    check("विस्तारदक्षता ग्रन्थः", e - dec(9539, 4), dec(5, 5));
+    emit("दीर्घवृत्तः");
+    res = lifting_line(20, AR, 1);
+    pint("ज्यापदानि", 20);
+    pint("आवृत्तयः", ST.rounds);
+    check("संस्थानावशेषः", res, dec(1, 11));
+    cla = (PI * AR) * LL.A[0];
+    pval("उत्थापनप्रवणता", cla);
+    check("उत्थापनप्रवणता सूत्रम्", cla - a0 / (ONE + a0 / (PI * AR)), TOL12);
+    delta = ll_delta();
+    psci("प्रेरितकर्षगुणः", delta);
+    check("प्रेरितकर्षगुणः शून्यम्", delta, dec(1, 10) / P10[10]);
+    var groot = ll_loading(PI / TWO, ONE);
+    var worst = fl(0);
+    for (var k = 0; k <= LOADPTS; k++) {
+      var th = (fl(k) * PI) / fl(2 * LOADPTS);
+      var d = fabs(ll_loading(th, ONE) / groot - jya(th));
+      if (d > worst) worst = d;
+    }
+    check("दीर्घवृत्तभारः", worst, TOL12);
+    emit("मूलप्रकरणम्");
+    design(2412, fl(6), 0, fl(5), 20, 2000, {});
+  }
+
+  // ---- reading the arguments: NACA AR PLAN ALPHA K M (octets, as in the program)
+  function octets(s) { return Array.from(new TextEncoder().encode(String(s))); }
+  function parse_args(argv) {
+    if (argv.length !== 6) return null;
+    var vals = [], ints = [], plan = 0;
+    for (var g = 0; g < 6; g++) {
+      var b = octets(argv[g]);
+      if (g === 2) {
+        var w = b.join(",");
+        if (w === "114,101,99,116") plan = 0;            // rect
+        else if (w === "101,108,108,105,112,116") plan = 1; // ellipt
+        else return null;
+        vals.push(fl(0)); ints.push(0);
+        continue;
+      }
+      var pos = 0, neg = 0;
+      if (g === 3 && b.length > 0 && b[0] === 45) { neg = 1; pos = 1; }
+      var n = 0, k = 0, seen_dot = 0, nd = 0;
+      while (pos < b.length) {
+        var c = b[pos];
+        if (c === 46 && seen_dot === 0) seen_dot = 1;
+        else if (c >= 48 && c <= 57) { n = n * 10 + (c - 48); nd += 1; if (seen_dot === 1) k += 1; }
+        else return null;
+        pos += 1;
+      }
+      if (nd === 0 || nd > 15) return null;
+      var v = fl(n) / P10[k];
+      if (neg === 1) v = fl(0) - v;
+      if (g === 0 || g === 4 || g === 5) { if (k !== 0) return null; }
+      vals.push(v); ints.push(n);
+    }
+    var code = ints[0];
+    if (code > 9999) return null;
+    if (code % 100 === 0) return null;
+    if ((code - code % 1000) / 1000 > 0 && ((code - code % 100) / 100) % 10 === 0) return null;
+    if (ints[1] === 0) return null;
+    if (ints[4] < 1 || ints[4] > 60) return null;
+    if (ints[5] < 1 || ints[5] > 1000000) return null;
+    return [code, vals[1], plan, vals[3], ints[4], ints[5]];
+  }
+
+  // Run as the program does: no arguments = suite; six = one design case.
+  function run(args) {
+    reset();
+    var status = 0, o = null;
+    if (args.length === 0) suite();
+    else {
+      var p = parse_args(args);
+      if (p === null) { emit("प्राचलाः अशुद्धाः"); status = 2; }
+      else { o = {}; design(p[0], p[1], p[2], p[3], p[4], p[5], o); }
+    }
+    if (status === 0) {
+      if (ST.fail === 1) status = 6;
+      if (ST.nonconv === 1) status = 7;
+    }
+    pint("स्थितिः", status);
+    return { text: ST.out.join("\n") + "\n", status: status, result: o };
+  }
+
+  // ---- display helpers (not in the program; same routines, nothing printed)
+  // Madhava cosine terms for geometry station i: x = (1 - cos th)/2, th = i*pi/20
+  function stationTrace(i) {
+    reset();
+    ST.sr = { want: "cos", cos: null };
+    var th = (fl(i) * PI) / fl(GEOM);
+    var c = kojya(th);
+    var rec = ST.sr.cos; ST.sr = null;
+    return { i: i, th: th, deg: degrees(th), cos: rec, value: c, x: (ONE - c) / TWO };
+  }
+  // lifting line alone (K convergence); returns the solution for alpha - alpha_L0 = 1 rad
+  function llOnly(K, AR, plan) {
+    reset();
+    var res = lifting_line(K, AR, plan);
+    var cla = (PI * AR) * LL.A[0];
+    var delta = ll_delta();
+    return { K: K, rounds: ST.rounds, nonconv: ST.nonconv, res: res, A: LL.A.slice(), cla: cla, clad: (cla * PI) / fl(180), delta: delta, e: ONE / (ONE + delta) };
+  }
+  // thin-airfoil integrals alone (M convergence), and the closed form by the series
+  function thinOnly(code, M) {
+    reset(); set_section(code); thin_integrals(M);
+    return { M: M, al0deg: degrees(alpha_l0()), cm: moment_c4() };
+  }
+  function thinClosed(code) {
+    reset(); set_section(code); thin_closed();
+    return { al0deg: degrees(alpha_l0()), cm: moment_c4(), s0: TA.s0, s1: TA.s1, s2: TA.s2 };
+  }
+  // loading Gamma/(bV) at n+1 angles th = k*pi/(2n), from given coefficients
+  function loadCurve(A, ar, n) {
+    reset();
+    var out = [];
+    for (var k = 0; k <= n; k++) {
+      var th = (fl(k) * PI) / fl(2 * n);
+      var g = fl(0);
+      for (var j = 0; j < A.length; j++) g = g + A[j] * jya(fl(2 * j + 1) * th);
+      out.push({ th: th, eta: kojya(th), g: (TWO * ar) * g, ell: (TWO * ar) * (A[0] * jya(th)) });
+    }
+    return out;
+  }
+
+  return { run: run, parse_args: parse_args, stationTrace: stationTrace, llOnly: llOnly, thinOnly: thinOnly,
+           thinClosed: thinClosed, loadCurve: loadCurve, toint: toint, fixed9: fixed9, sci: sci, hex16: hex16,
+           bitsof: bitsof, fbits: fbits, jya: jya, kojya: kojya, sparsacapa: sparsacapa, vargamula: vargamula,
+           degrees: degrees, radians: radians, PI: PI };
+})();
+if (typeof module !== "undefined" && module) module.exports = Paksha;
+// END ENGINE
+</script>
+
+<script>
+// BEGIN CHECKS
+// Independent checks with the JavaScript Math library and closed forms.
+// They share no code with the series and loops above.
+var Indep = (function () {
+  "use strict";
+  // thin-airfoil integrals in closed form (Math.acos, Math.sin): alpha_L0 (deg), C_m,c/4
+  function thinClosed(m, p) {
+    if (m === 0) return { al0deg: 0, cm: 0 };
+    var q = p - 0.5, tp = Math.acos(1 - 2 * p);
+    function part(a, b, c) {
+      var i0 = q * (b - a) + 0.5 * (Math.sin(b) - Math.sin(a));
+      var i1 = q * (Math.sin(b) - Math.sin(a)) + 0.5 * ((b / 2 + Math.sin(2 * b) / 4) - (a / 2 + Math.sin(2 * a) / 4));
+      var i2 = q * (Math.sin(2 * b) - Math.sin(2 * a)) / 2 + 0.25 * ((Math.sin(3 * b) / 3 + Math.sin(b)) - (Math.sin(3 * a) / 3 + Math.sin(a)));
+      return [c * i0, c * i1, c * i2];
+    }
+    var f = part(0, tp, 2 * m / (p * p)), g = part(tp, Math.PI, 2 * m / ((1 - p) * (1 - p)));
+    var s0 = f[0] + g[0], s1 = f[1] + g[1], s2 = f[2] + g[2];
+    return { al0deg: (s0 - s1) / Math.PI * 180 / Math.PI, cm: Math.PI / 4 * (2 * s2 / Math.PI - 2 * s1 / Math.PI) };
+  }
+  // collocation rows of the monoplane equation (alpha - alpha_L0 = 1 rad), with Math.sin
+  function rows(K, AR, plan) {
+    var a0 = 2 * Math.PI, out = [];
+    for (var i = 0; i < K; i++) {
+      var th = (i + 1) * Math.PI / (2 * K), st = Math.sin(th);
+      var mu = plan === 0 ? a0 / (4 * AR) : a0 * st / (Math.PI * AR);
+      var row = [];
+      for (var j = 0; j < K; j++) row.push(Math.sin((2 * j + 1) * th) * (mu * (2 * j + 1) + st));
+      row.push(mu * st);
+      out.push(row);
+    }
+    return out;
+  }
+  // direct Gauss elimination with partial pivoting of the original collocation rows
+  function direct(K, AR, plan) {
+    var R = rows(K, AR, plan), c, r, j;
+    for (c = 0; c < K; c++) {
+      var piv = c;
+      for (r = c + 1; r < K; r++) if (Math.abs(R[r][c]) > Math.abs(R[piv][c])) piv = r;
+      var t = R[c]; R[c] = R[piv]; R[piv] = t;
+      for (r = c + 1; r < K; r++) {
+        var f = R[r][c] / R[c][c];
+        for (j = c; j <= K; j++) R[r][j] -= f * R[c][j];
+      }
+    }
+    var A = new Array(K).fill(0);
+    for (var i = K - 1; i >= 0; i--) {
+      var s = R[i][K];
+      for (j = i + 1; j < K; j++) s -= R[i][j] * A[j];
+      A[i] = s / R[i][i];
+    }
+    var delta = 0;
+    for (j = 1; j < K; j++) delta += (2 * j + 1) * (A[j] / A[0]) * (A[j] / A[0]);
+    return { A: A, cla: Math.PI * AR * A[0], delta: delta, e: 1 / (1 + delta) };
+  }
+  // plain Gauss-Seidel on the raw collocation rows (unknown j from row j): largest |A| after each sweep
+  function rawSweeps(K, AR, plan, n) {
+    var R = rows(K, AR, plan), A = new Array(K).fill(0), out = [];
+    for (var s = 1; s <= n; s++) {
+      var maxd = 0, big = 0;
+      for (var i = 0; i < K; i++) {
+        var v = R[i][K];
+        for (var j = 0; j < K; j++) if (j !== i) v -= R[i][j] * A[j];
+        v /= R[i][i];
+        maxd = Math.max(maxd, Math.abs(v - A[i])); A[i] = v;
+      }
+      for (i = 0; i < K; i++) big = Math.max(big, Math.abs(A[i]));
+      out.push({ sweep: s, maxd: maxd, maxA: big });
+    }
+    return out;
+  }
+  function ellipticCla(AR) { var a0 = 2 * Math.PI; return a0 / (1 + a0 / (Math.PI * AR)); }
+  function rel(a, b) { return b === 0 ? Math.abs(a) : Math.abs(a - b) / Math.abs(b); }
+  return { thinClosed: thinClosed, direct: direct, rawSweeps: rawSweeps, ellipticCla: ellipticCla, rel: rel };
+})();
+if (typeof module !== "undefined" && module) module.exports = Indep;
+// END CHECKS
+</script>
+
+<script>
+(function () {
+  var DEVA = "०१२३४५६७८९";
+  var PRESETS = {
+    p2412: { naca: "2412", AR: "6", plan: "rect", alpha: "5", K: "20", M: "2000" },
+    p0012: { naca: "0012", AR: "6", plan: "rect", alpha: "5", K: "20", M: "2000" },
+    p4415: { naca: "4415", AR: "6", plan: "rect", alpha: "5", K: "20", M: "2000" },
+    pEll: { naca: "2412", AR: "6", plan: "ellipt", alpha: "5", K: "20", M: "2000" }
+  };
+  var RUN_ARGS = ["2412", "6", "rect", "5", "20", "2000"];
+  var state = { deva: true, o: null, station: 5, mCache: {}, closedCache: {} };
+  var $ = function (id) { return document.getElementById(id); };
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function digits(s) { s = String(s); return state.deva ? s.replace(/[0-9]/g, function (c) { return DEVA[+c]; }) : s; }
+  function toAscii(s) { return String(s).replace(/[०-९]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }).replace(/[−–]/g, "-").replace(/[\s_,]/g, ""); }
+  function minus(s) { return s.charAt(0) === "-" ? "−" + s.slice(1) : s; }
+  function fx(x, p) { var t = x.toFixed(p); if (/^-0\.?0*$/.test(t)) t = t.slice(1); return digits(minus(t)); }
+  function full(x) { var t = String(x); return /e/.test(t) ? sc(x, 15) : digits(minus(t)); }
+  function sc(x, p) {
+    if (x === 0) return digits("0");
+    var s = x.toExponential(p === undefined ? 3 : p), i = s.indexOf("e");
+    var m = s.slice(0, i), e = parseInt(s.slice(i + 1), 10);
+    return digits(minus(m)) + " × 10<sup>" + digits(minus(String(e))) + "</sup>";
+  }
+  function sa(t) { return '<span class="sa" lang="sa">' + t + "</span>"; }
+  function kv(rows) {
+    return '<dl class="kv">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + (r[2] ? ' <span class="u">' + r[2] + "</span>" : "") + "</dd>"; }).join("") + "</dl>";
+  }
+  function okSpan(ok, yes, no) { return '<span class="' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ " + yes : "✗ " + no) + "</span>"; }
+  function el(name, attrs, text) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  var R2D = 180 / Math.PI;
+
+  // ---------------------------------------------------------------- inputs
+  function setInputs(p) {
+    $("iNaca").value = digits(p.naca); $("iAR").value = digits(p.AR); $("iAlpha").value = digits(p.alpha);
+    $("iK").value = digits(p.K); $("iM").value = digits(p.M);
+    $(p.plan === "ellipt" ? "plEll" : "plRect").checked = true;
+  }
+  function readArgs() {
+    var naca = toAscii($("iNaca").value), AR = toAscii($("iAR").value), al = toAscii($("iAlpha").value);
+    var K = toAscii($("iK").value), M = toAscii($("iM").value);
+    var plan = $("plEll").checked ? "ellipt" : "rect";
+    if (!/^\d{4}$/.test(naca)) return { err: "Please enter the NACA section as four digits, for example 2412 or २४१२." };
+    if (naca.slice(2) === "00") return { err: "The last two digits (the thickness in % of chord) must not be 00." };
+    if (naca.charAt(0) !== "0" && naca.charAt(1) === "0") return { err: "A cambered section (first digit not 0) needs a camber position digit (the second digit) other than 0." };
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(AR)) return { err: "Please enter the aspect ratio as a plain decimal number, for example 6 or ६." };
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(al)) return { err: "Please enter α as a decimal number of degrees, for example 5, -2.5 or ५." };
+    if (!/^\d+$/.test(K)) return { err: "Please enter K as a whole number from 1 to 60." };
+    if (!/^\d+$/.test(M)) return { err: "Please enter M as a whole number from 1 to 1,000,000." };
+    var vals = [naca, AR, al, K, M];
+    for (var i = 0; i < vals.length; i++) if (vals[i].replace(/[-.]/g, "").length > 15) return { err: "A value has more than 15 digits. The Sassembly program reads at most 15." };
+    var args = [naca, AR, plan, al, K, M];
+    var p = Paksha.parse_args(args);
+    if (!p) return { err: "These inputs cannot be read. K must be 1 to 60 and M 1 to 1,000,000." };
+    if (!(p[1] >= 1 && p[1] <= 20)) return { err: "Please choose an aspect ratio from 1 to 20." };
+    if (!(p[3] >= -10 && p[3] <= 15)) return { err: "Please choose α from −10° to 15°. Thin-airfoil theory holds only for small angles." };
+    return { args: args };
+  }
+
+  // ---------------------------------------------------------------- compute
+  function compute() {
+    $("msg").textContent = "";
+    var a = readArgs();
+    if (a.err) { $("msg").textContent = a.err; return; }
+    var r = Paksha.run(a.args);
+    if (r.status !== 0 || !r.result) { $("msg").textContent = "The computation did not finish cleanly (status " + r.status + ")."; return; }
+    var o = r.result;
+    state.args = a.args; state.text = r.text; state.o = o;
+    state.fine = Paksha.loadCurve(o.A, o.ar, 60);
+    state.direct = Indep.direct(o.K, o.AR, o.plan);
+    state.raw = Indep.rawSweeps(o.K, o.AR, o.plan, 6);
+    state.indThin = Indep.thinClosed(o.m, o.p);
+    var ck = o.code;
+    if (!state.closedCache[ck]) state.closedCache[ck] = Paksha.thinClosed(o.code);
+    state.closed = state.closedCache[ck];
+    state.mConv = [500, 2000, 8000, 200000].concat([o.M]).filter(function (v, i, A) { return A.indexOf(v) === i; }).sort(function (a, b) { return a - b; }).map(function (M) {
+      var key = o.code + "|" + M;
+      if (!state.mCache[key]) state.mCache[key] = M === o.M ? { M: M, al0deg: Paksha.degrees(o.al0), cm: o.cm } : Paksha.thinOnly(o.code, M);
+      return state.mCache[key];
+    });
+    state.kConv = [5, 10, 20, 40, 60].concat([o.K]).filter(function (v, i, A) { return A.indexOf(v) === i; }).sort(function (a, b) { return a - b; }).map(function (K) {
+      return K === o.K ? { K: K, rounds: o.rounds, cla: o.cla, clad: o.clad, delta: o.delta, e: o.e } : Paksha.llOnly(K, o.AR, o.plan);
+    });
+    render();
+  }
+
+  // ---------------------------------------------------------------- render
+  function render() {
+    var o = state.o; if (!o) return;
+    renderResult(o); renderSection(o); renderSeries(o); renderThin(o); renderRaw(o); renderSweeps(o); renderWing(o); renderLoad(o); renderK(o);
+    $("yourCmd").textContent = "sassembly-run wing-engine.elf " + state.args.join(" ");
+    $("yourText").textContent = state.text;
+    var same = Paksha.run(RUN_ARGS).text === $("sas-run").textContent;
+    $("runCmp").innerHTML = same
+      ? '<span class="ok">Reproduced character for character: the engine on this page, run with these arguments, prints these same lines, including every IEEE bit pattern.</span>'
+      : '<span class="bad">Live check: the engine on this page does not reproduce this run exactly.</span>';
+  }
+  function planName(o) { return o.plan === 0 ? "rectangular" : "elliptic"; }
+  function naca(o) { return digits(String(o.code).padStart(4, "0")); }
+
+  function renderResult(o) {
+    var h = '<h2 style="margin-top:0">Results: NACA ' + naca(o) + ", " + planName(o) + " wing, AR " + digits(String(o.AR)) + ", α = " + fx(o.alpha, 2) + "°</h2>";
+    h += '<div class="cols"><div class="col"><h3>Section (thin airfoil, M = ' + digits(o.M) + ")</h3>";
+    h += kv([
+      [sa("शून्योत्थापनकोणः") + " α_L0", fx(Paksha.degrees(o.al0), 6), "degrees"],
+      [sa("उत्थापनगुणाङ्कः") + " C_l", fx(o.cl, 6), "section lift at α"],
+      [sa("आघूर्णगुणाङ्कः") + " C_m,c/4", fx(o.cm, 6)],
+      [sa("ग्लाउर्टः") + " A0, A1, A2", fx(o.A0, 6) + ", " + fx(o.A1, 6) + ", " + fx(o.A2, 6)]
+    ]);
+    h += '</div><div class="col"><h3>Wing (lifting line, K = ' + digits(o.K) + ")</h3>";
+    h += kv([
+      [sa("उत्थापनप्रवणता") + " C_Lα", fx(o.cla, 6) + " /rad = " + fx(o.clad, 6), "/degree"],
+      [sa("प्रेरितकर्षगुणः") + " δ", o.delta < 1e-9 ? sc(o.delta, 2) : fx(o.delta, 6)],
+      [sa("विस्तारदक्षता") + " e", fx(o.e, 6), "span efficiency, 1/(1 + δ)"],
+      [sa("पक्षोत्थापनम्") + " C_L", fx(o.CL, 6), "wing lift at α"],
+      [sa("प्रेरितकर्षः") + " C_Di", fx(o.CDi, 6), "induced drag at α"],
+      [sa("आवृत्तयः"), digits(o.rounds), "sweeps of the asakṛt loop"]
+    ]);
+    h += "</div></div>";
+    h += '<p class="why">The finite wing lifts less than its section: C_L / C_l = ' + fx(o.CL / o.cl, 4) + ". The difference is the effect of the downwash from the trailing vortices. All numbers on this page are for an incompressible, inviscid flow.</p>";
+    $("result").innerHTML = h;
+  }
+
+  // ---------------------------------------------------------------- section
+  function renderSection(o) {
+    var G = o.geo, st = state.station;
+    var cw = ($("secSvg").clientWidth || 1000);
+    var fs = Math.max(20, Math.round(13 * 1000 / cw));
+    var VW = 1000, L = 40, Rm = 40;
+    var s = (VW - L - Rm) / 1.0;
+    var ymax = -1, ymin = 1;
+    G.forEach(function (g) { ymax = Math.max(ymax, g.yu); ymin = Math.min(ymin, g.yl); });
+    var T = fs + 24, B = 2 * fs + 22;
+    var VH = Math.round((ymax - ymin) * s + T + B);
+    var px = function (x) { return (L + x * s).toFixed(2); }, py = function (y) { return (T + (ymax - y) * s).toFixed(2); };
+    var svg = el("svg", { viewBox: "0 0 " + VW + " " + VH, role: "img", "aria-labelledby": "sT sD" });
+    svg.appendChild(el("title", { id: "sT" }, "NACA " + String(o.code).padStart(4, "0") + " wing section"));
+    svg.appendChild(el("desc", { id: "sD" }, "Upper and lower surfaces from 21 points each, the middle line and the chord. Maximum upper ordinate " + ymax.toFixed(4) + ", minimum lower ordinate " + ymin.toFixed(4) + " chords."));
+    svg.appendChild(el("line", { x1: px(0), y1: py(0), x2: px(1), y2: py(0), stroke: "var(--muted)", "stroke-dasharray": "2 5", "stroke-width": 1.5 }));
+    var gs = G[st];
+    svg.appendChild(el("line", { x1: px(gs.x), y1: (parseFloat(py(ymax)) - 8).toFixed(1), x2: px(gs.x), y2: (parseFloat(py(ymin)) + 8).toFixed(1), stroke: "var(--muted)", "stroke-dasharray": "2 4", "stroke-width": 1.5 }));
+    var du = "", dl = "", dc = "";
+    G.forEach(function (g, i) {
+      du += (i ? "L" : "M") + px(g.xu) + " " + py(g.yu);
+      dl += (i ? "L" : "M") + px(g.xl) + " " + py(g.yl);
+      dc += (i ? "L" : "M") + px(g.x) + " " + py(g.yc);
+    });
+    svg.appendChild(el("path", { d: dc, fill: "none", stroke: "var(--camber)", "stroke-width": 2, "stroke-dasharray": "8 5" }));
+    svg.appendChild(el("path", { d: du, fill: "none", stroke: "var(--upper)", "stroke-width": 3, "stroke-linejoin": "round" }));
+    svg.appendChild(el("path", { d: dl, fill: "none", stroke: "var(--lower)", "stroke-width": 3, "stroke-linejoin": "round" }));
+    G.forEach(function (g) {
+      svg.appendChild(el("circle", { cx: px(g.xu), cy: py(g.yu), r: 3.2, fill: "var(--upper)" }));
+      svg.appendChild(el("circle", { cx: px(g.xl), cy: py(g.yl), r: 3.2, fill: "var(--lower)" }));
+    });
+    svg.appendChild(el("circle", { cx: px(gs.xu), cy: py(gs.yu), r: 6.5, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
+    svg.appendChild(el("circle", { cx: px(gs.xl), cy: py(gs.yl), r: 6.5, fill: "none", stroke: "var(--fg)", "stroke-width": 2 }));
+    var ty = (VH - B + fs + 10).toFixed(0);
+    svg.appendChild(el("text", { x: px(0), y: ty, "font-size": fs, "text-anchor": "start" }, digits("leading edge, x = 0")));
+    svg.appendChild(el("text", { x: px(1), y: ty, "font-size": fs, "text-anchor": "end" }, digits("trailing edge, x = 1")));
+    svg.appendChild(el("text", { x: px(gs.x), y: (parseFloat(py(ymax)) - 14).toFixed(0), "font-size": fs, "text-anchor": gs.x < 0.15 ? "start" : gs.x > 0.85 ? "end" : "middle" }, digits("station " + st + ", x = " + gs.x.toFixed(4))));
+    var box = $("secSvg"); box.innerHTML = ""; box.appendChild(svg);
+    $("secCap").innerHTML = "NACA " + naca(o) + ": m = " + fx(o.m, 2) + ", p = " + fx(o.p, 1) + ", t = " + fx(o.t, 2) + " (" + sa("नाकाविभागः") + "). Highest point of the upper surface among the 21: y = " + fx(ymax, 4) + "; lowest of the lower surface: y = " + fx(ymin, 4) +
+      ". Trailing-edge thickness y_u − y_l at station " + digits(20) + ": " + fx(G[20].yu - G[20].yl, 5) + " (open trailing edge). Lengths are in chords.";
+    var t = '<table><caption>Surface points (' + sa("पृष्ठम्") + '), in chords</caption><thead><tr><th scope="col">i</th><th scope="col">x</th><th scope="col">y_c</th><th scope="col">x_u</th><th scope="col">y_u</th><th scope="col">x_l</th><th scope="col">y_l</th></tr></thead><tbody>';
+    G.forEach(function (g) {
+      t += '<tr><td class="n">' + digits(g.i) + '</td><td class="n">' + fx(g.x, 9) + '</td><td class="n">' + fx(g.yc, 9) + '</td><td class="n">' + fx(g.xu, 9) + '</td><td class="n">' + fx(g.yu, 9) + '</td><td class="n">' + fx(g.xl, 9) + '</td><td class="n">' + fx(g.yl, 9) + "</td></tr>";
+    });
+    $("secTable").innerHTML = t + "</tbody></table>";
+  }
+
+  function renderSeries(o) {
+    var st = state.station, S = Paksha.stationTrace(st), g = o.geo[st];
+    var mc = Math.cos(S.th), d = Indep.rel(S.value, mc);
+    var h = '<article class="card"><h3>' + sa("कोटिज्या") + " at station " + digits(st) + ": θ = " + digits(st) + "π/" + digits(20) + " = " + fx(S.deg, 1) + "° = " + full(S.th) + " rad</h3>";
+    h += '<div class="scroll"><table><caption>Cosine terms, reduced argument r = ' + full(S.cos.r) + (S.cos.sign ? " (the angle is past 90°, so the program uses π − θ and changes the sign)" : "") + '</caption><thead><tr><th scope="col">term</th><th scope="col">multiplier</th><th scope="col">term value</th><th scope="col">sum so far</th></tr></thead><tbody>';
+    S.cos.rows.forEach(function (r) {
+      h += '<tr><td class="n">' + digits(r.k) + '</td><td class="n">' + (r.k === 0 ? "—" : "−r²/" + digits((2 * r.k - 1) * (2 * r.k))) + '</td><td class="n">' + sc(r.term, 6) + '</td><td class="n">' + full(r.total) + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    h += "<p>Terms used: " + digits(S.cos.terms) + ". The last term added is below 10<sup>−15</sup>. The next term, not added, would be " + sc(S.cos.next, 2) + ": this is the size of the error left by stopping.</p>";
+    h += '<div class="calc">cos θ = ' + full(S.value) + ", so x = (1 − cos θ)/2 = " + full(S.x) + ".<br>" + sa("परीक्षा") + " (independent): Math.cos = " + full(mc) + "; relative difference " + sc(d, 2) + ". " + okSpan(d < 1e-14, sa("सफलम्"), sa("विफलम्")) + "</div>";
+    h += '<div class="calc">At this station: y_c = ' + fx(g.yc, 9) + ", y_t = " + fx(g.yt, 9) + ", slope angle ψ = " + fx(g.psi * R2D, 6) + "° (" + sa("स्पर्शचापम्") + " of dy_c/dx). Upper point (" + fx(g.xu, 9) + ", " + fx(g.yu, 9) + "), lower point (" + fx(g.xl, 9) + ", " + fx(g.yl, 9) + ").</div>";
+    $("seriesBox").innerHTML = h + "</article>";
+  }
+
+  // ---------------------------------------------------------------- thin airfoil
+  function renderThin(o) {
+    var C = state.closed, I = state.indThin, al0 = Paksha.degrees(o.al0);
+    var dA = al0 - I.al0deg, dC = o.cm - I.cm, dS = Indep.rel(C.al0deg, I.al0deg);
+    var h = '<article class="card"><h3>Glauert coefficients and section results, NACA ' + naca(o) + ", α = " + fx(o.alpha, 2) + "°, M = " + digits(o.M) + "</h3>";
+    h += '<div class="cols"><div class="col">' + kv([
+      ["S0, S1, S2", fx(o.s0, 9) + ", " + fx(o.s1, 9) + ", " + fx(o.s2, 9)],
+      [sa("ग्लाउर्टः") + " ० A0 = α − S0/π", fx(o.A0, 9)],
+      [sa("ग्लाउर्टः") + " १ A1 = 2S1/π", fx(o.A1, 9)],
+      [sa("ग्लाउर्टः") + " २ A2 = 2S2/π", fx(o.A2, 9)]
+    ]) + '</div><div class="col">' + kv([
+      [sa("शून्योत्थापनकोणः") + " α_L0", fx(al0, 9), "degrees"],
+      [sa("उत्थापनगुणाङ्कः") + " C_l = π(2A0 + A1)", fx(o.cl, 9)],
+      ["2π(α − α_L0)", fx(o.cl2, 9), "difference " + (o.cl - o.cl2 === 0 ? digits("0") : sc(o.cl - o.cl2, 2))],
+      [sa("आघूर्णगुणाङ्कः") + " C_m,c/4", fx(o.cm, 9)]
+    ]) + "</div></div>";
+    h += '<div class="scroll"><table><caption>Closed-form check</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Midpoint rule, M = ' + digits(o.M) + '</th><th scope="col">Closed form, series (' + sa("तनुपक्षबन्धः") + ')</th><th scope="col">Closed form, Math.acos and Math.sin</th><th scope="col">Midpoint − closed (Math)</th></tr></thead><tbody>';
+    h += '<tr><td>α_L0 (degrees)</td><td class="n">' + fx(al0, 10) + '</td><td class="n">' + fx(C.al0deg, 10) + '</td><td class="n">' + fx(I.al0deg, 10) + '</td><td class="n">' + sc(dA, 2) + "</td></tr>";
+    h += '<tr><td>C_m,c/4</td><td class="n">' + fx(o.cm, 10) + '</td><td class="n">' + fx(C.cm, 10) + '</td><td class="n">' + fx(I.cm, 10) + '</td><td class="n">' + sc(dC, 2) + "</td></tr>";
+    h += "</tbody></table></div>";
+    var tb = "";
+    if (o.code === 2412) {
+      var ok1 = Math.abs(I.al0deg - -2.0772) < 5e-5, ok2 = Math.abs(I.cm - -0.05312) < 5e-6;
+      tb = " Independent reference values for NACA 2412: α_L0 = " + digits("−2.0772") + "° and C_m,c/4 = " + digits("−0.05312") + ". " + okSpan(ok1 && ok2, "agree to all given digits", "do not agree") + ".";
+    }
+    if (o.m === 0) tb = " The section is symmetric, so the middle-line slope is zero everywhere: α_L0 and C_m,c/4 are exactly 0 at any M.";
+    h += '<div class="calc">' + sa("परीक्षा") + ": closed form by the series against closed form by Math, relative difference " + sc(dS, 2) + ". " + okSpan(dS < 1e-12, sa("सफलम्"), sa("विफलम्")) + tb + "</div>";
+    $("thinBox").innerHTML = h + "</article>";
+    var t = '<table><caption>How the midpoint rule converges with M (NACA ' + naca(o) + ')</caption><thead><tr><th scope="col">M</th><th scope="col">α_L0 (degrees)</th><th scope="col">error</th><th scope="col">C_m,c/4</th><th scope="col">error</th></tr></thead><tbody>';
+    state.mConv.forEach(function (r) {
+      var cur = r.M === o.M;
+      t += "<tr" + (cur ? ' style="font-weight:700"' : "") + '><td class="n">' + digits(r.M) + (cur ? " (current)" : "") + '</td><td class="n">' + fx(r.al0deg, 9) + '</td><td class="n">' + sc(r.al0deg - I.al0deg, 2) + '</td><td class="n">' + fx(r.cm, 9) + '</td><td class="n">' + sc(r.cm - I.cm, 2) + "</td></tr>";
+    });
+    t += '<tr><td>closed form</td><td class="n">' + fx(I.al0deg, 9) + '</td><td class="n">—</td><td class="n">' + fx(I.cm, 9) + '</td><td class="n">—</td></tr>';
+    $("mTable").innerHTML = t + "</tbody></table>";
+    var r2 = state.mCache[o.code + "|2000"], r8 = state.mCache[o.code + "|8000"];
+    var note = "<p>The error is measured against the closed form computed with the Math library.</p>";
+    if (o.m !== 0 && r2 && r8 && r8.al0deg !== I.al0deg) {
+      var f = (r2.al0deg - I.al0deg) / (r8.al0deg - I.al0deg);
+      note += "<p>From M = " + digits(2000) + " to M = " + digits(8000) + " (four times as many midpoints) the error in α_L0 falls by a factor of " + fx(f, 1) + ", about order M<sup>" + digits(minus((-Math.log(f) / Math.log(4)).toFixed(1))) + "</sup>. The integrands are periodic functions of θ, for which the midpoint rule converges very fast when they are smooth. The middle-line slope has a corner at x = p, and that corner limits the rate. "; note += "With M = " + digits(2000) + " the error in α_L0 is " + sc(Math.abs(r2.al0deg - I.al0deg), 1) + " degrees.</p>";
+    }
+    if (o.m === 0) note += "<p>For a symmetric section every row is exactly 0.</p>";
+    $("mNote").innerHTML = note;
+  }
+
+  // ---------------------------------------------------------------- lifting line
+  function renderRaw(o) {
+    var R = state.raw, grows = R[R.length - 1].maxA > 1e3;
+    var h = '<div class="calc">Demonstration on this page (Math library, not the program): plain Gauss–Seidel on the original ' + digits(o.K) + " collocation equations of the current wing, starting from A = 0. Largest |A_n| after sweeps 1 to " + digits(R.length) + ": " +
+      R.map(function (r) { return sc(r.maxA, 2); }).join("; ") + ". ";
+    h += grows ? '<span class="bad">The numbers grow without bound: the raw sweeps diverge.</span> The combined equations below give the solution in a few sweeps.'
+      : "Here the raw sweeps do not blow up" + (o.plan === 1 ? " (for the elliptic wing the equations are already well behaved)" : "") + ". The program combines the equations in every case, so the method is the same for every input.";
+    $("rawBox").innerHTML = h + "</div>";
+  }
+  function renderSweeps(o) {
+    var rows = o.sweeps;
+    var h = '<div class="scroll"><table><caption>Rounds of the asakṛt loop (' + sa("उत्थापनरेखा") + ", K = " + digits(o.K) + ", " + planName(o) + ' wing, α − α_L0 = 1 rad)</caption><thead><tr><th scope="col">sweep</th><th scope="col">A1 after the sweep</th><th scope="col">max|ΔA| of the sweep</th><th scope="col">limit</th><th scope="col">fixed?</th></tr></thead><tbody>';
+    h += '<tr><td class="n">' + digits(0) + ' (start)</td><td class="n">' + digits("0") + '</td><td class="n">—</td><td class="n">—</td><td>—</td></tr>';
+    rows.forEach(function (r) {
+      h += '<tr><td class="n">' + digits(r.r) + '</td><td class="n">' + full(r.a1) + '</td><td class="n">' + sc(r.maxd, 3) + '</td><td class="n">' + sc(r.lim, 0) + "</td><td>" + (r.stop ? '<span class="ok">yes, stop</span>' : "no") + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+    var last = rows[rows.length - 1];
+    h += "<p>" + sa("आवृत्तयः") + ": " + digits(o.rounds) + ". The loop stopped because the last sweep changed no A_n by more than " + sc(last.maxd, 2) + " (" + sa("अन्तिमभेदः") + "), which is below the limit " + sc(last.lim, 0) + ". The loop variable x, the running sum of the sweep changes, moved by |Δx| = " + sc(last.d, 2) + " in that round." +
+      (rows.length > 2 ? " Each sweep reduces the change by a factor of about " + fx(rows[rows.length - 3].maxd / rows[rows.length - 2].maxd, 1) + "." : "") +
+      (o.plan === 1 ? " For the elliptic wing the combined matrix is diagonal up to rounding, so the first sweep already gives the answer and the second sweep confirms it." : "") + "</p>";
+    $("sweepBox").innerHTML = h;
+  }
+  function renderWing(o) {
+    var D = state.direct, dA = 0;
+    for (var j = 0; j < o.K; j++) dA = Math.max(dA, Math.abs(o.A[j] - D.A[j]));
+    var h = '<article class="card"><h3>' + sa("पक्षः") + ": the wing results</h3>";
+    h += kv([
+      [sa("संस्थानावशेषः"), sc(o.res, 2), "largest residual when the A_n are put back into the original equations"],
+      [sa("गुणकः") + " A1, A3, A5", full(o.A[0]) + (o.K > 1 ? ", " + sc(o.A[1], 6) : "") + (o.K > 2 ? ", " + sc(o.A[2], 6) : ""), "for α − α_L0 = 1 rad"],
+      [sa("उत्थापनप्रवणता") + " C_Lα = π AR A1", fx(o.cla, 9) + " /rad = " + fx(o.clad, 9), "/degree"],
+      [sa("प्रेरितकर्षगुणः") + " δ = Σ n (A_n/A1)²", o.delta < 1e-9 ? sc(o.delta, 2) : fx(o.delta, 9), "n = 3, 5, …"],
+      [sa("विस्तारदक्षता") + " e = 1/(1 + δ)", fx(o.e, 9)],
+      ["α − α_L0", fx(Paksha.degrees(o.ar), 9), "degrees"],
+      [sa("पक्षोत्थापनम्") + " C_L = C_Lα (α − α_L0)", fx(o.CL, 9)],
+      [sa("प्रेरितकर्षः") + " C_Di = π AR Σ n A_n²", fx(o.CDi, 9)],
+      [sa("कर्षभेदः") + " C_Di − C_L²/(π AR e)", o.cdd === 0 ? digits("0") : sc(o.cdd, 2), "should be 0"]
+    ]);
+    var ok = dA < 1e-12;
+    h += '<div class="calc">' + sa("परीक्षा") + " (independent): direct Gauss elimination with partial pivoting of the original collocation equations, with Math.sin. C_Lα = " + full(D.cla) + ", δ = " + (D.delta < 1e-9 ? sc(D.delta, 2) : full(D.delta)) + ", e = " + full(D.e) + ". Largest difference in any A_n: " + sc(dA, 2) + ". " + okSpan(ok, sa("सफलम्"), sa("विफलम्")) + "</div>";
+    if (o.plan === 1) {
+      var ce = Indep.ellipticCla(o.AR), d = Indep.rel(o.cla, ce);
+      h += '<div class="calc">Elliptic wing, closed form: C_Lα = a0/(1 + a0/(π AR)) = ' + full(ce) + "; relative difference " + sc(d, 2) + ". δ should be 0; the program gives " + sc(o.delta, 2) + " (rounding noise in the A_n for n ≥ 3). " + okSpan(d < 1e-12 && o.delta < 1e-20, sa("सफलम्"), sa("विफलम्")) + "</div>";
+    } else if (o.AR === 6) {
+      var K40 = state.kConv.filter(function (r) { return r.K === 40; })[0];
+      var okT = Math.abs(K40.cla - 4.5304) < 5e-5 && Math.abs(K40.delta - 0.0483) < 5e-5 && Math.abs(K40.e - 0.9539) < 5e-5;
+      h += '<div class="calc">Independent reference values for the rectangular wing of AR 6 (K = 40): C_Lα = ' + digits("4.5304") + " /rad, δ = " + digits("0.0483") + ", e = " + digits("0.9539") + ". This page, K = " + digits(40) + ": " + fx(K40.cla, 4) + ", " + fx(K40.delta, 4) + ", " + fx(K40.e, 4) + ". " + okSpan(okT, "agree to all given digits", "do not agree") + "</div>";
+    }
+    $("wingBox").innerHTML = h + "</article>";
+  }
+  function renderLoad(o) {
+    var F = state.fine, P = o.load;
+    var cw = ($("loadSvg").clientWidth || 1000);
+    var fs = Math.max(20, Math.round(13 * 1000 / cw));
+    var VW = 1000, VH = 420 + 2 * fs, L = 30 + 3 * fs, Rm = 30, T = 16 + fs, B = 26 + 2 * fs;
+    var gmax = 0;
+    F.forEach(function (f) { gmax = Math.max(gmax, Math.abs(f.g), Math.abs(f.ell)); });
+    if (gmax === 0) gmax = 1;
+    var neg = o.ar < 0;
+    var ylo = neg ? -gmax * 1.12 : 0, yhi = neg ? 0 : gmax * 1.12;
+    var px = function (eta) { return (L + (eta + 1) / 2 * (VW - L - Rm)).toFixed(2); };
+    var py = function (g) { return (T + (yhi - g) / (yhi - ylo) * (VH - T - B)).toFixed(2); };
+    var svg = el("svg", { viewBox: "0 0 " + VW + " " + VH, role: "img", "aria-labelledby": "lT lD" });
+    svg.appendChild(el("title", { id: "lT" }, "Spanwise loading of the wing"));
+    svg.appendChild(el("desc", { id: "lD" }, "Gamma over b V against 2y/b from tip to tip. Root value " + P[10].g.toFixed(5) + ". Dashed: elliptic loading with the same lift."));
+    // grid
+    var step = niceStep(gmax);
+    for (var v = 0; v <= gmax * 1.12 + 1e-12; v += step) {
+      var yv = neg ? -v : v;
+      svg.appendChild(el("line", { x1: L, x2: VW - Rm, y1: py(yv), y2: py(yv), stroke: "var(--line)" }));
+      svg.appendChild(el("text", { x: L - 8, y: py(yv), "font-size": fs, "text-anchor": "end", "dominant-baseline": "middle" }, digits(minus(yv.toFixed(decs(step))))));
+    }
+    [-1, -0.5, 0, 0.5, 1].forEach(function (e) {
+      svg.appendChild(el("line", { x1: px(e), x2: px(e), y1: T, y2: VH - B, stroke: "var(--line)" }));
+      svg.appendChild(el("text", { x: px(e), y: VH - B + fs + 6, "font-size": fs, "text-anchor": "middle" }, digits(minus(String(e)))));
+    });
+    svg.appendChild(el("text", { x: (L + VW - Rm) / 2, y: VH - 8, "font-size": fs, "text-anchor": "middle" }, "2y/b, from tip to tip"));
+    svg.appendChild(el("text", { x: L + 8, y: T + fs * 0.4, "font-size": fs, "text-anchor": "start" }, "Γ/(bV)"));
+    function path(key) {
+      var pts = F.map(function (f) { return [f.eta, f[key]]; });
+      var d = "";
+      pts.forEach(function (p, i) { d += (i ? "L" : "M") + px(-p[0]) + " " + py(p[1]); });
+      for (var i = pts.length - 2; i >= 0; i--) d += "L" + px(pts[i][0]) + " " + py(pts[i][1]);
+      return d;
+    }
+    svg.appendChild(el("path", { d: path("ell"), fill: "none", stroke: "var(--ell)", "stroke-width": 2.2, "stroke-dasharray": "9 6" }));
+    svg.appendChild(el("path", { d: path("g"), fill: "none", stroke: "var(--load)", "stroke-width": 3.2 }));
+    P.forEach(function (p) {
+      svg.appendChild(el("circle", { cx: px(p.eta), cy: py(p.g), r: 5, fill: "var(--fg)" }));
+      if (p.k !== 10) svg.appendChild(el("circle", { cx: px(-p.eta), cy: py(p.g), r: 5, fill: "var(--fg)" }));
+    });
+    var box = $("loadSvg"); box.innerHTML = ""; box.appendChild(svg);
+    var root = P[10].g, ellRoot = F[F.length - 1].ell;
+    $("loadCap").innerHTML = "Γ/(bV) = 2(α − α_L0) Σ A_n sin nθ at α = " + fx(o.alpha, 2) + "°. The black dots are the 11 points the program prints (" + sa("भारः") + ", θ = kπ/" + digits(20) + ", from the tip to the root), drawn on both halves; the line joins " + digits(61) + " points computed by the same routine. Root value " + fx(root, 6) + "; the elliptic loading with the same lift has " + fx(ellRoot, 6) + " at the root. " +
+      (o.plan === 0 ? "The rectangular wing carries more load near the tips than the elliptic one. That costs induced drag: e = " + fx(o.e, 4) + " instead of 1." : "For the elliptic planform the two curves lie on top of each other: the loading is elliptic and e = 1.");
+  }
+  function niceStep(m) { var r = m / 4, p = Math.pow(10, Math.floor(Math.log10(r))), f = r / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+  function decs(step) { return Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); }
+  function renderK(o) {
+    var C = state.kConv;
+    var t = '<table><caption>How the lifting line converges with K (' + planName(o) + ", AR " + digits(String(o.AR)) + ')</caption><thead><tr><th scope="col">K</th><th scope="col">sweeps</th><th scope="col">C_Lα (/rad)</th><th scope="col">δ</th><th scope="col">e</th></tr></thead><tbody>';
+    C.forEach(function (c) {
+      var cur = c.K === o.K;
+      t += "<tr" + (cur ? ' style="font-weight:700"' : "") + '><td class="n">' + digits(c.K) + (cur ? " (current)" : "") + '</td><td class="n">' + digits(c.rounds) + '</td><td class="n">' + fx(c.cla, 9) + '</td><td class="n">' + (c.delta < 1e-9 ? sc(c.delta, 2) : fx(c.delta, 9)) + '</td><td class="n">' + fx(c.e, 9) + "</td></tr>";
+    });
+    $("kTable").innerHTML = t + "</tbody></table>";
+    var a = C.filter(function (c) { return c.K === 20; })[0], b = C.filter(function (c) { return c.K === 40; })[0];
+    var n = "<p>K is the number of sine terms, and also the number of points where the equation is enforced. More terms resolve the loading near the tips better.</p>";
+    if (o.plan === 0) n += "<p>From K = " + digits(20) + " to K = " + digits(40) + " C_Lα changes by " + sc(Math.abs(b.cla - a.cla), 1) + " and δ by " + sc(Math.abs(b.delta - a.delta), 1) + ". The number of sweeps hardly grows with K, because the combined matrix is dominated by its diagonal.</p>";
+    else n += "<p>For the elliptic wing only the first term is needed, so every K gives the same C_Lα up to rounding, and δ stays at the level of rounding noise.</p>";
+    $("kNote").innerHTML = n;
+  }
+
+  // ---------------------------------------------------------------- wiring
+  function fillStations() {
+    var s = $("iSta"), h = "";
+    for (var i = 1; i <= 19; i++) h += '<option value="' + i + '"' + (i === state.station ? " selected" : "") + ">" + digits(i) + " (θ = " + digits(i * 9) + "°)</option>";
+    s.innerHTML = h;
+  }
+  function setDeva(on) {
+    state.deva = on;
+    $("dDeva").setAttribute("aria-pressed", on ? "true" : "false");
+    $("dWest").setAttribute("aria-pressed", on ? "false" : "true");
+    ["iNaca", "iAR", "iAlpha", "iK", "iM"].forEach(function (id) {
+      var v = toAscii($(id).value); if (/^-?[0-9.]*$/.test(v)) $(id).value = digits(v);
+    });
+    fillStations();
+    render();
+  }
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); compute(); });
+  Object.keys(PRESETS).forEach(function (id) { $(id).addEventListener("click", function () { setInputs(PRESETS[id]); compute(); }); });
+  $("dDeva").addEventListener("click", function () { setDeva(true); });
+  $("dWest").addEventListener("click", function () { setDeva(false); });
+  $("iSta").addEventListener("change", function () { state.station = +$("iSta").value; if (state.o) { renderSection(state.o); renderSeries(state.o); } });
+  var rz = null, lastW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(rz);
+    rz = setTimeout(function () { if (state.o) { renderSection(state.o); renderLoad(state.o); } }, 200);
+  });
+  var q = location.search + location.hash;
+  if (/[?&#]digits=western/.test(q)) state.deva = false;
+  var pq = /[?&#]preset=(p2412|p0012|p4415|pEll)/.exec(q);
+  setInputs(PRESETS[pq ? pq[1] : "p2412"]);
+  var kq = /[?&#]K=(\d+)/.exec(q); if (kq) $("iK").value = digits(kq[1]);
+  if (/[?&#]run=open/.test(q)) $("runPanel").open = true;
+  $("dDeva").setAttribute("aria-pressed", state.deva ? "true" : "false");
+  $("dWest").setAttribute("aria-pressed", state.deva ? "false" : "true");
+  fillStations();
+  compute();
+})();
+</script>
+</body>
+</html>
