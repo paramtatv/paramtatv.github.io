@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>&quot;Naad and Śravaṇa: audio you can decode, read and check&quot; — Paramtatv</title><meta name="description" content="Sound is the oldest subject of Sanskrit science. The tradition that gave the world a precise phonetics also gave it one word, svara, for both the pitch accent of a spoken syllable and a musical note.…">
-<link rel="canonical" href="https://paramtatv.github.io/blog/audio/">
+<link rel="canonical" href="https://paramtatva.org/blog/audio/">
 <meta property="og:title" content="Naad and Śravaṇa: audio you can decode, read and check">
 <meta property="og:description" content="Sound is the oldest subject of Sanskrit science. The tradition that gave the world a precise phonetics also gave it one word, svara, for both the pitch accent of a spoken syllable and a musical note.…">
-<meta property="og:url" content="https://paramtatv.github.io/blog/audio/">
+<meta property="og:url" content="https://paramtatva.org/blog/audio/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://paramtatv.github.io/assets/og-card-v2.png">
+<meta property="og:image" content="https://paramtatva.org/assets/og-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@sanskritAI">
 <meta property="article:published_time" content="2026-10-14">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Naad and Śravaṇa: audio you can decode, read and check", "description": "Sound is the oldest subject of Sanskrit science. The tradition that gave the world a precise phonetics also gave it one word, svara, for both the pitch accent of a spoken syllable and a musical note.…", "url": "https://paramtatv.github.io/blog/audio/", "mainEntityOfPage": "https://paramtatv.github.io/blog/audio/", "inLanguage": "en", "datePublished": "2026-10-14", "image": "https://paramtatv.github.io/assets/og-card-v2.png", "author": {"@type": "Organization", "name": "Paramtatva", "url": "https://paramtatv.github.io/"}, "publisher": {"@type": "Organization", "name": "Paramtatva", "url": "https://paramtatv.github.io/"}}</script>
-<link rel="alternate" type="application/atom+xml" href="https://paramtatv.github.io/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Naad and Śravaṇa: audio you can decode, read and check", "description": "Sound is the oldest subject of Sanskrit science. The tradition that gave the world a precise phonetics also gave it one word, svara, for both the pitch accent of a spoken syllable and a musical note.…", "url": "https://paramtatva.org/blog/audio/", "mainEntityOfPage": "https://paramtatva.org/blog/audio/", "inLanguage": "en", "datePublished": "2026-10-14", "image": "https://paramtatva.org/assets/og-card-v2.png", "author": {"@type": "Organization", "name": "Paramtatva", "url": "https://paramtatva.org/"}, "publisher": {"@type": "Organization", "name": "Paramtatva", "url": "https://paramtatva.org/"}}</script>
+<link rel="alternate" type="application/atom+xml" href="https://paramtatva.org/blog/feed.xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="stylesheet" href="../assets/blog.css">
@@ -23,7 +23,7 @@
 <main class="bw" lang="en"><article><h1>&quot;Naad and Śravaṇa: audio you can decode, read and check&quot;</h1><p class="meta"><time datetime="2026-10-14">2026-10-14</time> · Paramtatva <span class="tag">naad</span><span class="tag">sravana</span><span class="tag">audio</span><span class="tag">codec</span><span class="tag">sassembly</span></p><p class="trans"><a href="../audio-sa/" hreflang="sa" lang="sa">संस्कृतम्</a> <a href="../audio-hi/" hreflang="hi" lang="hi">हिन्दी</a></p><div class="post"><p>Sound is the oldest subject of Sanskrit science. The tradition that gave the world a precise phonetics also gave it one word, <em>svara</em>, for both the pitch accent of a spoken syllable and a musical note. At Paramtatva we are bringing audio into SANSOS, our operating system built in Sanskrit, in two parts: <strong>Naad</strong> (नाद), a lossless decoder that is live today, and <strong>Śravaṇa</strong> (श्रवण), the programme Naad opens.</p>
 <h2>Naad: a lossless decoder you can read to the bottom</h2>
 <p>Naad decodes FLAC, the open lossless audio format, and it is written entirely in Sassembly, our Sanskrit programming language, compiled to 64-bit RISC-V. The whole decoder kernel is <strong>1,907 lines</strong> in two files, with <strong>32 public routines</strong>, and <strong>zero lines of foreign code</strong> in the decode path: no C, no C++, no Rust, no hand-written assembly. It uses integer arithmetic only.</p>
-<p>You can hear it and read it at <a href="https://paramtatv.github.io/naad/">https://paramtatv.github.io/naad/</a>. The page plays a full recording of Grieg's <em>In the Hall of the Mountain King</em>, and the decoder source sits one link away in the public repository, <a href="https://github.com/paramtatv/naad">https://github.com/paramtatv/naad</a>.</p>
+<p>You can hear it and read it at <a href="https://paramtatva.org/naad/">https://paramtatva.org/naad/</a>. The page plays a full recording of Grieg's <em>In the Hall of the Mountain King</em>, and the decoder source sits one link away in the public repository, <a href="https://github.com/paramtatv/naad">https://github.com/paramtatv/naad</a>.</p>
 <h3>What it has decoded</h3>
 <ul>
 <li><strong>A whole recording, end to end.</strong> The 154-second Grieg file on the page, 25,778,747 bytes of FLAC, decodes on the machine image to <strong>44,378,214 bytes of 24-bit PCM</strong>, and that output's MD5 equals the checksum the original encoder sealed into the file's own header. The proof of correctness comes from someone else's software, not from us.</li>
@@ -60,4 +60,4 @@
 <li><strong>कोशः, the container:</strong> a decoder that travels with the stream it decodes.</li>
 </ol>
 <p>Naad's four-venue agreement is the first working instance of the attestation idea. Our direction is to carry the same guarantee upward, from lossless audio to neural quality, so that the best-sounding audio can also be archived and checked.</p>
-<p>Listen, read the source, and check the bytes yourself: <a href="https://paramtatv.github.io/naad/">https://paramtatv.github.io/naad/</a>.</p></div></article></main></body></html>
+<p>Listen, read the source, and check the bytes yourself: <a href="https://paramtatva.org/naad/">https://paramtatva.org/naad/</a>.</p></div></article></main></body></html>

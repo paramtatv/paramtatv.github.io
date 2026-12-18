@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import parse_front, parse_date
 
 LANGS = [("all", "All", "en"), ("hi", "हिन्दी", "hi"), ("sa", "संस्कृतम्", "sa"), ("en", "English", "en")]
-SITE = "https://paramtatv.github.io"
+SITE = "https://paramtatva.org"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # blog/
 
 ALLOW = {"p","br","hr","h1","h2","h3","h4","h5","h6","ul","ol","li","blockquote","pre","code",

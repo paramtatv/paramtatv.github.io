@@ -3,57 +3,57 @@
 > ParamTatva's site: Pāṇini's Aṣṭādhyāyī explained sūtra by sūtra, the Paramtatva framework rooted in the 14 Māheśvara Sūtras, and posts on Sassembly, KoshaDB and related tools.
 
 ## Aṣṭādhyāyī
-- [All sūtras](https://paramtatv.github.io/panini/): one researched page per sūtra
-- [Sūtra list for language models](https://paramtatv.github.io/panini/llms.txt)
-- [Learn Sanskrit as a system, step by step](https://paramtatv.github.io/learn/): a path of six short capsule courses, from the 14 Māheśvara Sūtras to reading Pāṇini's rules, Sanskrit code and testing a claim
-- [संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः](https://paramtatv.github.io/learn/sa/): the same learning path page in Sanskrit
-- [Capsule 1: The 14 Māheśvara Sūtras](https://paramtatv.github.io/learn/capsule-1/): lesson page with the video, five steps and a short test
-- [Capsule 2: Reading one Pāṇini rule](https://paramtatv.github.io/learn/capsule-2/): lesson page with the video, five steps and a short test
-- [Capsule 3: Running rules by hand](https://paramtatv.github.io/learn/capsule-3/): lesson page with the video, five steps and a short test
-- [Capsule 4, Part 1: Your first program in Sanskrit](https://paramtatv.github.io/learn/capsule-4/): lesson page with the video, verified code examples and a short test
-- [Capsule 4, Part 2: The full Sassembly syntax](https://paramtatv.github.io/learn/capsule-4/part-2/): kāraka sigils, T0 instructions, memory, text, devices, named errors, and a syntax cheat sheet
-- [Capsule 5: Build and run on a cloud server](https://paramtatv.github.io/learn/capsule-5/): install the release, run programs, schedule them with cron; demo in a Linux container standing in for a server
-- [Capsule 6: Store your data with KoshaDB](https://paramtatv.github.io/learn/capsule-6/): serve a KoshaDB file with Pravaha, query it with psql, back it up, and the current limits
-- [Capsule 7: Show your results on the web with React](https://paramtatv.github.io/learn/capsule-7/): a Sassembly program writes results.json and a React page shows it
-- [Sanskrit lesson pages (संस्कृतेन)](https://paramtatv.github.io/learn/sa/): every capsule lesson page in Sanskrit, at /learn/sa/capsule-1/ to /learn/sa/capsule-8/ (and capsule-4/part-2/), with the same videos, chapters and tests
-- [Capsule 8: Code in Sanskrit with coding agents](https://paramtatv.github.io/learn/capsule-8/): a coding agent builds a Sassembly + KoshaDB + React app live; video, lessons, test, and the public repo
+- [All sūtras](https://paramtatva.org/panini/): one researched page per sūtra
+- [Sūtra list for language models](https://paramtatva.org/panini/llms.txt)
+- [Learn Sanskrit as a system, step by step](https://paramtatva.org/learn/): a path of six short capsule courses, from the 14 Māheśvara Sūtras to reading Pāṇini's rules, Sanskrit code and testing a claim
+- [संस्कृतव्यवस्थायाः क्रमिकः अध्ययनमार्गः](https://paramtatva.org/learn/sa/): the same learning path page in Sanskrit
+- [Capsule 1: The 14 Māheśvara Sūtras](https://paramtatva.org/learn/capsule-1/): lesson page with the video, five steps and a short test
+- [Capsule 2: Reading one Pāṇini rule](https://paramtatva.org/learn/capsule-2/): lesson page with the video, five steps and a short test
+- [Capsule 3: Running rules by hand](https://paramtatva.org/learn/capsule-3/): lesson page with the video, five steps and a short test
+- [Capsule 4, Part 1: Your first program in Sanskrit](https://paramtatva.org/learn/capsule-4/): lesson page with the video, verified code examples and a short test
+- [Capsule 4, Part 2: The full Sassembly syntax](https://paramtatva.org/learn/capsule-4/part-2/): kāraka sigils, T0 instructions, memory, text, devices, named errors, and a syntax cheat sheet
+- [Capsule 5: Build and run on a cloud server](https://paramtatva.org/learn/capsule-5/): install the release, run programs, schedule them with cron; demo in a Linux container standing in for a server
+- [Capsule 6: Store your data with KoshaDB](https://paramtatva.org/learn/capsule-6/): serve a KoshaDB file with Pravaha, query it with psql, back it up, and the current limits
+- [Capsule 7: Show your results on the web with React](https://paramtatva.org/learn/capsule-7/): a Sassembly program writes results.json and a React page shows it
+- [Sanskrit lesson pages (संस्कृतेन)](https://paramtatva.org/learn/sa/): every capsule lesson page in Sanskrit, at /learn/sa/capsule-1/ to /learn/sa/capsule-8/ (and capsule-4/part-2/), with the same videos, chapters and tests
+- [Capsule 8: Code in Sanskrit with coding agents](https://paramtatva.org/learn/capsule-8/): a coding agent builds a Sassembly + KoshaDB + React app live; video, lessons, test, and the public repo
 
 ## Pages
-- ["नाद और श्रवण: ऐसा ऑडियो जिसे आप डिकोड करें, पढ़ें और जाँचें" — Paramtatv](https://paramtatv.github.io/blog/audio-hi/)
-- ["नादः श्रवणं च: विसङ्केतनीयं पठनीयं परीक्षणीयं च श्रव्यम्" — Paramtatv](https://paramtatv.github.io/blog/audio-sa/)
-- ["Naad and Śravaṇa: audio you can decode, read and check" — Paramtatv](https://paramtatv.github.io/blog/audio/)
-- [Blog — Paramtatv](https://paramtatv.github.io/blog/en/)
-- [Blog — Paramtatv](https://paramtatv.github.io/blog/hi/)
-- ["हूबहू देखना: दर्शन और स्वरूप की राह" — Paramtatv](https://paramtatv.github.io/blog/image-hi/)
-- ["यथावद्दर्शनम्: दर्शनं स्वरूपमार्गश्च" — Paramtatv](https://paramtatv.github.io/blog/image-sa/)
-- ["Seeing exactly: Darśana and the road to Svarūpa" — Paramtatv](https://paramtatv.github.io/blog/image/)
-- [Blog — Paramtatv](https://paramtatv.github.io/blog/)
-- [आपके ब्राउज़र टैब में दो प्रयोगशालाएँ: बृहस्पति और मन्त्रसूत्र — Paramtatv](https://paramtatv.github.io/blog/playgrounds-hi/)
-- [जालदर्शके द्वे क्रीडाङ्गणे — बृहस्पतिः मन्त्रसूत्रं च — Paramtatv](https://paramtatv.github.io/blog/playgrounds-sa/)
-- [Two playgrounds in your browser tab: Brihaspati and MantraSutra — Paramtatv](https://paramtatv.github.io/blog/playgrounds/)
-- [Blog — Paramtatv](https://paramtatv.github.io/blog/sa/)
-- [2 GIPS के पार — Sassembly की नेटिव रफ़्तार 2.25 अरब निर्देश प्रति सेकंड — Paramtatv](https://paramtatv.github.io/blog/speed-hi/)
-- [द्वि-GIPS-रेखायाः परम् — Sassembly प्रतिक्षणं २२५ कोटि आदेशान् स्वभावतः चालयति — Paramtatv](https://paramtatv.github.io/blog/speed-sa/)
-- [Past 2 GIPS — Sassembly at 2.25 billion instructions a second — Paramtatv](https://paramtatv.github.io/blog/speed/)
-- ["उरु: संस्कृत में लिखी, पूरी सटीकता से सिद्ध प्रोटीन फ़ोल्डिंग" — Paramtatv](https://paramtatv.github.io/blog/uru-hi/)
-- ["उरु: संस्कृतेन लिखितं सम्यक् सिद्धं प्रोटीन-वलनम्" — Paramtatv](https://paramtatv.github.io/blog/uru-sa/)
-- ["Uru: protein folding, proved exactly, in Sanskrit" — Paramtatv](https://paramtatv.github.io/blog/uru/)
-- [परमतत्त्वम् — सद्गुरुचरणेषु समर्पणम्](https://paramtatv.github.io/)
-- [Two trees grown from one root each — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/)
-- [Universal knowledge from a small kernel — Paramtatv](https://paramtatv.github.io/universal-knowledge/)
-- [Two trees grown from one root each — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/)
-- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/interactive-v2.html)
-- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatv.github.io/universal-knowledge/anatomy/static-v1.html)
+- ["नाद और श्रवण: ऐसा ऑडियो जिसे आप डिकोड करें, पढ़ें और जाँचें" — Paramtatv](https://paramtatva.org/blog/audio-hi/)
+- ["नादः श्रवणं च: विसङ्केतनीयं पठनीयं परीक्षणीयं च श्रव्यम्" — Paramtatv](https://paramtatva.org/blog/audio-sa/)
+- ["Naad and Śravaṇa: audio you can decode, read and check" — Paramtatv](https://paramtatva.org/blog/audio/)
+- [Blog — Paramtatv](https://paramtatva.org/blog/en/)
+- [Blog — Paramtatv](https://paramtatva.org/blog/hi/)
+- ["हूबहू देखना: दर्शन और स्वरूप की राह" — Paramtatv](https://paramtatva.org/blog/image-hi/)
+- ["यथावद्दर्शनम्: दर्शनं स्वरूपमार्गश्च" — Paramtatv](https://paramtatva.org/blog/image-sa/)
+- ["Seeing exactly: Darśana and the road to Svarūpa" — Paramtatv](https://paramtatva.org/blog/image/)
+- [Blog — Paramtatv](https://paramtatva.org/blog/)
+- [आपके ब्राउज़र टैब में दो प्रयोगशालाएँ: बृहस्पति और मन्त्रसूत्र — Paramtatv](https://paramtatva.org/blog/playgrounds-hi/)
+- [जालदर्शके द्वे क्रीडाङ्गणे — बृहस्पतिः मन्त्रसूत्रं च — Paramtatv](https://paramtatva.org/blog/playgrounds-sa/)
+- [Two playgrounds in your browser tab: Brihaspati and MantraSutra — Paramtatv](https://paramtatva.org/blog/playgrounds/)
+- [Blog — Paramtatv](https://paramtatva.org/blog/sa/)
+- [2 GIPS के पार — Sassembly की नेटिव रफ़्तार 2.25 अरब निर्देश प्रति सेकंड — Paramtatv](https://paramtatva.org/blog/speed-hi/)
+- [द्वि-GIPS-रेखायाः परम् — Sassembly प्रतिक्षणं २२५ कोटि आदेशान् स्वभावतः चालयति — Paramtatv](https://paramtatva.org/blog/speed-sa/)
+- [Past 2 GIPS — Sassembly at 2.25 billion instructions a second — Paramtatv](https://paramtatva.org/blog/speed/)
+- ["उरु: संस्कृत में लिखी, पूरी सटीकता से सिद्ध प्रोटीन फ़ोल्डिंग" — Paramtatv](https://paramtatva.org/blog/uru-hi/)
+- ["उरु: संस्कृतेन लिखितं सम्यक् सिद्धं प्रोटीन-वलनम्" — Paramtatv](https://paramtatva.org/blog/uru-sa/)
+- ["Uru: protein folding, proved exactly, in Sanskrit" — Paramtatv](https://paramtatva.org/blog/uru/)
+- [परमतत्त्वम् — सद्गुरुचरणेषु समर्पणम्](https://paramtatva.org/)
+- [Two trees grown from one root each — Paramtatv](https://paramtatva.org/universal-knowledge/anatomy/)
+- [Universal knowledge from a small kernel — Paramtatv](https://paramtatva.org/universal-knowledge/)
+- [Two trees grown from one root each — Paramtatv](https://paramtatva.org/universal-knowledge/anatomy/)
+- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatva.org/universal-knowledge/anatomy/interactive-v2.html)
+- [Anatomy of a checked proof and a self-hosting compiler — Paramtatv](https://paramtatva.org/universal-knowledge/anatomy/static-v1.html)
 
 ## Sassembly
-- [Sassembly — an instruction set with a grammar](https://paramtatv.github.io/sassembly/)
-- [Playground](https://paramtatv.github.io/sassembly/playground.html)
+- [Sassembly — an instruction set with a grammar](https://paramtatva.org/sassembly/)
+- [Playground](https://paramtatva.org/sassembly/playground.html)
 
 ## KoshaDB
-- [KoshaDB home](https://paramtatv.github.io/kosha/)
-- [Benchmarks](https://paramtatv.github.io/kosha/benchmarks.html)
-- [Guides](https://paramtatv.github.io/kosha/docs/)
-- [Full reference](https://paramtatv.github.io/kosha/docs/reference.html)
+- [KoshaDB home](https://paramtatva.org/kosha/)
+- [Benchmarks](https://paramtatva.org/kosha/benchmarks.html)
+- [Guides](https://paramtatva.org/kosha/docs/)
+- [Full reference](https://paramtatva.org/kosha/docs/reference.html)
 
 ## Site map
-- [Every page on the site](https://paramtatv.github.io/sitemap.html)
+- [Every page on the site](https://paramtatva.org/sitemap.html)

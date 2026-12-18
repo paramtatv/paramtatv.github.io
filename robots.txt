@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://paramtatv.github.io/sitemap.xml
+Sitemap: https://paramtatva.org/sitemap.xml

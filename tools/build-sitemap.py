@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build sitemap.html, the human-readable site map for paramtatv.github.io.
+"""Build sitemap.html, the human-readable site map for paramtatva.org.
 
 Run from the repo root:
 
@@ -22,7 +22,7 @@ import re
 import sys
 import urllib.request
 
-SITE = "https://paramtatv.github.io"
+SITE = "https://paramtatva.org"
 ROOT = pathlib.Path.cwd()
 
 # Labels used instead of the page title. The two speed posts are relabelled
@@ -50,7 +50,7 @@ SECTIONS = [  # key, Devanagari name, heading, lang
     ("kosha", "कोषDB", "KoshaDB", "en"),
     ("panini", "अष्टाध्यायी", "Pāṇini’s Aṣṭādhyāyī, sūtra by sūtra", "en"),
 ]
-DESC = ("Every page on paramtatv.github.io: Pāṇini’s sūtras, the blog in English, Hindi "
+DESC = ("Every page on paramtatva.org: Pāṇini’s sūtras, the blog in English, Hindi "
         "and Sanskrit, Sassembly, KoshaDB and universal knowledge.")
 
 

@@ -19,7 +19,7 @@ author, tags JSON, status ENUM(draft,published), published_at, created_at, updat
 `blog/tools/post.py new file.md [--publish]` upserts by slug from front matter
 (title, slug, lang, translation_of, author, tags, published_at, status); `publish SLUG` / `unpublish SLUG` flip status. All SQL parameterised.
 
-## Rendered layout (URLs under https://paramtatv.github.io/blog/)
+## Rendered layout (URLs under https://paramtatva.org/blog/)
 - `blog/index.html` all posts; `blog/hi/`, `blog/sa/`, `blog/en/` per-language indexes (static). Filter bar =
   plain links to these four pages; JS only remembers the last choice in localStorage (try/catch) and, from the All index,
   forwards once to it. No JS: links still work.
