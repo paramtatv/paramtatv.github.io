@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskrit AI — grammar, programs and data you can test | Paramtatva</title>
+<meta name="description" content="What Sanskrit AI means at Paramtatva: Pāṇini's grammar as checkable rules, programs written with Sanskrit keywords (Sassembly), the KoshaDB database, and classical methods that run step by step.">
+<link rel="canonical" href="https://paramtatva.org/sanskrit-ai/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/sanskrit-ai/">
+<meta property="og:title" content="Sanskrit AI — grammar, programs and data you can test">
+<meta property="og:description" content="Pāṇini's grammar as checkable rules, programs with Sanskrit keywords, the KoshaDB database, and classical methods that run step by step.">
+<meta property="og:image" content="https://paramtatva.org/sanskrit-ai/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="Sanskrit AI — grammar, programs and data you can test"><meta name="twitter:description" content="Pāṇini's grammar as checkable rules, programs with Sanskrit keywords, the KoshaDB database, and classical methods that run step by step."><meta name="twitter:image" content="https://paramtatva.org/sanskrit-ai/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://paramtatva.org/sanskrit-ai/#page","url":"https://paramtatva.org/sanskrit-ai/","name":"Sanskrit AI — grammar, programs and data you can test","description":"What Sanskrit AI means at Paramtatva: Pāṇini's grammar as checkable rules, programs written with Sanskrit keywords (Sassembly), the KoshaDB database, and classical methods that run step by step.","inLanguage":"en","isPartOf":{"@id":"https://paramtatva.org/#website"},"publisher":{"@id":"https://paramtatva.org/#organization"},"primaryImageOfPage":"https://paramtatva.org/sanskrit-ai/og.jpg","about":[{"@type":"Thing","name":"Sanskrit AI"},{"@type":"Language","name":"Sanskrit","alternateName":"संस्कृतम्"},{"@id":"https://paramtatva.org/sassembly/#software"},{"@id":"https://paramtatva.org/kosha/#software"}],"mentions":[{"@type":"Person","name":"Pāṇini"},{"@type":"Person","name":"Bhāskara II"},{"@type":"CreativeWork","name":"Aṣṭādhyāyī"},{"@id":"https://paramtatva.org/learn/#course"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Paramtatva","item":"https://paramtatva.org/"},{"@type":"ListItem","position":2,"name":"Sanskrit AI","item":"https://paramtatva.org/sanskrit-ai/"}]}]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<style>
+.sa-ai .deva{font-family:var(--deva)}
+.sa-ai .card{border:1px solid rgba(127,127,127,.35);border-radius:var(--r,6px);padding:1rem 1.2rem;margin:1rem 0 1.4rem}
+.sa-ai table{border-collapse:collapse;width:100%;margin:.6rem 0 1.2rem}
+.sa-ai th,.sa-ai td{border-bottom:1px solid rgba(127,127,127,.3);padding:.45rem .5rem;text-align:left;vertical-align:top}
+.sa-ai .src{font-size:.88em;opacity:.8}
+</style>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<main class="sa-ai"><section class="wrap section--tight">
+<p class="eyebrow">Sanskrit AI</p>
+<h1>Sanskrit AI: grammar, programs and data you can test</h1>
+<p class="lede">At Paramtatva, "Sanskrit AI" means four practical things you can try today: Pāṇini's grammar written as rules a machine can check, programs written with Sanskrit keywords, a database built in that language, and classical methods that run step by step. Every number on this page comes from a page or program you can open.</p>
+
+<h2 id="grammar">1. A grammar that marks roles on the word</h2>
+<p>In English, "The trophy doesn't fit in the suitcase because <b>it</b> is too big" leaves the reader to guess what "it" means. Change "big" to "small" and "it" changes too. Sentences like this are a classic test for AI systems.</p>
+<div class="card">
+<p class="deva" lang="sa">पारितोषिकं पेटिकायां न माति, यतः तत् अतिबृहत्।<br>…यतः सा अतिलघ्वी।</p>
+<p>In Sanskrit the trophy (<span class="deva" lang="sa">पारितोषिकम्</span>) is neuter and the suitcase (<span class="deva" lang="sa">पेटिका</span>) is feminine, so <span class="deva" lang="sa">तत्</span> can only be the trophy and <span class="deva" lang="sa">सा</span> can only be the suitcase. The grammar decides, not guesswork.</p>
+</div>
+<p>Pāṇini's grammar names the role of each word in an action (the kāraka roles, such as <span class="deva" lang="sa">कर्ता</span> the doer, <span class="deva" lang="sa">कर्म</span> the object, <span class="deva" lang="sa">करण</span> the instrument and <span class="deva" lang="sa">सम्प्रदान</span> the recipient). Roles marked on the word make meaning explicit, which is what machines need.</p>
+
+<h2 id="rules">2. Pāṇini's rules as checkable data</h2>
+<p>The Aṣṭādhyāyī states Sanskrit grammar in short rules (sūtras). Many rules leave words unsaid and read them in from earlier rules. One heading rule, 3.1.1 <span class="deva" lang="sa">प्रत्ययः</span> ("an affix"), governs 1,821 of the 3,983 rules, all of books 3, 4 and 5. A program can follow these links exactly.</p>
+<p>Our <a href="/panini/">Pāṇini sūtra pages</a> explain rules 1.1.1 to 1.1.38 one by one, each with its text, word split, the words it carries in from earlier rules, and worked examples.</p>
+
+<h2 id="sassembly">3. Programs written with Sanskrit keywords</h2>
+<p><a href="/sassembly/">Sassembly</a> v1.2.1 is generally available: a royalty-free instruction set architecture whose syntax is Sanskrit, with a self-hosting compiler and native packages for Linux x86-64 and macOS. You can try it in the browser in the <a href="/sassembly/playground.html">playground</a>.</p>
+<p>The free <a href="/learn/">course</a> goes from the sounds of Sanskrit to reading Pāṇini's rules and writing programs, in eight short capsules, in English and in Sanskrit.</p>
+
+<h2 id="kosha">4. KoshaDB: data for AI applications</h2>
+<p><a href="/kosha/">KoshaDB</a> keeps tables, vectors, a property graph and UTF-8 text in one engine written in Sassembly, over the PostgreSQL wire protocol, so applications can use the tools they already have.</p>
+<p>On one graph of 500 vertices and 2,000 edges, KoshaDB v0.9.10 ran 100 two-hop matches, 50 shortest paths, 50 Dijkstra runs and 10 PageRank iterations in 25.0 ms. PostgreSQL 17.12, using WITH RECURSIVE with no visited set, took 3,396.00 ms for the two-hop matches and shortest paths alone. <span class="src">Source: <a href="https://github.com/paramtatv/kosha/blob/da14a56/BENCHMARKS.md">KoshaDB BENCHMARKS.md</a>.</span></p>
+
+<h2 id="explorers">5. Classical methods that run step by step</h2>
+<table>
+<thead><tr><th>Explorer</th><th>Classical method</th><th>Result of the run</th></tr></thead>
+<tbody>
+<tr><td><a href="/ganita/cakravala/">Cakravāla</a></td><td>Bhāskara II, Bījagaṇita (1150): one rule repeated until done</td><td>x² − 61y² = 1 solved: x = 1,766,319,049, y = 226,153,980</td></tr>
+<tr><td><a href="/ganita/nozzle/">Rocket nozzle</a></td><td>Asakṛt-karma, "repeat until the value is fixed", and Mādhava's series</td><td>Exit Mach 3.2026 in 7 rounds</td></tr>
+<tr><td><a href="/ganita/wing/">Airplane wing</a></td><td>Asakṛt-karma sweeps and Mādhava's cosine series</td><td>11 sweeps; span efficiency e = 0.954</td></tr>
+</tbody></table>
+<p>Each explorer shows every step and checks each converged value by an independent method. Modern physics, classical method: every engineering tool starts with the ideal case.</p>
+
+<h2 id="join">Build the next one</h2>
+<p>Pick a verse or a sūtra and turn its procedure into a small program that runs step by step. Questions, ideas and your own explorers are welcome in the <a href="https://discord.gg/XvYvXR8HAh">Paramtatva community on Discord</a>.</p>
+</section></main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/blog/">Blog</a><a href="/sitemap.html">Site map</a></div><div class="social-bar" style="max-width:1100px;margin:.8rem auto 0;padding:.5rem 1rem;text-align:center;font-size:.92rem;line-height:1.9;opacity:.92">Follow Paramtatva: <a href="https://x.com/sanskritAI" rel="noopener">X</a> · <a href="https://www.facebook.com/SanskritTech/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/107551600/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fastbuilderai/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@paramtatvaorg" rel="noopener">YouTube</a> · <a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div>
+</footer>
+</body></html>
