@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Paramtatva परमतत्त्वम्</title>
+<meta name="description" content="This page is not on paramtatva.org. Try Agent Bridge, the Sanskrit course, Pāṇini's sūtras or the site map.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<style>
+.nf{max-width:760px;margin:3.5rem auto;padding:0 1.2rem}
+.nf h1{font-size:2.1rem;margin:.2rem 0 .6rem}
+.nf .deva{font-family:"Tiro Devanagari Sanskrit",serif;font-size:1.25rem;opacity:.85}
+.nf ul{list-style:none;padding:0;margin:1.4rem 0;display:grid;gap:.6rem}
+.nf li a{display:block;padding:.7rem .9rem;border:1px solid rgba(127,127,127,.35);border-radius:10px;text-decoration:none}
+.nf li a span{display:block;font-size:.9rem;opacity:.75}
+.nf .path{font-family:ui-monospace,Menlo,monospace;word-break:break-all;opacity:.8}
+</style>
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<main class="nf">
+<p class="deva">पृष्ठं न लब्धम्</p>
+<h1>This page is not here</h1>
+<p>We could not find <span class="path" id="nf-path"></span> on paramtatva.org. It may have moved, or the address may have a typing mistake.</p>
+<p id="nf-hint" hidden></p>
+<ul>
+<li><a href="/bridge/">Agent Bridge<span>Sanskrit-grammar roles for multi-agent AI hand-offs</span></a></li>
+<li><a href="/learn/">Learn Sanskrit as a system<span>Free step-by-step course, from the 14 Māheśvara Sūtras to code</span></a></li>
+<li><a href="/panini/">Pāṇini's sūtras<span>All 3,983 sūtras, one page each</span></a></li>
+<li><a href="/sassembly/">Sassembly<span>A programming language whose syntax is Sanskrit</span></a></li>
+<li><a href="/blog/">Blog<span>All posts in English, Hindi and Sanskrit</span></a></li>
+<li><a href="/sitemap.html">Site map<span>Every page on the site</span></a></li>
+</ul>
+<p>Still lost? Ask us on <a href="https://discord.gg/XvYvXR8HAh">Discord</a>.</p>
+</main>
+<script>
+(function(){
+  var p = location.pathname;
+  document.getElementById('nf-path').textContent = p;
+  var lower = p.toLowerCase(), hint = null;
+  if (/^\/(agent-?bridge|bridge)\b/.test(lower)) hint = '/bridge/';
+  else if (/^\/(learn|course|capsule)/.test(lower)) hint = '/learn/';
+  else if (/^\/panini/.test(lower)) hint = '/panini/';
+  else if (/^\/sassembly/.test(lower)) hint = '/sassembly/';
+  else if (/^\/kosha/.test(lower)) hint = '/kosha/';
+  else if (/^\/blog/.test(lower)) hint = '/blog/';
+  if (hint && hint !== p) { var h = document.getElementById('nf-hint'); h.hidden = false; h.innerHTML = 'Were you looking for <a href="' + hint + '">paramtatva.org' + hint + '</a>?'; }
+})();
+</script>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/blog/">Blog</a><a href="/sitemap.html">Site map</a></div><div class="social-bar" style="max-width:1100px;margin:.8rem auto 0;padding:.5rem 1rem;text-align:center;font-size:.92rem;line-height:1.9;opacity:.92">Follow Paramtatva: <a href="https://x.com/sanskritAI" rel="noopener">X</a> · <a href="https://www.facebook.com/SanskritTech/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/107551600/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fastbuilderai/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@paramtatvaorg" rel="noopener">YouTube</a> · <a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div>
+</footer>
+</body></html>
