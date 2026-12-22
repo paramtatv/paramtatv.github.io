@@ -57,3 +57,8 @@
 
 ## Site map
 - [Every page on the site](https://paramtatva.org/sitemap.html)
+
+## Agent Bridge
+- [Agent Bridge](https://paramtatva.org/bridge/): Sanskrit-grammar roles for multi-agent AI hand-offs, built with Sassembly (announced 21 December 2026)
+- [How it works](https://paramtatva.org/bridge/how-it-works/): pin the roles, check every hand-off, ask once, compile the tool call
+- [The relay benchmark](https://paramtatva.org/bridge/benchmark/): method; results published when the held-out run is approved

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can an agent chain keep the task straight? How Agent Bridge works | Paramtatva</title>
+<meta name="description" content="Agent Bridge in four steps: pin who does what to whom in a Sanskrit-grammar role form, check every hand-off in Sassembly, ask once when a role is unclear, and compile the final tool call without a model.">
+<link rel="canonical" href="https://paramtatva.org/bridge/how-it-works/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/bridge/how-it-works/">
+<meta property="og:title" content="How can an agent chain keep the task straight?">
+<meta property="og:description" content="Pin the roles once, check every hand-off, ask once, compile the tool call with no model at the last step. Agent Bridge, step by step.">
+<meta property="og:image" content="https://paramtatva.org/bridge/how-it-works/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A role form card with kāraka slots: who acts, what, to whom, from where.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="How can an agent chain keep the task straight?"><meta name="twitter:description" content="Pin the roles once, check every hand-off, ask once, compile the tool call with no model at the last step."><meta name="twitter:image" content="https://paramtatva.org/bridge/how-it-works/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/bridge/assets/bridge-v1.css">
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<main class="br"><section class="wrap section--tight">
+<nav class="sub" aria-label="Agent Bridge pages"><a href="/bridge/">Overview</a><a href="/bridge/how-it-works/" aria-current="page">How it works</a><a href="/bridge/benchmark/">Benchmark</a></nav>
+
+<div class="hero">
+<p class="eyebrow">Agent Bridge · how it works</p>
+<h1>How can an agent chain <em>keep the task straight?</em></h1>
+<p class="lede">Write the task down once, in a form where every role has its own slot. Then check each hand-off against it, ask when something is unclear, and build the last step from the form itself.</p>
+<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join the early-access list on Discord</a><a class="ghost" href="/bridge/">Back to the overview</a></div>
+</div>
+
+<p>We follow one request through Agent Bridge: <b>"Send the March report to Asha from the finance folder."</b></p>
+
+<h2 id="pin">Step 1. Pin the roles</h2>
+<p>Agent Bridge reads the English request and fills a role form. The slots come from Sanskrit grammar, where Pāṇini's kāraka roles name who does what to whom. Each slot holds exactly one thing.</p>
+<figure>
+<div class="fig scroll">
+<svg viewBox="130 10 640 340" style="max-width:720px;margin:0 auto" role="img" aria-labelledby="rfT rfD">
+<title id="rfT">The pinned role form</title>
+<desc id="rfD">A card with a pin. Action: send. Who acts (kartā): the agent. What (karma): March report. To whom (sampradāna): Asha. From where (apādāna): finance folder. With what (karaṇa): email tool.</desc>
+<defs><filter id="g3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect x="150" y="30" width="600" height="300" rx="16" fill="#1A1205" stroke="#F5C451" stroke-width="2.5" filter="url(#g3)"/>
+<circle cx="725" cy="34" r="12" fill="#F5C451"/><path d="M725 46 V66" stroke="#F5C451" stroke-width="3"/>
+<text x="180" y="72" font-family="IBM Plex Mono,Menlo,monospace" font-size="15" fill="#F5C451" letter-spacing="2">ROLE FORM · PINNED</text>
+<text x="180" y="104" font-family="Spectral,Georgia,serif" font-size="20" fill="#FFF3CF">action: <tspan fill="#2DD4BF">send</tspan></text>
+<g font-size="19">
+<text x="180" y="150" font-family="Tiro Devanagari Sanskrit,serif" fill="#C4B5FD">कर्ता</text><text x="300" y="150" font-family="Spectral,Georgia,serif" fill="#B9AEDC">who acts</text><text x="470" y="150" font-family="Spectral,Georgia,serif" fill="#FFFFFF">the agent</text>
+<text x="180" y="190" font-family="Tiro Devanagari Sanskrit,serif" fill="#C4B5FD">कर्म</text><text x="300" y="190" font-family="Spectral,Georgia,serif" fill="#B9AEDC">what</text><text x="470" y="190" font-family="Spectral,Georgia,serif" fill="#FFFFFF">March report</text>
+<text x="180" y="230" font-family="Tiro Devanagari Sanskrit,serif" fill="#C4B5FD">सम्प्रदानम्</text><text x="300" y="230" font-family="Spectral,Georgia,serif" fill="#B9AEDC">to whom</text><text x="470" y="230" font-family="Spectral,Georgia,serif" fill="#FFFFFF">Asha</text>
+<text x="180" y="270" font-family="Tiro Devanagari Sanskrit,serif" fill="#C4B5FD">अपादानम्</text><text x="300" y="270" font-family="Spectral,Georgia,serif" fill="#B9AEDC">from where</text><text x="470" y="270" font-family="Spectral,Georgia,serif" fill="#FFFFFF">finance folder</text>
+<text x="180" y="310" font-family="Tiro Devanagari Sanskrit,serif" fill="#C4B5FD">करणम्</text><text x="300" y="310" font-family="Spectral,Georgia,serif" fill="#B9AEDC">with what</text><text x="470" y="310" font-family="Spectral,Georgia,serif" fill="#FFFFFF">email tool</text>
+</g>
+<path d="M170 122 H730" stroke="#4A3A12"/>
+</svg>
+</div>
+<p class="swipe">Swipe sideways to see the whole picture →</p>
+<figcaption>The role form. You never need to read it; the Sanskrit names are shown here only to explain where the slots come from.</figcaption>
+</figure>
+<p>Once made, the form is pinned. Agents may add notes, but they cannot change who acts, on what, for whom or from where.</p>
+
+<h2 id="check">Step 2. Check every hand-off</h2>
+<p>Agents pass work along in ordinary language, and ordinary language drifts. A summary might drop "from the finance folder". A reviewer might mix up two people. At every hand-off, a check written in <a href="/sassembly/">Sassembly</a> compares the message with the pinned form. If a role has changed or gone missing, Agent Bridge restores it before the next agent reads it.</p>
+<figure>
+<div class="fig scroll">
+<svg viewBox="0 0 900 230" role="img" aria-labelledby="gtT gtD">
+<title id="gtT">A check gate at one hand-off</title>
+<desc id="gtD">Agent 2 hands a message to Agent 3. The message says "to Ravi" instead of "to Asha". The gate compares it with the pinned form and sends on "to Asha".</desc>
+<defs><filter id="g4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B7FB8"/></marker></defs>
+<circle cx="80" cy="130" r="42" fill="#1E1438" stroke="#8B5CF6" stroke-width="2.2" filter="url(#g4)"/><text x="80" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="17" fill="#EDE7FF">Agent 2</text>
+<rect x="150" y="100" width="210" height="60" rx="8" fill="#2A0F18" stroke="#F87171" stroke-width="1.6"/><text x="255" y="126" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#FECACA">"send the report</text><text x="255" y="146" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#FECACA">to <tspan font-weight="700">Ravi</tspan>"</text>
+<path d="M362 130 H405" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a4)"/>
+<path d="M450 82 L498 130 L450 178 L402 130 z" fill="#062A27" stroke="#2DD4BF" stroke-width="2.4" filter="url(#g4)"/><text x="450" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#9FF3E6">check</text>
+<rect x="400" y="14" width="100" height="40" rx="6" fill="#2A1F05" stroke="#F5C451"/><text x="450" y="39" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="14" fill="#FFF3CF">pin: Asha</text><path d="M450 54 V80" stroke="#F5C451" stroke-dasharray="3 3"/>
+<path d="M500 130 H540" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a4)"/>
+<rect x="543" y="100" width="210" height="60" rx="8" fill="#0B1F1D" stroke="#2DD4BF" stroke-width="1.6"/><text x="648" y="126" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#CCFBF1">"send the report</text><text x="648" y="146" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#CCFBF1">to <tspan font-weight="700">Asha</tspan>" (restored)</text>
+<path d="M755 130 H773" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a4)"/>
+<circle cx="820" cy="130" r="42" fill="#1E1438" stroke="#8B5CF6" stroke-width="2.2" filter="url(#g4)"/><text x="820" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="17" fill="#EDE7FF">Agent 3</text>
+<text x="450" y="214" text-anchor="middle" font-family="Spectral,Georgia,serif" font-size="15" fill="#B9AEDC">The mistake stops here instead of travelling down the chain.</text>
+</svg>
+</div>
+<p class="swipe">Swipe sideways to see the whole picture →</p>
+<figcaption>A drifted role is caught at the hand-off where it happens, not three agents later.</figcaption>
+</figure>
+<p>Sassembly is deterministic: the same message gives the same verdict on every machine, every time, and every check can be replayed.</p>
+
+<h2 id="ask">Step 3. Ask once when a role is unclear</h2>
+<p>Some requests really are unclear. "Ask her to review the other one's draft" may name two women. "The difference between X and Y" does not say which comes first. "Sync the config between qa and prod" does not say which way.</p>
+<p>When a slot could hold more than one thing, Agent Bridge does not guess. It asks you one short question before the chain starts, for example: <i>"Which draft: Meera's or Priya's?"</i> Your answer goes into the pinned form, and no agent needs to ask again.</p>
+
+<h2 id="compile">Step 4. Compile the tool call</h2>
+<p>At the end of the chain, something has to call a real tool: send the email, move the file, make the payment. This is where a misread costs the most. Agent Bridge builds that call directly from the pinned form. No model is used at this last step.</p>
+<pre><code>role form (pinned)
+  action      send
+  karma       March report
+  sampradāna  Asha
+  apādāna     finance folder
+
+      ↓  compiled directly, no model
+
+send_file(
+  file   = "march-report",
+  to     = "asha",
+  folder = "finance")</code></pre>
+<p class="note">Simplified example for illustration. Tool and field names come from your own tool list.</p>
+
+<h2 id="design">Built to grow with the chain</h2>
+<p>A plain chain loses a little at every hand-off, and the losses multiply. Agent Bridge is designed to hold each hand-off steady, so its gain over a plain chain grows exponentially with the number of hand-offs. As an illustration of the arithmetic only: at 10% misread per hand-off, 10 hand-offs succeed 0.9<sup>10</sup> ≈ 35% of the time; at 2% they succeed 0.98<sup>10</sup> ≈ 82% of the time. Measured results will be on the <a href="/bridge/benchmark/">benchmark page</a>.</p>
+
+<div class="join">
+<h2>Try it on your agent chain</h2>
+<p>English first. Planned as Rust, Python and Sassembly binaries; licence to be announced. Tell us about the chain that keeps losing the task.</p>
+<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join the early-access list on Discord</a><a class="ghost" href="https://x.com/sanskritAI/status/2134989897073299806" rel="noopener">The announcement on X</a></div>
+</div>
+</section></main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/blog/">Blog</a><a href="/sitemap.html">Site map</a></div><div class="social-bar" style="max-width:1100px;margin:.8rem auto 0;padding:.5rem 1rem;text-align:center;font-size:.92rem;line-height:1.9;opacity:.92">Follow Paramtatva: <a href="https://x.com/sanskritAI" rel="noopener">X</a> · <a href="https://www.facebook.com/SanskritTech/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/107551600/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fastbuilderai/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@paramtatvaorg" rel="noopener">YouTube</a> · <a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div>
+</footer>
+</body></html>

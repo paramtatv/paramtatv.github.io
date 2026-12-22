@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do you measure an agent chain losing the task? The relay benchmark | Paramtatva</title>
+<meta name="description" content="How we test Agent Bridge: a relay benchmark that passes each task through chains of 1 to 64 agent hand-offs and scores the final tool call exactly. Results are being measured on a held-out test set.">
+<link rel="canonical" href="https://paramtatva.org/bridge/benchmark/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/bridge/benchmark/">
+<meta property="og:title" content="How do you measure an agent chain losing the task?">
+<meta property="og:description" content="The relay benchmark: chains up to 64 hand-offs, plain hand-offs vs Agent Bridge, every tool call scored exactly. Results coming on a held-out test set.">
+<meta property="og:image" content="https://paramtatva.org/bridge/benchmark/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A relay of agents with hand-off counts 1, 2, 4 up to 64.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="How do you measure an agent chain losing the task?"><meta name="twitter:description" content="The relay benchmark: chains up to 64 hand-offs, plain hand-offs vs Agent Bridge, every tool call scored exactly."><meta name="twitter:image" content="https://paramtatva.org/bridge/benchmark/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/bridge/assets/bridge-v1.css">
+</head><body>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<main class="br"><section class="wrap section--tight">
+<nav class="sub" aria-label="Agent Bridge pages"><a href="/bridge/">Overview</a><a href="/bridge/how-it-works/">How it works</a><a href="/bridge/benchmark/" aria-current="page">Benchmark</a></nav>
+
+<div class="hero">
+<p class="eyebrow">Agent Bridge · benchmark</p>
+<h1>How do you measure a chain <em>losing the task?</em></h1>
+<p class="lede">Pass the same task along longer and longer chains of agents, and check the final tool call exactly. We call this the relay benchmark.</p>
+<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join the early-access list on Discord</a><a class="ghost" href="/bridge/">Back to the overview</a></div>
+</div>
+
+<figure>
+<div class="fig scroll">
+<svg viewBox="0 0 1000 250" role="img" aria-labelledby="rlT rlD">
+<title id="rlT">The relay benchmark</title>
+<desc id="rlD">A task starts on the left, passes through relays of agents in rotating roles (planner, router, reviewer, compressor) and ends as a tool call that is compared with the correct answer. Chain lengths are 1, 2, 4, 8, 16, 32 and 64 hand-offs.</desc>
+<defs><filter id="g5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B7FB8"/></marker></defs>
+<g font-family="Spectral,Georgia,serif" text-anchor="middle">
+<rect x="20" y="80" width="110" height="60" rx="10" fill="#10302C" stroke="#2DD4BF" stroke-width="2"/><text x="75" y="108" font-size="16" fill="#CCFBF1">Task</text><text x="75" y="127" font-size="12.5" fill="#9FF3E6">known answer</text>
+<path d="M132 110 H170" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<circle cx="210" cy="110" r="36" fill="#1E1438" stroke="#8B5CF6" stroke-width="2" filter="url(#g5)"/><text x="210" y="115" font-size="14" fill="#EDE7FF">planner</text>
+<path d="M247 110 H283" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<circle cx="322" cy="110" r="36" fill="#1E1438" stroke="#8B5CF6" stroke-width="2" filter="url(#g5)"/><text x="322" y="115" font-size="14" fill="#EDE7FF">router</text>
+<path d="M359 110 H395" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<circle cx="434" cy="110" r="36" fill="#1E1438" stroke="#8B5CF6" stroke-width="2" filter="url(#g5)"/><text x="434" y="115" font-size="14" fill="#EDE7FF">reviewer</text>
+<path d="M471 110 H507" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<circle cx="546" cy="110" r="36" fill="#1E1438" stroke="#8B5CF6" stroke-width="2" filter="url(#g5)"/><text x="546" y="109" font-size="13" fill="#EDE7FF">compres-</text><text x="546" y="124" font-size="13" fill="#EDE7FF">sor</text>
+<path d="M583 110 H610" stroke="#8B7FB8" stroke-width="2"/><text x="640" y="117" font-size="24" fill="#B9AEDC">· · ·</text><path d="M668 110 H700" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<rect x="703" y="80" width="130" height="60" rx="10" fill="#2A1F05" stroke="#F5C451" stroke-width="2"/><text x="768" y="108" font-size="16" fill="#FFE7A3">tool call</text><text x="768" y="127" font-size="12.5" fill="#E9D9A6">the chain's answer</text>
+<path d="M835 110 H870" stroke="#8B7FB8" stroke-width="2" marker-end="url(#a5)"/>
+<circle cx="910" cy="110" r="34" fill="#062A27" stroke="#2DD4BF" stroke-width="2.4" filter="url(#g5)"/><text x="910" y="107" font-size="14" fill="#9FF3E6">exact</text><text x="910" y="123" font-size="14" fill="#9FF3E6">match?</text>
+<text x="434" y="185" font-size="15" fill="#B9AEDC">roles rotate along the chain; the reviewer adds a distracting note, the compressor has a 25-word limit</text>
+<g font-family="IBM Plex Mono,Menlo,monospace" font-size="14" fill="#F5C451"><text x="500" y="226">hand-offs per chain:  1 · 2 · 4 · 8 · 16 · 32 · 64</text></g>
+</g>
+</svg>
+</div>
+<p class="swipe">Swipe sideways to see the whole picture →</p>
+<figcaption>Each task has one correct tool call. The longer the chain, the more chances to lose the task.</figcaption>
+</figure>
+
+<h2 id="method">Method</h2>
+<ul>
+<li><b>Tasks with known answers.</b> Each task is a request in English that should end in one specific tool call, such as sending a file to a named person or moving money between two accounts. Some tasks are deliberately ambiguous, so that asking once is the right move.</li>
+<li><b>Chains of 1 to 64 hand-offs.</b> The task is passed along a chain of agents with rotating roles: planner, router, reviewer and compressor. Chain lengths are 1, 2, 4, 8, 16, 32 and 64 hand-offs.</li>
+<li><b>Arms compared.</b> Plain free-text hand-offs; plain structured (JSON) hand-offs; and Agent Bridge. To see what each step adds, Agent Bridge is also run with each of its steps switched off in turn.</li>
+<li><b>Exact scoring.</b> The final tool call is compared with the correct one. Right tool, right values in the right roles, or it counts as a failure.</li>
+<li><b>Every Sassembly decision is double-checked.</b> Each decision Agent Bridge makes in Sassembly is checked byte for byte against a separate Python reference.</li>
+<li><b>Development and test sets kept apart.</b> Agent Bridge is built on a development set. The test set is held out and is not read until the final run.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+<!-- PLACEHOLDER: chart "success vs number of hand-offs" (plain free text, plain JSON, bridge) with confidence intervals, from the held-out test run. Insert only after the run is complete and the owner approves. Replace the 0.9/0.98 illustration rates elsewhere with measured per-hand-off rates at that time. -->
+<div class="soon" role="status"><b>Results: coming soon</b>Being measured on a held-out test set; published here when complete.</div>
+<p>When the results are published, this page will also list the models used, the number of tasks and the known limits of the test.</p>
+
+<h2 id="why">Why measure it this way</h2>
+<p>Hand-off losses multiply, so a chain that looks fine at two hand-offs can fail at twenty. Testing at many chain lengths shows how quickly each approach loses the task, not just whether it fails once. As an illustration of the arithmetic only: at 10% misread per hand-off, a 10-hand-off chain is fully right 0.9<sup>10</sup> ≈ 35% of the time; at 2%, 0.98<sup>10</sup> ≈ 82%.</p>
+<p>Others have measured the same weakness in real systems: in a study of more than 29,000 multi-agent runs, task success for sequential pipelines fell to 3.3% under communication faults. <span class="note">Source: "When Messages Go Wrong", 11 October 2026, <a href="https://arxiv.org/abs/2610.15459" rel="noopener">arXiv:2610.15459</a>.</span></p>
+
+<div class="join">
+<h2>Send us a chain that breaks</h2>
+<p>Have an agent chain that keeps losing the task? Share it with us, and get early access to Agent Bridge.</p>
+<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join the early-access list on Discord</a><a class="ghost" href="https://x.com/sanskritAI/status/2134989897073299806" rel="noopener">The announcement on X</a></div>
+</div>
+</section></main>
+<footer class="foot"><div class="wrap foot__in"><span class="foot__deva">परमतत्त्वम्</span><span class="foot__spacer">परमतत्त्वम् — सद्गुरोः कृपया, सर्वेभ्यः समर्पितम्।</span><a href="/blog/">Blog</a><a href="/sitemap.html">Site map</a></div><div class="social-bar" style="max-width:1100px;margin:.8rem auto 0;padding:.5rem 1rem;text-align:center;font-size:.92rem;line-height:1.9;opacity:.92">Follow Paramtatva: <a href="https://x.com/sanskritAI" rel="noopener">X</a> · <a href="https://www.facebook.com/SanskritTech/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/107551600/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fastbuilderai/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@paramtatvaorg" rel="noopener">YouTube</a> · <a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div>
+</footer>
+</body></html>
