@@ -16,14 +16,14 @@
 .nf .path{font-family:ui-monospace,Menlo,monospace;word-break:break-all;opacity:.8}
 </style>
 </head><body>
-<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/agent-bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
 <main class="nf">
 <p class="deva">पृष्ठं न लब्धम्</p>
 <h1>This page is not here</h1>
 <p>We could not find <span class="path" id="nf-path"></span> on paramtatva.org. It may have moved, or the address may have a typing mistake.</p>
 <p id="nf-hint" hidden></p>
 <ul>
-<li><a href="/bridge/">Agent Bridge<span>Sanskrit-grammar roles for multi-agent AI hand-offs</span></a></li>
+<li><a href="/agent-bridge/">Agent Bridge<span>Sanskrit-grammar roles for multi-agent AI hand-offs</span></a></li>
 <li><a href="/learn/">Learn Sanskrit as a system<span>Free step-by-step course, from the 14 Māheśvara Sūtras to code</span></a></li>
 <li><a href="/panini/">Pāṇini's sūtras<span>All 3,983 sūtras, one page each</span></a></li>
 <li><a href="/sassembly/">Sassembly<span>A programming language whose syntax is Sanskrit</span></a></li>
@@ -37,7 +37,7 @@
   var p = location.pathname;
   document.getElementById('nf-path').textContent = p;
   var lower = p.toLowerCase(), hint = null;
-  if (/^\/(agent-?bridge|bridge)\b/.test(lower)) hint = '/bridge/';
+  if (/^\/agent-?bridge\b/.test(lower)) hint = '/agent-bridge/';
   else if (/^\/(learn|course|capsule)/.test(lower)) hint = '/learn/';
   else if (/^\/panini/.test(lower)) hint = '/panini/';
   else if (/^\/sassembly/.test(lower)) hint = '/sassembly/';

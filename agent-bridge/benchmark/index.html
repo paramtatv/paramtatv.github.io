@@ -2,27 +2,27 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do you measure an agent chain losing the task? The relay benchmark | Paramtatva</title>
 <meta name="description" content="How we test Agent Bridge: a relay benchmark that passes each task through chains of 1 to 64 agent hand-offs and scores the final tool call exactly. Results are being measured on a held-out test set.">
-<link rel="canonical" href="https://paramtatva.org/bridge/benchmark/">
+<link rel="canonical" href="https://paramtatva.org/agent-bridge/benchmark/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/bridge/benchmark/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/agent-bridge/benchmark/">
 <meta property="og:title" content="How do you measure an agent chain losing the task?">
 <meta property="og:description" content="The relay benchmark: chains up to 64 hand-offs, plain hand-offs vs Agent Bridge, every tool call scored exactly. Results coming on a held-out test set.">
-<meta property="og:image" content="https://paramtatva.org/bridge/benchmark/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A relay of agents with hand-off counts 1, 2, 4 up to 64.">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="How do you measure an agent chain losing the task?"><meta name="twitter:description" content="The relay benchmark: chains up to 64 hand-offs, plain hand-offs vs Agent Bridge, every tool call scored exactly."><meta name="twitter:image" content="https://paramtatva.org/bridge/benchmark/og.jpg">
+<meta property="og:image" content="https://paramtatva.org/agent-bridge/benchmark/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A relay of agents with hand-off counts 1, 2, 4 up to 64.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="How do you measure an agent chain losing the task?"><meta name="twitter:description" content="The relay benchmark: chains up to 64 hand-offs, plain hand-offs vs Agent Bridge, every tool call scored exactly."><meta name="twitter:image" content="https://paramtatva.org/agent-bridge/benchmark/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
-<link rel="stylesheet" href="/bridge/assets/bridge-v1.css">
+<link rel="stylesheet" href="/agent-bridge/assets/bridge-v1.css">
 </head><body>
-<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/agent-bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
 <main class="br"><section class="wrap section--tight">
-<nav class="sub" aria-label="Agent Bridge pages"><a href="/bridge/">Overview</a><a href="/bridge/how-it-works/">How it works</a><a href="/bridge/benchmark/" aria-current="page">Benchmark</a></nav>
+<nav class="sub" aria-label="Agent Bridge pages"><a href="/agent-bridge/">Overview</a><a href="/agent-bridge/how-it-works/">How it works</a><a href="/agent-bridge/benchmark/" aria-current="page">Benchmark</a></nav>
 
 <div class="hero">
 <p class="eyebrow">Agent Bridge · benchmark</p>
 <h1>How do you measure a chain <em>losing the task?</em></h1>
 <p class="lede">Pass the same task along longer and longer chains of agents, and check the final tool call exactly. We call this the relay benchmark.</p>
-<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join Discord, then type /early-access</a><a class="ghost" href="/bridge/">Back to the overview</a></div>
+<div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join Discord, then type /early-access</a><a class="ghost" href="/agent-bridge/">Back to the overview</a></div>
 </div>
 
 <figure>
