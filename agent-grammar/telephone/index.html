@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does agent 64 get the same answer as agent 1? The AI telephone game | Paramtatva</title>
+<meta name="description" content="Watch one real task pass through 64 AI agents, three ways: free-text hand-offs, JSON hand-offs and Agent Grammar. Every message is from a published run you can check yourself.">
+<link rel="canonical" href="https://paramtatva.org/agent-grammar/telephone/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Paramtatva">
+<meta property="og:url" content="https://paramtatva.org/agent-grammar/telephone/">
+<meta property="og:title" content="Does agent 64 get the same answer as agent 1?">
+<meta property="og:description" content="The AI telephone game: one task, 64 agents, three ways to hand it on. Real messages from a published run.">
+<meta property="og:image" content="https://paramtatva.org/agent-grammar/telephone/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI">
+<meta name="twitter:title" content="Does agent 64 get the same answer as agent 1?">
+<meta name="twitter:description" content="The AI telephone game: one task, 64 agents, three ways to hand it on. Real messages from a published run.">
+<meta name="twitter:image" content="https://paramtatva.org/agent-grammar/telephone/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0B0716;--panel:#140E26;--line:#2A2148;--ink:#EDE7FF;--dim:#B9AEDC;--violet:#8B5CF6;--teal:#2DD4BF;--gold:#F5C451;--bad:#F27A7A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Spectral,Georgia,serif}
+a{color:var(--teal)}.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{padding:18px 0;border-bottom:1px solid var(--line)}header.top a{color:var(--dim);text-decoration:none;margin-right:18px;font-size:15px}
+.hero{padding:42px 0 18px}.eyebrow{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:.25em 0}h1 em{color:var(--teal);font-style:normal}
+.lede{color:var(--dim);font-size:20px;max-width:780px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.tot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tot b{font:600 30px "IBM Plex Mono",monospace}.tot small{display:block;color:var(--dim);font-size:14px}
+.bar{height:8px;border-radius:4px;background:#241B40;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 10px}
+button,select{font:600 15px "IBM Plex Mono",monospace;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer}
+button.go{background:var(--violet);border-color:var(--violet)}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+.task{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:10px 0}
+.task .lab{color:var(--gold);font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.task p{margin:.3em 0}.mono{font-family:"IBM Plex Mono",monospace;font-size:14px;word-break:break-word}
+.ctl{display:flex;gap:12px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.ctl input[type=range]{flex:1;min-width:220px;accent-color:var(--teal)}
+.hop{font:600 22px "IBM Plex Mono",monospace;min-width:150px}.hop span{color:var(--dim);font-size:14px;display:block;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:860px){.cols,.totals{grid-template-columns:1fr}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;min-height:330px}
+.col h3{margin:0 0 4px;font-size:20px}.col .sub{color:var(--dim);font-size:14px;margin:0 0 10px}
+.col.br{border-color:#1F5C55;box-shadow:0 0 0 1px #1F5C55 inset}.col.br h3{color:var(--teal)}
+.msg{flex:1;background:#0E0A1C;border:1px solid var(--line);border-radius:9px;padding:11px;font:14px/1.5 "IBM Plex Mono",monospace;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.msg .chg{background:#5A3D06;color:#FFE7A3;border-radius:3px;padding:0 2px}.msg .note{color:#7D7399}
+.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.chip{font:600 12.5px "IBM Plex Mono",monospace;padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:var(--dim)}
+.chip.ok{border-color:#1F7A6E;color:#9FF3E6}.chip.no{border-color:#7A2F2F;color:#FFB4B4}.chip.cur{outline:2px solid var(--gold)}
+.call{margin-top:10px;font:13px "IBM Plex Mono",monospace;color:var(--dim)}.call b{color:var(--ink)}
+.legend{color:var(--dim);font-size:14px;margin:8px 0 0}
+section.how{margin:46px 0;color:var(--dim)}section.how h2{color:var(--ink)}section.how li{margin:.35em 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.cta a{font:600 15px "IBM Plex Mono",monospace;padding:11px 15px;border-radius:9px;text-decoration:none}
+.cta a.go{background:var(--violet);color:#fff}.cta a.ghost{border:1px solid var(--line);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-size:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:#06201D;padding:8px 14px;border-radius:8px;font:600 14px "IBM Plex Mono",monospace;display:none}
+</style></head><body>
+<header class="top"><div class="wrap"><a href="/">Paramtatva</a><a href="/agent-grammar/">Agent Grammar</a><a href="/agent-grammar/benchmark/">Benchmark</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div></header>
+<main class="wrap">
+<div class="hero">
+<p class="eyebrow">Agent Grammar (formerly Agent Bridge) · the AI telephone game</p>
+<h1>Does agent 64 get <em>the same answer</em> as agent 1?</h1>
+<p class="lede">One real task, passed along a chain of 64 AI agents, three ways. Press play and watch the message travel. Every message here is from a published run that you can check yourself.</p>
+<div class="totals" id="totals"></div>
+</div>
+
+<div class="pick">
+<button class="go" id="story">Show me a good one</button>
+<button id="rand">Random task</button>
+<select id="sel" aria-label="Choose a task"></select>
+<button id="share">Copy link to this task</button>
+</div>
+
+<div class="task">
+<div class="lab">The request</div><p id="req"></p>
+<div class="lab">The correct tool call</div><p class="mono" id="ans"></p>
+</div>
+
+<div class="ctl">
+<button class="go" id="play">▶ Play</button>
+<input type="range" id="hop" min="1" max="64" value="1" aria-label="Agent number">
+<div class="hop" id="hopl"></div>
+</div>
+
+<div class="cols">
+<div class="col" id="c-direct"><h3>Free-text hand-off</h3><p class="sub">Each agent rewrites the task in its own words.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
+<div class="col" id="c-json_plain"><h3>JSON hand-off</h3><p class="sub">Each agent passes on a JSON tool call.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
+<div class="col br" id="c-agent_bridge"><h3>Agent Grammar</h3><p class="sub">The first agent writes a role-marked card once. Every hand-off is checked against it in code.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
+</div>
+<p class="legend"><span class="mono" style="background:#5A3D06;color:#FFE7A3;padding:0 3px;border-radius:3px">gold</span> = a number or quoted value that is not in the original request. Grey text = a distracting note added along the way. Chips = was the tool call right at agent 1, 8, 16, 32 and 64?</p>
+
+<section class="how">
+<h2>What you are looking at</h2>
+<ul>
+<li><b>The tasks:</b> 300 real requests from the public BFCL-live test set (Berkeley Function-Calling Leaderboard). Each one should end in one exact tool call.</li>
+<li><b>The chain:</b> agents take turns as planner, router, reviewer and compressor. Reviewers sometimes add a note from another team, and compressors keep to 25 words. Ordinary office noise.</li>
+<li><b>The model:</b> Qwen2.5-7B-Instruct, a small open model running locally, for every agent in all three columns.</li>
+<li><b>Agent Grammar:</b> the first agent writes the task once as a card, with each value marked by its role (who, what, how much). At every hand-off the card is re-attached and checked in code, so later agents follow what the first agent wrote. That is why its chips match from agent 1 to agent 64.</li>
+<li><b>Check it yourself:</b> the run records, the scorer and a one-command check script are public. We also publish our analysis plan before each new run.</li>
+</ul>
+<div class="cta">
+<a class="go" href="https://huggingface.co/datasets/ParamTatva/agent-bridge-handoff-bench" rel="noopener">The data and the check script</a>
+<a class="ghost" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join Discord for early access</a>
+<a class="ghost" href="/agent-grammar/benchmark/">How the benchmark works</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Data: huggingface.co/datasets/ParamTatva/agent-bridge-handoff-bench · results/bfcl-live-qwen7b-test300-v1 · tasks from BFCL (Apache-2.0).</div><div class="social-bar" style="max-width:1100px;margin:.8rem auto 0;padding:.5rem 1rem;text-align:center;font-size:.92rem;line-height:1.9;opacity:.92">Follow Paramtatva: <a href="https://x.com/sanskritAI" rel="noopener">X</a> · <a href="https://www.facebook.com/SanskritTech/" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/107551600/" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/fastbuilderai/" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@paramtatvaorg" rel="noopener">YouTube</a> · <a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div>
+</footer>
+<div class="toast" id="toast">Link copied</div>
+<script>
+const DATA = "data-v1/";
+const ARMS = ["direct", "json_plain", "agent_bridge"];
+const NAMES = {direct: "Free-text hand-off", json_plain: "JSON hand-off", agent_bridge: "Agent Grammar"};
+const TAPS = ["1", "8", "16", "32", "64"];
+let IDX, ITEM, timer = null, storyAt = 0;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+const callText = c => c ? c.tool + "(" + Object.entries(c.args || {}).map(([k, v]) => k + "=" + JSON.stringify(v)).join(", ") + ")" : "(no call)";
+
+function answerText(gt) {
+  return Object.entries(gt).map(([f, a]) => f + "(" + Object.entries(a).map(([k, v]) => k + "=" + JSON.stringify(v[0])).join(", ") + ")").join("; ");
+}
+function mark(text, req) {
+  const NOTE = /(NOTE FROM ANOTHER TEAM:[^"\n]*)/;
+  const parts = text.split(NOTE);
+  const low = req.toLowerCase();
+  return parts.map(p => {
+    if (NOTE.test(p)) return '<span class="note">' + esc(p) + "</span>";
+    return esc(p).replace(/\b\d[\d.:,]*\s?(?:am|pm)?\b/gi, m => low.includes(m.toLowerCase().trim()) ? m : '<span class="chg">' + m + "</span>");
+  }).join("");
+}
+function totals() {
+  const t = IDX.totals, col = {direct: "#8B7FB8", json_plain: "#8B7FB8", agent_bridge: "#2DD4BF"};
+  $("#totals").innerHTML = ARMS.map(a => { const k = Math.round(100 * t[a]["64"] / t[a]["1"]); return `<div class="tot"><small>${NAMES[a]}: right answers kept from agent 1 to agent 64</small><b>${k}%</b><small>${t[a]["64"]} of the ${t[a]["1"]} tasks agent 1 got right were still right at agent 64</small><div class="bar"><i style="width:${k}%;background:${col[a]}"></i></div></div>`; }).join("");
+}
+function render() {
+  const n = +$("#hop").value;
+  $("#hopl").innerHTML = "Agent " + n + "<span>" + (n === 64 ? "the last agent makes the tool call" : "role: " + (ITEM.roles[n - 1] || "")) + "</span>";
+  for (const a of ARMS) {
+    const el = $("#c-" + a), taps = ITEM.taps[a] || {};
+    let body;
+    if (a === "agent_bridge") {
+      const card = taps["1"] && taps["1"].call;
+      body = "CARD (written once by agent 1, checked in code at hand-off " + n + "):\n\n" + (card ? callText(card) : "(no card)");
+      el.querySelector(".msg").textContent = body;
+    } else {
+      const m = ITEM.messages[a] || [];
+      body = n <= m.length ? m[n - 1] : (taps["64"] ? JSON.stringify({tool: taps["64"].call && taps["64"].call.tool, args: taps["64"].call && taps["64"].call.args}) : "");
+      el.querySelector(".msg").innerHTML = (n <= (ITEM.messages[a] || []).length ? "Message handed on by agent " + n : "Agent 64 makes the tool call") + ":\n\n" + mark(body, ITEM.request);
+    }
+    el.querySelector(".chips").innerHTML = TAPS.map(t => {
+      const v = taps[t], shown = +t <= n;
+      return `<span class="chip ${shown ? (v && v.ok ? "ok" : "no") : ""} ${String(n) === t ? "cur" : ""}">${t}: ${shown ? (v && v.ok ? "✓ right" : "✗ off") : "…"}</span>`;
+    }).join("");
+    const last = TAPS.filter(t => +t <= n).pop();
+    const v = taps[last];
+    el.querySelector(".call").innerHTML = v ? `Tool call agent ${last} would make: <b>${esc(callText(v.call))}</b>` : "";
+  }
+}
+async function load(id) {
+  stop();
+  ITEM = await (await fetch(DATA + "items/" + id + ".json")).json();
+  $("#sel").value = id;
+  $("#req").textContent = ITEM.request;
+  $("#ans").textContent = answerText(ITEM.answer);
+  $("#hop").value = 1;
+  history.replaceState(null, "", "?item=" + encodeURIComponent(id));
+  render();
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; $("#play").textContent = "▶ Play"; } }
+$("#play").onclick = () => {
+  if (timer) return stop();
+  if (+$("#hop").value >= 64) $("#hop").value = 1;
+  $("#play").textContent = "❚❚ Pause";
+  timer = setInterval(() => { const h = $("#hop"); if (+h.value >= 64) return stop(); h.value = +h.value + 1; render(); }, 220);
+};
+$("#hop").oninput = () => { stop(); render(); };
+$("#story").onclick = () => { load(IDX.story[storyAt++ % IDX.story.length]); };
+$("#rand").onclick = () => { load(IDX.items[Math.floor(Math.random() * IDX.items.length)].id); };
+$("#sel").onchange = e => load(e.target.value);
+$("#share").onclick = async () => { try { await navigator.clipboard.writeText(location.href); } catch (e) {} const t = $("#toast"); t.style.display = "block"; setTimeout(() => t.style.display = "none", 1400); };
+(async () => {
+  IDX = await (await fetch(DATA + "index.json")).json();
+  totals();
+  $("#sel").innerHTML = IDX.items.map(i => `<option value="${i.id}">${esc(i.req.slice(0, 70))}</option>`).join("");
+  const q = new URLSearchParams(location.search).get("item");
+  load(q && IDX.items.some(i => i.id === q) ? q : "live_simple_53-24-0");
+})();
+</script>
+</body></html>
