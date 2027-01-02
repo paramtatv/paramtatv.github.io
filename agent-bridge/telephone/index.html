@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Does agent 64 get the same answer as agent 1? The AI telephone game | Paramtatva</title>
-<meta name="description" content="Watch one real task pass through 64 AI agents, three ways: free-text hand-offs, JSON hand-offs and Agent Bridge. Every message is from a published run you can check yourself.">
+<meta name="description" content="Watch one real task pass through 64 AI agents, three ways: free-text hand-offs, JSON hand-offs and Agent Grammar. Every message is from a published run you can check yourself.">
 <link rel="canonical" href="https://paramtatva.org/agent-bridge/telephone/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Paramtatva">
 <meta property="og:url" content="https://paramtatva.org/agent-bridge/telephone/">
@@ -53,10 +53,10 @@ section.how{margin:46px 0;color:var(--dim)}section.how h2{color:var(--ink)}secti
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-size:14px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal);color:#06201D;padding:8px 14px;border-radius:8px;font:600 14px "IBM Plex Mono",monospace;display:none}
 </style></head><body>
-<header class="top"><div class="wrap"><a href="/">Paramtatva</a><a href="/agent-bridge/">Agent Bridge</a><a href="/agent-bridge/benchmark/">Benchmark</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div></header>
+<header class="top"><div class="wrap"><a href="/">Paramtatva</a><a href="/agent-bridge/">Agent Grammar</a><a href="/agent-bridge/benchmark/">Benchmark</a><a href="https://discord.gg/XvYvXR8HAh" rel="noopener">Discord</a></div></header>
 <main class="wrap">
 <div class="hero">
-<p class="eyebrow">Agent Bridge · the AI telephone game</p>
+<p class="eyebrow">Agent Grammar (formerly Agent Bridge) · the AI telephone game</p>
 <h1>Does agent 64 get <em>the same answer</em> as agent 1?</h1>
 <p class="lede">One real task, passed along a chain of 64 AI agents, three ways. Press play and watch the message travel. Every message here is from a published run that you can check yourself.</p>
 <div class="totals" id="totals"></div>
@@ -83,7 +83,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-siz
 <div class="cols">
 <div class="col" id="c-direct"><h3>Free-text hand-off</h3><p class="sub">Each agent rewrites the task in its own words.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
 <div class="col" id="c-json_plain"><h3>JSON hand-off</h3><p class="sub">Each agent passes on a JSON tool call.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
-<div class="col br" id="c-agent_bridge"><h3>Agent Bridge</h3><p class="sub">The first agent writes a role-marked card once. Every hand-off is checked against it in code.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
+<div class="col br" id="c-agent_bridge"><h3>Agent Grammar</h3><p class="sub">The first agent writes a role-marked card once. Every hand-off is checked against it in code.</p><div class="msg"></div><div class="chips"></div><div class="call"></div></div>
 </div>
 <p class="legend"><span class="mono" style="background:#5A3D06;color:#FFE7A3;padding:0 3px;border-radius:3px">gold</span> = a number or quoted value that is not in the original request. Grey text = a distracting note added along the way. Chips = was the tool call right at agent 1, 8, 16, 32 and 64?</p>
 
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-siz
 <li><b>The tasks:</b> 300 real requests from the public BFCL-live test set (Berkeley Function-Calling Leaderboard). Each one should end in one exact tool call.</li>
 <li><b>The chain:</b> agents take turns as planner, router, reviewer and compressor. Reviewers sometimes add a note from another team, and compressors keep to 25 words. Ordinary office noise.</li>
 <li><b>The model:</b> Qwen2.5-7B-Instruct, a small open model running locally, for every agent in all three columns.</li>
-<li><b>Agent Bridge:</b> the first agent writes the task once as a card, with each value marked by its role (who, what, how much). At every hand-off the card is re-attached and checked in code, so later agents follow what the first agent wrote. That is why its chips match from agent 1 to agent 64.</li>
+<li><b>Agent Grammar:</b> the first agent writes the task once as a card, with each value marked by its role (who, what, how much). At every hand-off the card is re-attached and checked in code, so later agents follow what the first agent wrote. That is why its chips match from agent 1 to agent 64.</li>
 <li><b>Check it yourself:</b> the run records, the scorer and a one-command check script are public. We also publish our analysis plan before each new run.</li>
 </ul>
 <div class="cta">
@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim);font-siz
 <script>
 const DATA = "data-v1/";
 const ARMS = ["direct", "json_plain", "agent_bridge"];
-const NAMES = {direct: "Free-text hand-off", json_plain: "JSON hand-off", agent_bridge: "Agent Bridge"};
+const NAMES = {direct: "Free-text hand-off", json_plain: "JSON hand-off", agent_bridge: "Agent Grammar"};
 const TAPS = ["1", "8", "16", "32", "64"];
 let IDX, ITEM, timer = null, storyAt = 0;
 const $ = s => document.querySelector(s);

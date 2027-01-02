@@ -1,34 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How can an agent chain keep the task straight? How Agent Bridge works | Paramtatva</title>
-<meta name="description" content="Agent Bridge in four steps: pin who does what to whom in a Sanskrit-grammar role form, check every hand-off in Sassembly, ask once when a role is unclear, and compile the final tool call without a model.">
+<title>How can an agent chain keep the task straight? How Agent Grammar (formerly Agent Bridge) works | Paramtatva</title>
+<meta name="description" content="Agent Grammar in four steps: pin who does what to whom in a Sanskrit-grammar role form, check every hand-off in Sassembly, ask once when a role is unclear, and compile the final tool call without a model.">
 <link rel="canonical" href="https://paramtatva.org/agent-bridge/how-it-works/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Paramtatva"><meta property="og:url" content="https://paramtatva.org/agent-bridge/how-it-works/">
 <meta property="og:title" content="How can an agent chain keep the task straight?">
-<meta property="og:description" content="Pin the roles once, check every hand-off, ask once, compile the tool call with no model at the last step. Agent Bridge, step by step.">
+<meta property="og:description" content="Pin the roles once, check every hand-off, ask once, compile the tool call with no model at the last step. Agent Grammar, step by step.">
 <meta property="og:image" content="https://paramtatva.org/agent-bridge/how-it-works/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A role form card with kāraka slots: who acts, what, to whom, from where.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sanskritAI"><meta name="twitter:title" content="How can an agent chain keep the task straight?"><meta name="twitter:description" content="Pin the roles once, check every hand-off, ask once, compile the tool call with no model at the last step."><meta name="twitter:image" content="https://paramtatva.org/agent-bridge/how-it-works/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="/assets/site.css"><script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/agent-bridge/assets/bridge-v1.css">
 </head><body>
-<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/agent-bridge/">Agent Bridge</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
+<header class="masthead"><div class="wrap masthead__in"><a class="brand" href="/"><span class="brand__deva">परमतत्त्वम्</span><span class="brand__latin">Paramtatva</span></a><span class="mark" aria-hidden="true">॥</span><span class="foot__spacer"></span><a class="btn btn--sm" href="/agent-bridge/">Agent Grammar</a> <a class="btn btn--sm" href="/learn/">Course</a> <a class="btn btn--sm" href="/panini/">Pāṇini's sūtras</a></div></header>
 <main class="br"><section class="wrap section--tight">
-<nav class="sub" aria-label="Agent Bridge pages"><a href="/agent-bridge/">Overview</a><a href="/agent-bridge/how-it-works/" aria-current="page">How it works</a><a href="/agent-bridge/benchmark/">Benchmark</a><a href="/agent-bridge/telephone/">Telephone game</a></nav>
+<nav class="sub" aria-label="Agent Grammar pages"><a href="/agent-bridge/">Overview</a><a href="/agent-bridge/how-it-works/" aria-current="page">How it works</a><a href="/agent-bridge/benchmark/">Benchmark</a><a href="/agent-bridge/telephone/">Telephone game</a></nav>
 
 <div class="hero">
-<p class="eyebrow">Agent Bridge · how it works</p>
+<p class="eyebrow">Agent Grammar (formerly Agent Bridge) · how it works</p>
 <h1>How can an agent chain <em>keep the task straight?</em></h1>
 <p class="lede">Write the task down once, in a form where every role has its own slot. Then check each hand-off against it, ask when something is unclear, and build the last step from the form itself.</p>
 <div class="cta"><a class="go" href="https://discord.gg/XvYvXR8HAh" rel="noopener">Join Discord, then type /early-access</a><a class="ghost" href="/agent-bridge/">Back to the overview</a></div>
 </div>
 
-<p>We follow one request through Agent Bridge: <b>"Send the March report to Asha from the finance folder."</b></p>
+<p>We follow one request through Agent Grammar: <b>"Send the March report to Asha from the finance folder."</b></p>
 
 <h2 id="pin">Step 1. Pin the roles</h2>
-<p>Agent Bridge reads the English request and fills a role form. The slots come from Sanskrit grammar, where Pāṇini's kāraka roles name who does what to whom. Each slot holds exactly one thing.</p>
+<p>Agent Grammar reads the English request and fills a role form. The slots come from Sanskrit grammar, where Pāṇini's kāraka roles name who does what to whom. Each slot holds exactly one thing.</p>
 <figure>
 <div class="fig scroll">
 <svg viewBox="130 10 640 340" style="max-width:720px;margin:0 auto" role="img" aria-labelledby="rfT rfD">
@@ -55,7 +55,7 @@
 <p>Once made, the form is pinned. Agents may add notes, but they cannot change who acts, on what, for whom or from where.</p>
 
 <h2 id="check">Step 2. Check every hand-off</h2>
-<p>Agents pass work along in ordinary language, and ordinary language drifts. A summary might drop "from the finance folder". A reviewer might mix up two people. At every hand-off, a check written in <a href="/sassembly/">Sassembly</a> compares the message with the pinned form. If a role has changed or gone missing, Agent Bridge restores it before the next agent reads it.</p>
+<p>Agents pass work along in ordinary language, and ordinary language drifts. A summary might drop "from the finance folder". A reviewer might mix up two people. At every hand-off, a check written in <a href="/sassembly/">Sassembly</a> compares the message with the pinned form. If a role has changed or gone missing, Agent Grammar restores it before the next agent reads it.</p>
 <figure>
 <div class="fig scroll">
 <svg viewBox="0 0 900 230" role="img" aria-labelledby="gtT gtD">
@@ -81,10 +81,10 @@
 
 <h2 id="ask">Step 3. Ask once when a role is unclear</h2>
 <p>Some requests really are unclear. "Ask her to review the other one's draft" may name two women. "The difference between X and Y" does not say which comes first. "Sync the config between qa and prod" does not say which way.</p>
-<p>When a slot could hold more than one thing, Agent Bridge does not guess. It asks you one short question before the chain starts, for example: <i>"Which draft: Meera's or Priya's?"</i> Your answer goes into the pinned form, and no agent needs to ask again.</p>
+<p>When a slot could hold more than one thing, Agent Grammar does not guess. It asks you one short question before the chain starts, for example: <i>"Which draft: Meera's or Priya's?"</i> Your answer goes into the pinned form, and no agent needs to ask again.</p>
 
 <h2 id="compile">Step 4. Compile the tool call</h2>
-<p>At the end of the chain, something has to call a real tool: send the email, move the file, make the payment. This is where a misread costs the most. Agent Bridge builds that call directly from the pinned form. No model is used at this last step.</p>
+<p>At the end of the chain, something has to call a real tool: send the email, move the file, make the payment. This is where a misread costs the most. Agent Grammar builds that call directly from the pinned form. No model is used at this last step.</p>
 <pre><code>role form (pinned)
   action      send
   karma       March report
@@ -100,7 +100,7 @@ send_file(
 <p class="note">Simplified example for illustration. Tool and field names come from your own tool list.</p>
 
 <h2 id="design">Built to grow with the chain</h2>
-<p>A plain chain loses a little at every hand-off, and the losses multiply. Agent Bridge is designed to hold each hand-off steady, so its gain over a plain chain grows exponentially with the number of hand-offs. As an illustration of the arithmetic only: at 10% misread per hand-off, 10 hand-offs succeed 0.9<sup>10</sup> ≈ 35% of the time; at 2% they succeed 0.98<sup>10</sup> ≈ 82% of the time. Measured results will be on the <a href="/agent-bridge/benchmark/">benchmark page</a>.</p>
+<p>A plain chain loses a little at every hand-off, and the losses multiply. Agent Grammar is designed to hold each hand-off steady, so its gain over a plain chain grows exponentially with the number of hand-offs. As an illustration of the arithmetic only: at 10% misread per hand-off, 10 hand-offs succeed 0.9<sup>10</sup> ≈ 35% of the time; at 2% they succeed 0.98<sup>10</sup> ≈ 82% of the time. Measured results will be on the <a href="/agent-bridge/benchmark/">benchmark page</a>.</p>
 
 <div class="join">
 <h2>Try it on your agent chain</h2>
